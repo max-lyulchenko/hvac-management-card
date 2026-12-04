@@ -161,6 +161,27 @@ const schema = memoizeOne(
 
 type Field = SchemaUnion<ReturnType<typeof schema>>;
 
+// The compact card has no size, external sensor or graph layout options
+const NOT_COMPACT = new Set([
+  "size",
+  "external_entity",
+  "external_name",
+  "graph_width",
+  "graph_target",
+  "graph_external",
+]);
+
+const withoutFields = (fields: readonly HaFormSchema[]): HaFormSchema[] =>
+  fields
+    .filter((field) => !NOT_COMPACT.has(field.name))
+    .map((field) =>
+      field.schema ? { ...field, schema: withoutFields(field.schema) } : field
+    );
+
+const compactSchema = memoizeOne((full: ReturnType<typeof schema>) =>
+  withoutFields(full)
+);
+
 @customElement("hvac-management-card-editor")
 export class HvacManagementCardEditor
   extends LitElement
@@ -188,7 +209,11 @@ export class HvacManagementCardEditor
     return html`<ha-form
       .hass=${this.hass}
       .data=${{ ...DEFAULTS, ...this._config }}
-      .schema=${schema(localize)}
+      .schema=${
+        this._config.type === "custom:hvac-compact-card"
+          ? compactSchema(schema(localize))
+          : schema(localize)
+      }
       .computeLabel=${this._computeLabel}
       .computeHelper=${this._computeHelper}
       @value-changed=${this._valueChanged}

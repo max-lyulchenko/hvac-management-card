@@ -54,6 +54,10 @@
                 "external_entity": "A sensor apart from the HVAC, like a room thermometer.",
                 "graph_external": "Only when the external sensor is a temperature."
               }
+            },
+            "hvac-compact": {
+              "name": "HVAC compact",
+              "description": "The HVAC at a glance: the current temperature, a power switch and the thermostat in the corners, the power and a temperature graph."
             }
           }
         }

@@ -56,7 +56,7 @@ import { DEFAULTS, GRAPH_WIDTHS } from "./types";
 
 const HOUR = 3600000;
 
-const MODE_ICONS: Record<string, string> = {
+export const MODE_ICONS: Record<string, string> = {
   heat: mdiFire,
   cool: mdiSnowflake,
   heat_cool: mdiThermostatAuto,
@@ -102,15 +102,15 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   @property({ attribute: false }) public hass?: HomeAssistant;
 
-  @state() private _config?: HvacManagementCardConfig;
+  @state() protected _config?: HvacManagementCardConfig;
 
-  @state() private _history: History = EMPTY_HISTORY;
+  @state() protected _history: History = EMPTY_HISTORY;
 
   // The time under the pointer on the graph
   @state() private _hoverTime?: number;
 
   // Moves the graph on while no new values come
-  @state() private _now = Date.now();
+  @state() protected _now = Date.now();
 
   private _unsubscribe?: Promise<(() => Promise<void>) | undefined>;
 
@@ -317,6 +317,25 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   private _renderThermostat(stateObj: HassEntity, unit: TemperatureUnit) {
     const localize = localizer(this.hass!);
+    const target = this._targetText(stateObj, unit);
+    const off = stateObj.state === "off" || stateObj.state === UNAVAILABLE;
+    return html`<button
+      class=${off ? "action thermostat" : "action thermostat on"}
+      .title=${localize("ui.panel.lovelace.cards.hvac-management.thermostat")}
+      @click=${() => this._moreInfo(this._config!.entity)}
+    >
+      <ha-svg-icon
+        .path=${MODE_ICONS[stateObj.state] ?? mdiThermostat}
+      ></ha-svg-icon>
+      <span class="action-value">${target}</span>
+      <span class="action-label"
+        >${this.hass!.formatEntityState(stateObj)}</span
+      >
+    </button>`;
+  }
+
+  /** The target temperature, from its own entity or the climate entity. */
+  protected _targetText(stateObj: HassEntity, unit: TemperatureUnit): string {
     const attributes = stateObj.attributes;
     const systemUnit = this.hass!.config.unit_system.temperature;
     const targetEntity = this._config!.target_entity;
@@ -338,20 +357,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
               unit
             )}`
           : this.hass!.formatEntityState(stateObj);
-    const off = stateObj.state === "off" || stateObj.state === UNAVAILABLE;
-    return html`<button
-      class=${off ? "action thermostat" : "action thermostat on"}
-      .title=${localize("ui.panel.lovelace.cards.hvac-management.thermostat")}
-      @click=${() => this._moreInfo(this._config!.entity)}
-    >
-      <ha-svg-icon
-        .path=${MODE_ICONS[stateObj.state] ?? mdiThermostat}
-      ></ha-svg-icon>
-      <span class="action-value">${target}</span>
-      <span class="action-label"
-        >${this.hass!.formatEntityState(stateObj)}</span
-      >
-    </button>`;
+    return target;
   }
 
   private _renderSwitch() {
@@ -527,7 +533,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   // --- History --------------------------------------------------------------------
 
-  private _hours(): number {
+  protected _hours(): number {
     const hours = Number(this._config?.graph_hours ?? DEFAULTS.graph_hours);
     return hours > 0 ? Math.min(hours, 168) : DEFAULTS.graph_hours;
   }
@@ -547,7 +553,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
   }
 
   /** The unit of the target entity: its own, else that of Home Assistant. */
-  private _targetUnit(): string {
+  protected _targetUnit(): string {
     const unit =
       this.hass!.states[this._config!.target_entity!]?.attributes
         .unit_of_measurement;
@@ -660,7 +666,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     this._hoverTime = start + fraction * (end - start);
   }
 
-  private _moreInfo(entityId: string): void {
+  protected _moreInfo(entityId: string): void {
     fireEvent(this, "hass-more-info", { entityId });
   }
 
@@ -675,20 +681,20 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     ].filter((entityId): entityId is string => Boolean(entityId));
   }
 
-  private _unit(): TemperatureUnit {
+  protected _unit(): TemperatureUnit {
     return displayUnit(
       this._config!.temperature_unit,
       this.hass!.config.unit_system.temperature
     );
   }
 
-  private _formatNumber(value: number): string {
+  protected _formatNumber(value: number): string {
     return new Intl.NumberFormat(this.hass!.language, {
       maximumFractionDigits: 1,
     }).format(value);
   }
 
-  private _formatTemperature(
+  protected _formatTemperature(
     value: unknown,
     from: string,
     to: TemperatureUnit

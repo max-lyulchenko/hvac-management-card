@@ -1,7 +1,9 @@
 // The HVAC management card for Home Assistant:
 // - custom:hvac-management-card, an HVAC to manage, normal or wide
+// - custom:hvac-compact-card, the HVAC at a glance
 import { restoreDefine } from "./guard-define";
 import { HvacManagementCard } from "./cards/hvac-management-card";
+import { HvacCompactCard } from "./cards/hvac-compact-card";
 import "./editors/hvac-management-card-editor";
 import { localizer } from "./localize";
 
@@ -30,21 +32,20 @@ const english = localizer({
 
 const DOCS = "https://github.com/max-lyulchenko/hvac-management-card";
 
-if (
-  !windowWithCards.customCards?.some(
-    (card) => card.type === "hvac-management-card"
-  )
-) {
-  windowWithCards.customCards ??= [];
-  windowWithCards.customCards.push({
-    type: "hvac-management-card",
-    name: english("ui.panel.lovelace.editor.card.hvac-management.name"),
-    description: english(
-      "ui.panel.lovelace.editor.card.hvac-management.description"
-    ),
-    preview: true,
-    documentationURL: DOCS,
-  });
+for (const [type, key] of [
+  ["hvac-management-card", "hvac-management"],
+  ["hvac-compact-card", "hvac-compact"],
+]) {
+  if (!windowWithCards.customCards?.some((card) => card.type === type)) {
+    windowWithCards.customCards ??= [];
+    windowWithCards.customCards.push({
+      type,
+      name: english(`ui.panel.lovelace.editor.card.${key}.name`),
+      description: english(`ui.panel.lovelace.editor.card.${key}.description`),
+      preview: true,
+      documentationURL: DOCS,
+    });
+  }
 }
 
 // eslint-disable-next-line no-console
@@ -54,4 +55,4 @@ console.info(
   "color: #1565c0; background: white; font-weight: 700"
 );
 
-export { HvacManagementCard };
+export { HvacCompactCard, HvacManagementCard };

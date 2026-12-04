@@ -118,6 +118,26 @@ card takes half that, so it fills a one-column section or sits next to
 another card in a two-column one. On a card narrower than 420 px the graph
 goes above the rest. Either can be resized in the dashboard editor.
 
+## Compact card
+
+`custom:hvac-compact-card` shows the HVAC at a glance, one section column
+wide: the power switch in the top left corner, the current temperature in
+the middle, the thermostat (target temperature, opens the climate dialog) in
+the top right corner, the power below, and a graph of the temperature along
+the bottom.
+
+```yaml
+type: custom:hvac-compact-card
+entity: climate.living_room
+target_entity: sensor.hvac_target_temperature
+power_entity: sensor.heat_pump_power
+switch_entity: switch.heat_pump
+```
+
+It takes the options of the management card, except `size`, the external
+sensor and the graph layout ones (`graph_width`, `graph_target`,
+`graph_external`).
+
 ## Development
 
 ```sh

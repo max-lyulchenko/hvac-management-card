@@ -1,0 +1,63 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Current",
+            "target": "Target",
+            "power": "Power",
+            "thermostat": "Thermostat",
+            "now": "Now",
+            "no_history": "No history yet"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC management",
+              "description": "Manages an HVAC: a temperature graph, the current temperature, an external sensor, power, the thermostat and a power switch. Normal or wide.",
+              "size": "Size",
+              "sizes": {
+                "normal": "Normal (half width)",
+                "wide": "Wide (full width)"
+              },
+              "temperature_unit": "Temperature unit",
+              "temperature_units": {
+                "auto": "As in Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Sensors",
+              "target_entity": "Target temperature entity",
+              "power_entity": "Power sensor",
+              "external_entity": "External sensor",
+              "external_name": "External sensor name",
+              "power_switch": "Power switch",
+              "switch_entity": "Switch of the HVAC",
+              "switch_name": "Switch name",
+              "graph": "Temperature graph",
+              "show_graph": "Show the graph",
+              "graph_width": "Graph width",
+              "graph_widths": {
+                "half": "1/2 of the card",
+                "two_thirds": "2/3 of the card",
+                "three_quarters": "3/4 of the card"
+              },
+              "graph_hours": "Hours to show",
+              "graph_target": "Draw the target temperature",
+              "graph_external": "Draw the external sensor",
+              "helpers": {
+                "size": "Normal puts the graph above the readings, wide beside them.",
+                "temperature_unit": "Temperatures are converted to this unit.",
+                "target_entity": "Leave empty to use the target of the climate entity. A sensor, number or input number, like a template helper.",
+                "external_entity": "A sensor apart from the HVAC, like a room thermometer.",
+                "graph_external": "Only when the external sensor is a temperature."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

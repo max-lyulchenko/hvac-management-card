@@ -51,12 +51,13 @@ import {
   isTemperatureUnit,
   toWatts,
 } from "../temperature";
-import type { HvacManagementCardConfig } from "./types";
+import type { CardLayout, HvacManagementCardConfig } from "./types";
+import { compactStyles } from "./compact-styles";
 import { DEFAULTS, GRAPH_WIDTHS } from "./types";
 
 const HOUR = 3600000;
 
-export const MODE_ICONS: Record<string, string> = {
+const MODE_ICONS: Record<string, string> = {
   heat: mdiFire,
   cool: mdiSnowflake,
   heat_cool: mdiThermostatAuto,
@@ -75,10 +76,17 @@ interface HistoryMessage {
 interface History {
   current: Point[];
   target: Point[];
-  external: Point[];
 }
 
-const EMPTY_HISTORY: History = { current: [], target: [], external: [] };
+/** A line of the graph. */
+interface GraphSeries {
+  key: keyof History;
+  label: string;
+  points: Point[];
+  stepped?: boolean;
+}
+
+const EMPTY_HISTORY: History = { current: [], target: [] };
 
 @customElement("hvac-management-card")
 export class HvacManagementCard extends LitElement implements LovelaceCard {
@@ -127,21 +135,32 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
   }
 
   public getCardSize(): number {
-    return this._wide() ? 5 : 8;
+    return { compact: 6, normal: 8, wide: 5 }[this._layout()] ?? 8;
   }
 
   // Wide: the full section, the graph beside the readings. Normal: half of
-  // it, where the graph goes above the readings.
+  // it, where the graph goes above the readings. Compact: half of it, the
+  // temperature at a glance.
   public getGridOptions(): LovelaceGridOptions {
+    if (this._layout() === "compact") {
+      // Six rows, up to twelve (four times the three of a short card)
+      return {
+        columns: 12,
+        rows: 6,
+        min_columns: 6,
+        min_rows: 3,
+        max_rows: 12,
+      };
+    }
     return {
-      columns: this._wide() ? "full" : 12,
+      columns: this._layout() === "wide" ? "full" : 12,
       rows: "auto",
       min_columns: 6,
     };
   }
 
-  private _wide(): boolean {
-    return (this._config?.size ?? DEFAULTS.size) === "wide";
+  private _layout(): CardLayout {
+    return this._config?.layout ?? DEFAULTS.layout;
   }
 
   public connectedCallback(): void {
@@ -195,6 +214,10 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         ${createEntityNotFoundWarning(localize, this.hass.config)}
         (${this._config.entity})
       </ha-card>`;
+    }
+
+    if (this._layout() === "compact") {
+      return this._renderCompact(stateObj);
     }
 
     const config = this._config;
@@ -389,50 +412,9 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   private _renderGraph(unit: TemperatureUnit) {
     const localize = localizer(this.hass!);
-    const config = this._config!;
     const end = Math.max(this._now, Date.now() - 1000);
     const start = end - this._hours() * HOUR;
-    const systemUnit = this.hass!.config.unit_system.temperature;
-    const toUnit = (from: string) => (points: Point[]) =>
-      pointsSince(points, start).map((point) => ({
-        t: point.t,
-        v: convertTemperature(point.v, from, unit),
-      }));
-
-    const series: {
-      key: keyof History;
-      label: string;
-      points: Point[];
-      stepped?: boolean;
-    }[] = [
-      {
-        key: "current",
-        label: localize("ui.panel.lovelace.cards.hvac-management.current"),
-        points: toUnit(systemUnit)(this._history.current),
-      },
-    ];
-    if (config.graph_target ?? DEFAULTS.graph_target) {
-      series.push({
-        key: "target",
-        label: localize("ui.panel.lovelace.cards.hvac-management.target"),
-        points: toUnit(config.target_entity ? this._targetUnit() : systemUnit)(
-          this._history.target
-        ),
-        stepped: true,
-      });
-    }
-    const externalUnit = this._externalGraphUnit();
-    if (externalUnit) {
-      const externalState = this.hass!.states[config.external_entity!];
-      series.push({
-        key: "external",
-        label:
-          config.external_name ??
-          externalState?.attributes.friendly_name ??
-          config.external_entity!,
-        points: toUnit(externalUnit)(this._history.external),
-      });
-    }
+    const series = this._graphSeries(start, unit);
 
     const [low, high] = yRange(series.map((line) => line.points));
     const tick = Math.max(1, Math.ceil((high - low) / 4));
@@ -493,27 +475,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
                 : nothing
             }
           </svg>
-          ${
-            this._hoverTime !== undefined
-              ? html`<div
-                  class=${hoverX! > 50 ? "tooltip left" : "tooltip"}
-                  style="left: ${hoverX}%"
-                >
-                  <div class="time">${this._formatTime(this._hoverTime)}</div>
-                  ${series.map((line) => {
-                    const value = valueAt(line.points, this._hoverTime!);
-                    return html`<div class="key ${line.key}">
-                      <span class="swatch"></span>${line.label}:
-                      ${
-                        value === undefined
-                          ? "—"
-                          : `${this._formatNumber(value)} ${unit}`
-                      }
-                    </div>`;
-                  })}
-                </div>`
-              : nothing
-          }
+          ${this._renderTooltip(series, unit, hoverX)}
           ${
             series[0].points.length === 0
               ? html`<div class="empty">
@@ -531,25 +493,264 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     </div>`;
   }
 
+  /** The lines of the graph from `start` on, in `unit`. */
+  private _graphSeries(start: number, unit: TemperatureUnit): GraphSeries[] {
+    const localize = localizer(this.hass!);
+    const config = this._config!;
+    const systemUnit = this.hass!.config.unit_system.temperature;
+    const toUnit = (from: string) => (points: Point[]) =>
+      pointsSince(points, start).map((point) => ({
+        t: point.t,
+        v: convertTemperature(point.v, from, unit),
+      }));
+
+    const series: GraphSeries[] = [
+      {
+        key: "current",
+        label: localize("ui.panel.lovelace.cards.hvac-management.current"),
+        points: toUnit(systemUnit)(this._history.current),
+      },
+    ];
+    if (config.graph_target ?? DEFAULTS.graph_target) {
+      series.push({
+        key: "target",
+        label: localize("ui.panel.lovelace.cards.hvac-management.target"),
+        points: toUnit(config.target_entity ? this._targetUnit() : systemUnit)(
+          this._history.target
+        ),
+        stepped: true,
+      });
+    }
+    return series;
+  }
+
+  /** The values of `series` at the time under the pointer. */
+  private _renderTooltip(
+    series: GraphSeries[],
+    unit: TemperatureUnit,
+    hoverX: number | undefined
+  ) {
+    if (this._hoverTime === undefined) {
+      return nothing;
+    }
+    return html`<div
+      class=${hoverX! > 50 ? "tooltip left" : "tooltip"}
+      style="left: ${hoverX}%"
+    >
+      <div class="time">${this._formatTime(this._hoverTime)}</div>
+      ${series.map((line) => {
+        const value = valueAt(line.points, this._hoverTime!);
+        return html`<div class="key ${line.key}">
+          <span class="swatch"></span>${line.label}:
+          ${value === undefined ? "—" : `${this._formatNumber(value)} ${unit}`}
+        </div>`;
+      })}
+    </div>`;
+  }
+
+  // --- Compact layout -----------------------------------------------------------
+  // The style of the user's draft: the switch in the top left corner, the
+  // current temperature in the middle, the thermostat (target) in the top
+  // right corner, then the external sensor and the power, and the graph
+  // filling the bottom of the card, edge to edge.
+
+  private _renderCompact(stateObj: HassEntity) {
+    const localize = localizer(this.hass!);
+    const config = this._config!;
+    const unit = this._unit();
+    const name =
+      config.name ?? stateObj.attributes.friendly_name ?? stateObj.entity_id;
+    const off = stateObj.state === "off" || stateObj.state === UNAVAILABLE;
+    const showGraph = config.show_graph ?? DEFAULTS.show_graph;
+
+    return html`
+      <ha-card class="compact" style="--hvac-color: ${stateColorCss(stateObj)}">
+        <div class="top">
+          ${this._renderCornerSwitch()}
+          <button
+            class="temperature"
+            @click=${() => this._moreInfo(config.entity)}
+          >
+            <span class="name">${name}</span>
+            <span class="value"
+              >${this._formatTemperature(
+                stateObj.attributes.current_temperature,
+                this.hass!.config.unit_system.temperature,
+                unit
+              )}</span
+            >
+          </button>
+          <button
+            class=${off ? "corner thermostat" : "corner thermostat on"}
+            .title=${localize(
+              "ui.panel.lovelace.cards.hvac-management.thermostat"
+            )}
+            @click=${() => this._moreInfo(config.entity)}
+          >
+            <ha-svg-icon
+              .path=${MODE_ICONS[stateObj.state] ?? mdiThermostat}
+            ></ha-svg-icon>
+            <span class="corner-value"
+              >${this._targetText(stateObj, unit)}</span
+            >
+          </button>
+        </div>
+        ${this._renderCompactReadings(unit)}
+        ${
+          showGraph
+            ? this._renderCompactGraph(unit)
+            : html`<div class="end"></div>`
+        }
+      </ha-card>
+    `;
+  }
+
+  private _renderCornerSwitch() {
+    const entityId = this._config!.switch_entity;
+    if (!entityId) {
+      return html`<span class="corner-space"></span>`;
+    }
+    const stateObj = this.hass!.states[entityId];
+    const available = stateObj && stateObj.state !== UNAVAILABLE;
+    const on = available && !STATES_OFF.includes(stateObj.state);
+    const label =
+      this._config!.switch_name ??
+      stateObj?.attributes.friendly_name ??
+      entityId;
+    return html`<button
+      class=${on ? "corner switch on" : "corner switch"}
+      style=${stateObj ? `--switch-color: ${stateColorCss(stateObj)}` : ""}
+      .title=${label}
+      .disabled=${!available}
+      @click=${() => toggleEntity(this.hass!, entityId)}
+    >
+      <ha-svg-icon .path=${mdiPower}></ha-svg-icon>
+      <span class="corner-value"
+        >${stateObj ? this.hass!.formatEntityState(stateObj) : "—"}</span
+      >
+    </button>`;
+  }
+
+  private _renderCompactReadings(unit: TemperatureUnit) {
+    const config = this._config!;
+    if (!config.external_entity && !config.power_entity) {
+      return nothing;
+    }
+    let external: unknown = nothing;
+    if (config.external_entity) {
+      const entityId = config.external_entity;
+      const stateObj = this.hass!.states[entityId];
+      const sensorUnit = stateObj?.attributes.unit_of_measurement;
+      const label =
+        config.external_name ?? stateObj?.attributes.friendly_name ?? entityId;
+      const value = !stateObj
+        ? "—"
+        : isTemperatureUnit(sensorUnit)
+          ? this._formatTemperature(
+              Number(stateObj.state),
+              sensorUnit as string,
+              unit
+            )
+          : this.hass!.formatEntityState(stateObj);
+      external = html`<button
+        class="chip"
+        .title=${label}
+        @click=${() => this._moreInfo(entityId)}
+      >
+        <ha-svg-icon class="external" .path=${mdiThermometer}></ha-svg-icon>
+        <span class="chip-label">${label}</span>
+        <span class="chip-value">${value}</span>
+      </button>`;
+    }
+    let power: unknown = nothing;
+    if (config.power_entity) {
+      const entityId = config.power_entity;
+      const stateObj = this.hass!.states[entityId];
+      const watts = stateObj
+        ? toWatts(
+            Number(stateObj.state),
+            stateObj.attributes.unit_of_measurement
+          )
+        : NaN;
+      power = html`<button
+        class="chip"
+        @click=${() => this._moreInfo(entityId)}
+      >
+        <ha-svg-icon
+          class=${watts > 0 ? "power on" : "power"}
+          .path=${mdiFlash}
+        ></ha-svg-icon>
+        <span class="chip-value"
+          >${
+            isNaN(watts)
+              ? "—"
+              : `${new Intl.NumberFormat(this.hass!.language, {
+                  maximumFractionDigits: 0,
+                }).format(watts)} W`
+          }</span
+        >
+      </button>`;
+    }
+    return html`<div class="readings">${external}${power}</div>`;
+  }
+
+  private _renderCompactGraph(unit: TemperatureUnit) {
+    const end = Math.max(this._now, Date.now() - 1000);
+    const start = end - this._hours() * HOUR;
+    const series = this._graphSeries(start, unit);
+    const [low, high] = yRange(series.map((line) => line.points));
+    const current = series[0].points;
+    const currentPath = linePath(current, start, end, low, high);
+    const x0 = current.length
+      ? ((Math.max(current[0].t, start) - start) / (end - start)) * 100
+      : 0;
+    const hoverX =
+      this._hoverTime !== undefined
+        ? ((this._hoverTime - start) / (end - start)) * 100
+        : undefined;
+    return html`<div
+      class="spark-area"
+      @pointermove=${(ev: PointerEvent) => this._hover(ev, start, end)}
+      @pointerleave=${() => {
+        this._hoverTime = undefined;
+      }}
+    >
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        ${
+          currentPath
+            ? svg`<path class="fill" d="${currentPath}V100H${x0}Z"></path>`
+            : nothing
+        }
+        ${[...series]
+          .reverse()
+          .map(
+            (line) =>
+              svg`<path class="line ${line.key}" d=${linePath(
+                line.points,
+                start,
+                end,
+                low,
+                high,
+                line.stepped
+              )}></path>`
+          )}
+        ${
+          hoverX !== undefined
+            ? svg`<line class="cursor" x1=${hoverX} x2=${hoverX} y1="0" y2="100"></line>`
+            : nothing
+        }
+      </svg>
+      <span class="spark-label high">${this._formatNumber(high)}°</span>
+      <span class="spark-label low">${this._formatNumber(low)}°</span>
+      ${this._renderTooltip(series, unit, hoverX)}
+    </div>`;
+  }
+
   // --- History --------------------------------------------------------------------
 
   protected _hours(): number {
     const hours = Number(this._config?.graph_hours ?? DEFAULTS.graph_hours);
     return hours > 0 ? Math.min(hours, 168) : DEFAULTS.graph_hours;
-  }
-
-  /** The unit of the external sensor when it is drawn, else undefined. */
-  private _externalGraphUnit(): string | undefined {
-    const config = this._config!;
-    if (
-      !config.external_entity ||
-      !(config.graph_external ?? DEFAULTS.graph_external)
-    ) {
-      return undefined;
-    }
-    const unit =
-      this.hass?.states[config.external_entity]?.attributes.unit_of_measurement;
-    return isTemperatureUnit(unit) ? unit : undefined;
   }
 
   /** The unit of the target entity: its own, else that of Home Assistant. */
@@ -573,9 +774,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       (config.graph_target ?? DEFAULTS.graph_target)
     ) {
       entityIds.push(config.target_entity);
-    }
-    if (this._externalGraphUnit()) {
-      entityIds.push(config.external_entity!);
     }
     const show = config.show_graph ?? DEFAULTS.show_graph;
     const hours = this._hours();
@@ -640,9 +838,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     const targetRows = config.target_entity
       ? message.states[config.target_entity]
       : climateRows;
-    const externalRows = config.external_entity
-      ? message.states[config.external_entity]
-      : undefined;
     this._history = {
       current: add(this._history.current, climateRows, "current_temperature"),
       target: add(
@@ -650,7 +845,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         targetRows,
         config.target_entity ? undefined : "temperature"
       ),
-      external: add(this._history.external, externalRows),
     };
     this._now = Date.now();
   }
@@ -712,305 +906,308 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     return new Date(time).toLocaleTimeString(this.hass!.language, options);
   }
 
-  static styles = css`
-    ha-card {
-      padding: 12px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      container-type: inline-size;
-      --current-color: var(--blue-color, #2196f3);
-      --target-color: var(--orange-color, #ff9800);
-      --external-color: var(--green-color, #4caf50);
-    }
-    .warning {
-      color: var(--warning-color);
-    }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .name {
-      font-weight: 500;
-      font-size: 16px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .state {
-      color: var(--hvac-color);
-      font-size: 14px;
-      white-space: nowrap;
-    }
-    .body {
-      display: flex;
-      gap: 12px;
-      align-items: stretch;
-    }
-    .graph {
-      flex: 0 0 calc(var(--graph-width) - 6px);
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .side {
-      flex: 1 1 0;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .no-graph .side {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    }
-    @container (max-width: 420px) {
-      .body {
+  static styles = [
+    compactStyles,
+    css`
+      ha-card {
+        padding: 12px 16px 16px;
+        display: flex;
         flex-direction: column;
+        gap: 12px;
+        container-type: inline-size;
+        --current-color: var(--blue-color, #2196f3);
+        --target-color: var(--orange-color, #ff9800);
+        --external-color: var(--green-color, #4caf50);
+      }
+      .warning {
+        color: var(--warning-color);
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .name {
+        font-weight: 500;
+        font-size: 16px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .state {
+        color: var(--hvac-color);
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .body {
+        display: flex;
+        gap: 12px;
+        align-items: stretch;
       }
       .graph {
-        flex-basis: auto;
+        flex: 0 0 calc(var(--graph-width) - 6px);
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
       }
       .side {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .no-graph .side {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       }
-      .side .main,
-      .side .buttons {
-        grid-column: 1 / -1;
+      @container (max-width: 420px) {
+        .body {
+          flex-direction: column;
+        }
+        .graph {
+          flex-basis: auto;
+        }
+        .side {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .side .main,
+        .side .buttons {
+          grid-column: 1 / -1;
+        }
       }
-    }
 
-    /* Graph */
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 12px;
-      font-size: 12px;
-      color: var(--secondary-text-color);
-    }
-    .key {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .swatch {
-      width: 12px;
-      height: 3px;
-      border-radius: 2px;
-      background: var(--key-color);
-    }
-    .current {
-      --key-color: var(--current-color);
-    }
-    .target {
-      --key-color: var(--target-color);
-    }
-    .external {
-      --key-color: var(--external-color);
-    }
-    .plot-area {
-      flex: 1;
-      display: flex;
-      min-height: 150px;
-    }
-    .y-axis {
-      position: relative;
-      width: 30px;
-      flex: none;
-      font-size: 11px;
-      color: var(--secondary-text-color);
-    }
-    .y-axis span {
-      position: absolute;
-      right: 4px;
-      transform: translateY(-50%);
-    }
-    .plot {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      touch-action: pan-y;
-    }
-    svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-    .grid {
-      stroke: var(--divider-color);
-      stroke-width: 1;
-      vector-effect: non-scaling-stroke;
-    }
-    .line {
-      fill: none;
-      stroke: var(--key-color);
-      stroke-width: 2;
-      stroke-linejoin: round;
-      vector-effect: non-scaling-stroke;
-    }
-    .line.target {
-      stroke-dasharray: 4 3;
-      stroke-width: 1.5;
-    }
-    .cursor {
-      stroke: var(--secondary-text-color);
-      stroke-width: 1;
-      vector-effect: non-scaling-stroke;
-    }
-    .tooltip {
-      position: absolute;
-      top: 0;
-      transform: translateX(8px);
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: var(--card-background-color, white);
-      box-shadow: var(--ha-card-box-shadow, 0 2px 6px rgba(0, 0, 0, 0.25));
-      border: 1px solid var(--divider-color);
-      font-size: 12px;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .tooltip.left {
-      transform: translateX(calc(-100% - 8px));
-    }
-    .tooltip .key {
-      display: flex;
-    }
-    .tooltip .time {
-      font-weight: 500;
-      margin-bottom: 2px;
-    }
-    .empty {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--secondary-text-color);
-      font-size: 12px;
-    }
-    .x-axis {
-      display: flex;
-      justify-content: space-between;
-      padding-left: 30px;
-      font-size: 11px;
-      color: var(--secondary-text-color);
-    }
+      /* Graph */
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        font-size: 12px;
+        color: var(--secondary-text-color);
+      }
+      .key {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .swatch {
+        width: 12px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--key-color);
+      }
+      .current {
+        --key-color: var(--current-color);
+      }
+      .target {
+        --key-color: var(--target-color);
+      }
+      .external {
+        --key-color: var(--external-color);
+      }
+      .plot-area {
+        flex: 1;
+        display: flex;
+        min-height: 150px;
+      }
+      .y-axis {
+        position: relative;
+        width: 30px;
+        flex: none;
+        font-size: 11px;
+        color: var(--secondary-text-color);
+      }
+      .y-axis span {
+        position: absolute;
+        right: 4px;
+        transform: translateY(-50%);
+      }
+      .plot {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        touch-action: pan-y;
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .grid {
+        stroke: var(--divider-color);
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+      }
+      .line {
+        fill: none;
+        stroke: var(--key-color);
+        stroke-width: 2;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+      }
+      .line.target {
+        stroke-dasharray: 4 3;
+        stroke-width: 1.5;
+      }
+      .cursor {
+        stroke: var(--secondary-text-color);
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+      }
+      .tooltip {
+        position: absolute;
+        top: 0;
+        transform: translateX(8px);
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: var(--card-background-color, white);
+        box-shadow: var(--ha-card-box-shadow, 0 2px 6px rgba(0, 0, 0, 0.25));
+        border: 1px solid var(--divider-color);
+        font-size: 12px;
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .tooltip.left {
+        transform: translateX(calc(-100% - 8px));
+      }
+      .tooltip .key {
+        display: flex;
+      }
+      .tooltip .time {
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+      .empty {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--secondary-text-color);
+        font-size: 12px;
+      }
+      .x-axis {
+        display: flex;
+        justify-content: space-between;
+        padding-left: 30px;
+        font-size: 11px;
+        color: var(--secondary-text-color);
+      }
 
-    /* Readings and buttons */
-    button {
-      font: inherit;
-      color: inherit;
-      border: none;
-      cursor: pointer;
-      text-align: start;
-    }
-    .reading {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      grid-template-areas: "icon label" "icon value";
-      align-items: center;
-      column-gap: 8px;
-      padding: 6px 8px;
-      border-radius: var(--ha-border-radius-md, 10px);
-      background: none;
-    }
-    .reading:hover {
-      background: var(--secondary-background-color);
-    }
-    .reading ha-svg-icon {
-      grid-area: icon;
-      --mdc-icon-size: 20px;
-      color: var(--key-color, var(--secondary-text-color));
-    }
-    .reading .label {
-      grid-area: label;
-    }
-    .reading .value {
-      grid-area: value;
-    }
-    .reading.main {
-      grid-template-columns: 1fr;
-      grid-template-areas: "label" "value";
-    }
-    .power {
-      --key-color: var(--secondary-text-color);
-    }
-    .power.on {
-      --key-color: var(--amber-color, #ffc107);
-    }
-    .label {
-      color: var(--secondary-text-color);
-      font-size: 12px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .value {
-      font-size: 16px;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .value.big {
-      font-size: 28px;
-      font-weight: 400;
-      line-height: 1.2;
-    }
-    .buttons {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-      gap: 6px;
-    }
-    .action {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      grid-template-areas: "icon value" "icon label";
-      align-items: center;
-      column-gap: 6px;
-      padding: 8px;
-      border-radius: var(--ha-border-radius-md, 10px);
-      background: var(--secondary-background-color);
-      min-width: 0;
-    }
-    .action ha-svg-icon {
-      grid-area: icon;
-      --mdc-icon-size: 22px;
-    }
-    .action-value {
-      grid-area: value;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .action-label {
-      grid-area: label;
-      font-size: 11px;
-      opacity: 0.8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .thermostat.on ha-svg-icon {
-      color: var(--hvac-color);
-    }
-    .switch.on {
-      background: var(--switch-color);
-      color: var(--text-primary-color, white);
-    }
-    .action:disabled {
-      cursor: default;
-      opacity: 0.5;
-    }
-  `;
+      /* Readings and buttons */
+      button {
+        font: inherit;
+        color: inherit;
+        border: none;
+        cursor: pointer;
+        text-align: start;
+      }
+      .reading {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas: "icon label" "icon value";
+        align-items: center;
+        column-gap: 8px;
+        padding: 6px 8px;
+        border-radius: var(--ha-border-radius-md, 10px);
+        background: none;
+      }
+      .reading:hover {
+        background: var(--secondary-background-color);
+      }
+      .reading ha-svg-icon {
+        grid-area: icon;
+        --mdc-icon-size: 20px;
+        color: var(--key-color, var(--secondary-text-color));
+      }
+      .reading .label {
+        grid-area: label;
+      }
+      .reading .value {
+        grid-area: value;
+      }
+      .reading.main {
+        grid-template-columns: 1fr;
+        grid-template-areas: "label" "value";
+      }
+      .power {
+        --key-color: var(--secondary-text-color);
+      }
+      .power.on {
+        --key-color: var(--amber-color, #ffc107);
+      }
+      .label {
+        color: var(--secondary-text-color);
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .value {
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .value.big {
+        font-size: 28px;
+        font-weight: 400;
+        line-height: 1.2;
+      }
+      .buttons {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        gap: 6px;
+      }
+      .action {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas: "icon value" "icon label";
+        align-items: center;
+        column-gap: 6px;
+        padding: 8px;
+        border-radius: var(--ha-border-radius-md, 10px);
+        background: var(--secondary-background-color);
+        min-width: 0;
+      }
+      .action ha-svg-icon {
+        grid-area: icon;
+        --mdc-icon-size: 22px;
+      }
+      .action-value {
+        grid-area: value;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .action-label {
+        grid-area: label;
+        font-size: 11px;
+        opacity: 0.8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .thermostat.on ha-svg-icon {
+        color: var(--hvac-color);
+      }
+      .switch.on {
+        background: var(--switch-color);
+        color: var(--text-primary-color, white);
+      }
+      .action:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+    `,
+  ];
 }
 
 declare global {

@@ -4,7 +4,7 @@ An advanced HVAC management card for Home Assistant dashboards.
 
 The card brings an HVAC together in one place:
 
-- a graph of the room temperature (with the target and an external sensor),
+- a graph of the room temperature (with the target),
   on 1/2, 2/3 or 3/4 of the card width;
 - the current temperature, in °C or °F whatever Home Assistant uses;
 - an external sensor, like a room thermometer;
@@ -13,11 +13,16 @@ The card brings an HVAC together in one place:
   climate dialog;
 - a switch that powers the HVAC on and off.
 
-It comes in two sizes, set with `size`:
+It has three card modes, set with `layout` (**Card mode** in the editor):
 
 - **Normal** (default): half a section (12 grid columns), the graph above the
   readings.
 - **Wide**: the full section, the graph beside the readings.
+- **Compact**: half a section, in its own style: the power switch and the
+  thermostat in the top corners, the current temperature between them, the
+  external sensor and the power below, and the graph filling the rest of the
+  card, edge to edge. It is 6 rows high in a sections view and can be
+  resized from 3 to 12.
 
 Everything can be set in the card editor.
 
@@ -41,7 +46,7 @@ add it as a dashboard resource: `/local/hvac-management-card.js`, type
 type: custom:hvac-management-card
 entity: climate.living_room
 name: Living room
-size: wide
+layout: wide
 temperature_unit: celsius
 target_entity: sensor.hvac_target_temperature
 power_entity: sensor.heat_pump_power
@@ -57,7 +62,7 @@ graph_hours: 24
 | ------------------ | ---------------- | -------------------------------------------------------------- |
 | `entity`           | (required)       | A `climate` entity                                             |
 | `name`             | entity name      | The title                                                      |
-| `size`             | `normal`         | `normal` (half a section) or `wide` (the full section)         |
+| `layout`           | `normal`         | `normal`, `wide` or `compact` (see above)                      |
 | `temperature_unit` | `auto`           | `auto` (as in Home Assistant), `celsius` or `fahrenheit`       |
 | `target_entity`    | climate target   | The target temperature: a `sensor`, `number` or `input_number` |
 | `power_entity`     |                  | A power sensor (W, kW or MW), shown in W                       |
@@ -69,7 +74,6 @@ graph_hours: 24
 | `graph_width`      | `three_quarters` | `half`, `two_thirds` or `three_quarters` of the card           |
 | `graph_hours`      | `24`             | Hours of history in the graph (1–168)                          |
 | `graph_target`     | `true`           | Draw the target temperature                                    |
-| `graph_external`   | `true`           | Draw the external sensor, when it is a temperature             |
 
 ### The target temperature entity
 
@@ -118,25 +122,10 @@ card takes half that, so it fills a one-column section or sits next to
 another card in a two-column one. On a card narrower than 420 px the graph
 goes above the rest. Either can be resized in the dashboard editor.
 
-## Compact card
+### Compact mode
 
-`custom:hvac-compact-card` shows the HVAC at a glance, one section column
-wide: the power switch in the top left corner, the current temperature in
-the middle, the thermostat (target temperature, opens the climate dialog) in
-the top right corner, the power below, and a graph of the temperature along
-the bottom.
-
-```yaml
-type: custom:hvac-compact-card
-entity: climate.living_room
-target_entity: sensor.hvac_target_temperature
-power_entity: sensor.heat_pump_power
-switch_entity: switch.heat_pump
-```
-
-It takes the options of the management card, except `size`, the external
-sensor and the graph layout ones (`graph_width`, `graph_target`,
-`graph_external`).
+The compact mode takes every option but `graph_width`: its graph always
+spans the card (the editor hides that field).
 
 ## Development
 

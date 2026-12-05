@@ -16,11 +16,12 @@
           "card": {
             "hvac-management": {
               "name": "HVAC management",
-              "description": "Manages an HVAC: a temperature graph, the current temperature, an external sensor, power, the thermostat and a power switch. Normal or wide.",
-              "size": "Size",
-              "sizes": {
-                "normal": "Normal (half width)",
-                "wide": "Wide (full width)"
+              "description": "Manages an HVAC: a temperature graph, the current temperature, an external sensor, power, the thermostat and a power switch. Normal, wide or compact.",
+              "layout": "Card mode",
+              "layouts": {
+                "normal": "Normal",
+                "wide": "Wide",
+                "compact": "Compact"
               },
               "temperature_unit": "Temperature unit",
               "temperature_units": {
@@ -46,18 +47,12 @@
               },
               "graph_hours": "Hours to show",
               "graph_target": "Draw the target temperature",
-              "graph_external": "Draw the external sensor",
               "helpers": {
-                "size": "Normal puts the graph above the readings, wide beside them.",
+                "layout": "Normal: half width, the graph above the readings. Wide: full width, the graph beside them. Compact: half width, the temperature at a glance.",
                 "temperature_unit": "Temperatures are converted to this unit.",
                 "target_entity": "Leave empty to use the target of the climate entity. A sensor, number or input number, like a template helper.",
-                "external_entity": "A sensor apart from the HVAC, like a room thermometer.",
-                "graph_external": "Only when the external sensor is a temperature."
+                "external_entity": "A sensor apart from the HVAC, like a room thermometer."
               }
-            },
-            "hvac-compact": {
-              "name": "HVAC compact",
-              "description": "The HVAC at a glance: the current temperature, a power switch and the thermostat in the corners, the power and a temperature graph."
             }
           }
         }

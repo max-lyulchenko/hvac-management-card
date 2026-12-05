@@ -29,7 +29,7 @@ const cardConfigStruct = assign(
   object({
     entity: string(),
     name: optional(string()),
-    size: optional(enums(["normal", "wide"])),
+    layout: optional(enums(["normal", "wide", "compact"])),
     temperature_unit: optional(enums(["auto", "celsius", "fahrenheit"])),
     target_entity: optional(string()),
     power_entity: optional(string()),
@@ -41,7 +41,6 @@ const cardConfigStruct = assign(
     graph_hours: optional(number()),
     graph_width: optional(enums(["half", "two_thirds", "three_quarters"])),
     graph_target: optional(boolean()),
-    graph_external: optional(boolean()),
   })
 );
 
@@ -57,13 +56,13 @@ const schema = memoizeOne(
       },
       { name: "name", selector: { text: {} } },
       {
-        name: "size",
+        name: "layout",
         selector: {
           select: {
             mode: "box",
-            options: ["normal", "wide"].map((value) => ({
+            options: ["normal", "wide", "compact"].map((value) => ({
               value,
-              label: localize(`${KEY}.sizes.${value}`),
+              label: localize(`${KEY}.layouts.${value}`),
             })),
           },
         },
@@ -153,7 +152,6 @@ const schema = memoizeOne(
             },
           },
           { name: "graph_target", selector: { boolean: {} } },
-          { name: "graph_external", selector: { boolean: {} } },
         ],
       },
     ] as const satisfies (HaFormSchema & Record<string, unknown>)[]
@@ -161,15 +159,8 @@ const schema = memoizeOne(
 
 type Field = SchemaUnion<ReturnType<typeof schema>>;
 
-// The compact card has no size, external sensor or graph layout options
-const NOT_COMPACT = new Set([
-  "size",
-  "external_entity",
-  "external_name",
-  "graph_width",
-  "graph_target",
-  "graph_external",
-]);
+// The compact layout draws its graph across the whole card
+const NOT_COMPACT = new Set(["graph_width"]);
 
 const withoutFields = (fields: readonly HaFormSchema[]): HaFormSchema[] =>
   fields
@@ -210,7 +201,7 @@ export class HvacManagementCardEditor
       .hass=${this.hass}
       .data=${{ ...DEFAULTS, ...this._config }}
       .schema=${
-        this._config.type === "custom:hvac-compact-card"
+        this._config.layout === "compact"
           ? compactSchema(schema(localize))
           : schema(localize)
       }
@@ -250,10 +241,9 @@ export class HvacManagementCardEditor
   private _computeHelper = (field: Field) => {
     const localize = localizer(this.hass!);
     switch (field.name) {
-      case "size":
+      case "layout":
       case "target_entity":
       case "external_entity":
-      case "graph_external":
       case "temperature_unit":
         return localize(`${KEY}.helpers.${field.name}`);
       default:

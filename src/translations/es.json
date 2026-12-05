@@ -39,7 +39,7 @@
               "graph_hours": "Horas en el gráfico",
               "graph_target": "Mostrar la temperatura objetivo",
               "helpers": {
-                "mode": "House keep omite todo lo relacionado con la electricidad: la potencia y el interruptor de alimentación. Ingeniero reduce el interruptor a una pestaña estrecha: tócala para deslizarlo y tócala otra vez para conmutar.",
+                "mode": "House keep omite todo lo relacionado con la electricidad: la potencia y el interruptor de alimentación. Ingeniero: cuanta más calefacción hace falta, más ancho es el interruptor: media anchura cuando no hace falta, anchura completa cuando hace falta lo antes posible.",
                 "temperature_unit": "Las temperaturas se convierten a esta unidad.",
                 "target_entity": "Déjalo vacío para usar el objetivo de la entidad de clima. Un sensor, number o input number, como un ayudante de plantilla.",
                 "external_entity": "Un sensor independiente del HVAC, como un termómetro de habitación."

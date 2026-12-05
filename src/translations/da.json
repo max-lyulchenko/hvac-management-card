@@ -39,7 +39,7 @@
               "graph_hours": "Timer i grafen",
               "graph_target": "Vis måltemperaturen",
               "helpers": {
-                "mode": "House keep udelader alt om elektricitet: effekten og strømafbryderen. Ingeniør gør strømafbryderen til en smal fane: tryk for at trække den frem, tryk igen for at skifte.",
+                "mode": "House keep udelader alt om elektricitet: effekten og strømafbryderen. Ingeniør: jo mere varme der er brug for, jo bredere er strømafbryderen: halv bredde, når der ikke er brug for varme, fuld bredde, når der er brug for den hurtigst muligt.",
                 "temperature_unit": "Temperaturer omregnes til denne enhed.",
                 "target_entity": "Lad stå tomt for at bruge klimaenhedens mål. En sensor, number eller input number, fx en skabelonhjælper.",
                 "external_entity": "En sensor uden for HVAC'en, fx et rumtermometer."

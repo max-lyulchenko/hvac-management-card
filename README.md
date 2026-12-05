@@ -16,9 +16,11 @@ Three modes, set with `mode` (**Mode** in the editor):
 - **Standard** (default): all of the above.
 - **House keep** (`house_keep`): nothing about electricity, so no power and
   no power switch; the graph then runs from the left edge to the thermostat.
-- **Engineer** (`engineer`): like standard, but the power switch is a narrow
-  tab on the left edge. Tap it to slide the switch out, tap again to switch;
-  it slides back after 5 seconds. No switching it off by accident.
+- **Engineer** (`engineer`): the width of the power switch shows how much
+  heating is needed: half its full width (40% of the card) when none is
+  needed, full width when it is needed as soon as possible, never below 30%.
+  For now the need is the shortfall below the target temperature (full at
+  2 °C below it); the final criteria are to come.
 
 Everything can be set in the card editor. The card follows the language of Home
 Assistant: English, Ukrainian, Belarusian and the other official languages
@@ -55,21 +57,21 @@ switch_name: Heat pump
 graph_hours: 24
 ```
 
-| Option             | Default        | Description                                                                                      |
-| ------------------ | -------------- | ------------------------------------------------------------------------------------------------ |
-| `entity`           | (required)     | A `climate` entity                                                                               |
-| `name`             | entity name    | The title                                                                                        |
-| `mode`             | `standard`     | `standard`, `house_keep` (no power, no power switch) or `engineer` (the switch slides out first) |
-| `temperature_unit` | `auto`         | `auto` (as in Home Assistant), `celsius` or `fahrenheit`                                         |
-| `target_entity`    | climate target | The target temperature: a `sensor`, `number` or `input_number`                                   |
-| `power_entity`     |                | A power sensor (W, kW or MW), shown in W                                                         |
-| `external_entity`  |                | Another sensor; converted to the unit above if a temperature                                     |
-| `external_name`    | entity name    | The label of the external sensor                                                                 |
-| `switch_entity`    |                | A `switch` or `input_boolean` that powers the HVAC on and off                                    |
-| `switch_name`      | entity name    | The label of the switch                                                                          |
-| `show_graph`       | `true`         | Show the temperature graph                                                                       |
-| `graph_hours`      | `24`           | Hours of history in the graph (1–168)                                                            |
-| `graph_target`     | `true`         | Draw the target temperature                                                                      |
+| Option             | Default        | Description                                                                                                    |
+| ------------------ | -------------- | -------------------------------------------------------------------------------------------------------------- |
+| `entity`           | (required)     | A `climate` entity                                                                                             |
+| `name`             | entity name    | The title                                                                                                      |
+| `mode`             | `standard`     | `standard`, `house_keep` (no power, no power switch) or `engineer` (the switch width shows the heating demand) |
+| `temperature_unit` | `auto`         | `auto` (as in Home Assistant), `celsius` or `fahrenheit`                                                       |
+| `target_entity`    | climate target | The target temperature: a `sensor`, `number` or `input_number`                                                 |
+| `power_entity`     |                | A power sensor (W, kW or MW), shown in W                                                                       |
+| `external_entity`  |                | Another sensor; converted to the unit above if a temperature                                                   |
+| `external_name`    | entity name    | The label of the external sensor                                                                               |
+| `switch_entity`    |                | A `switch` or `input_boolean` that powers the HVAC on and off                                                  |
+| `switch_name`      | entity name    | The label of the switch                                                                                        |
+| `show_graph`       | `true`         | Show the temperature graph                                                                                     |
+| `graph_hours`      | `24`           | Hours of history in the graph (1–168)                                                                          |
+| `graph_target`     | `true`         | Draw the target temperature                                                                                    |
 
 ### The target temperature entity
 

@@ -39,7 +39,7 @@
               "graph_hours": "Tunteja kaaviossa",
               "graph_target": "Näytä tavoitelämpötila",
               "helpers": {
-                "mode": "House keep jättää pois kaiken sähköön liittyvän: tehon ja virtakytkimen. Insinööri pienentää virtakytkimen kapeaksi kielekkeeksi: napauta sitä vetääksesi kytkimen esiin ja uudelleen kytkeäksesi.",
+                "mode": "House keep jättää pois kaiken sähköön liittyvän: tehon ja virtakytkimen. Insinööri: mitä enemmän lämmitystä tarvitaan, sitä leveämpi virtakytkin on: puolet leveydestä, kun lämmitystä ei tarvita, koko leveys, kun sitä tarvitaan mahdollisimman pian.",
                 "temperature_unit": "Lämpötilat muunnetaan tähän yksikköön.",
                 "target_entity": "Jätä tyhjäksi käyttääksesi ilmastoentiteetin tavoitetta. Anturi, number tai input number, esimerkiksi mallipohja-apuri.",
                 "external_entity": "HVAC:sta erillinen anturi, esimerkiksi huonelämpömittari."

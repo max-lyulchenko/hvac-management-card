@@ -39,7 +39,7 @@
               "graph_hours": "Stunden im Verlauf",
               "graph_target": "Solltemperatur anzeigen",
               "helpers": {
-                "mode": "House keep lässt alles zur Elektrizität weg: die Leistung und den Netzschalter. Ingenieur verkleinert den Netzschalter zu einer schmalen Lasche: tippen, um ihn herauszuschieben, erneut tippen, um zu schalten.",
+                "mode": "House keep lässt alles zur Elektrizität weg: die Leistung und den Netzschalter. Ingenieur: Je mehr Heizung nötig ist, desto breiter der Netzschalter: halbe Breite, wenn keine Heizung nötig ist, volle Breite, wenn sie so schnell wie möglich nötig ist.",
                 "temperature_unit": "Temperaturen werden in diese Einheit umgerechnet.",
                 "target_entity": "Leer lassen, um den Sollwert der Klima-Entität zu nutzen. Ein Sensor, number oder input number, etwa ein Template-Helfer.",
                 "external_entity": "Ein Sensor unabhängig von der HVAC, etwa ein Raumthermometer."

@@ -39,7 +39,7 @@
               "graph_hours": "Uren in de grafiek",
               "graph_target": "Doeltemperatuur tonen",
               "helpers": {
-                "mode": "House keep laat alles over elektriciteit weg: het vermogen en de stroomschakelaar. Ingenieur maakt van de stroomschakelaar een smal lipje: tik om hem uit te schuiven, tik nog eens om te schakelen.",
+                "mode": "House keep laat alles over elektriciteit weg: het vermogen en de stroomschakelaar. Ingenieur: hoe meer verwarming nodig is, hoe breder de stroomschakelaar: halve breedte als er geen verwarming nodig is, volle breedte als die zo snel mogelijk nodig is.",
                 "temperature_unit": "Temperaturen worden naar deze eenheid omgerekend.",
                 "target_entity": "Leeg laten om het doel van de klimaatentiteit te gebruiken. Een sensor, number of input number, zoals een sjabloonhelper.",
                 "external_entity": "Een sensor los van de HVAC, zoals een kamerthermometer."

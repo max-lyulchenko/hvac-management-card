@@ -39,7 +39,7 @@
               "graph_hours": "Ore nel grafico",
               "graph_target": "Mostra la temperatura obiettivo",
               "helpers": {
-                "mode": "House keep esclude tutto ciò che riguarda l'elettricità: la potenza e l'interruttore di alimentazione. Ingegnere riduce l'interruttore a una linguetta stretta: toccala per estrarlo, tocca di nuovo per commutare.",
+                "mode": "House keep esclude tutto ciò che riguarda l'elettricità: la potenza e l'interruttore di alimentazione. Ingegnere: più serve il riscaldamento, più l'interruttore è largo: metà larghezza quando non serve, larghezza piena quando serve il prima possibile.",
                 "temperature_unit": "Le temperature vengono convertite in questa unità.",
                 "target_entity": "Lascia vuoto per usare l'obiettivo dell'entità clima. Un sensore, number o input number, ad esempio un aiutante modello.",
                 "external_entity": "Un sensore separato dall'HVAC, ad esempio un termometro ambiente."

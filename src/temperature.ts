@@ -57,3 +57,36 @@ export const toWatts = (value: number, unit: unknown): number => {
       return value;
   }
 };
+
+/**
+ * The share of its full width the power switch takes in engineer mode,
+ * from the heating demand: 0.5 when no heating is needed (at or above the
+ * target), 1 when it is needed as soon as possible, never below 0.3.
+ *
+ * Provisional criteria, until the final ones: the shortfall below the target,
+ * full demand from DEMAND_FULL_CELSIUS below it; above the target the switch
+ * narrows to the minimum at DEMAND_FULL_CELSIUS / 2 over it.
+ */
+export const DEMAND_FULL_CELSIUS = 2;
+export const DEMAND_MIN_WIDTH = 0.3;
+
+export const heatingDemandWidth = (
+  currentCelsius: number | undefined,
+  targetCelsius: number | undefined
+): number => {
+  if (
+    typeof currentCelsius !== "number" ||
+    typeof targetCelsius !== "number" ||
+    isNaN(currentCelsius) ||
+    isNaN(targetCelsius)
+  ) {
+    return 0.5;
+  }
+  const shortfall = targetCelsius - currentCelsius;
+  const width =
+    shortfall >= 0
+      ? 0.5 + (0.5 * shortfall) / DEMAND_FULL_CELSIUS
+      : 0.5 +
+        ((0.5 - DEMAND_MIN_WIDTH) * shortfall) / (DEMAND_FULL_CELSIUS / 2);
+  return Math.min(1, Math.max(DEMAND_MIN_WIDTH, width));
+};

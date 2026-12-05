@@ -3,18 +3,7 @@
 // middle, the thermostat (target temperature, opens the climate dialog) in the
 // top right corner, then the external sensor and the power, and a graph of
 // the temperature filling the bottom of the card, edge to edge.
-import {
-  mdiFan,
-  mdiFire,
-  mdiFlash,
-  mdiPower,
-  mdiPowerOff,
-  mdiSnowflake,
-  mdiThermometer,
-  mdiThermostat,
-  mdiThermostatAuto,
-  mdiWaterPercent,
-} from "@mdi/js";
+import { mdiFlash, mdiPower, mdiThermometer } from "@mdi/js";
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { PropertyValues } from "lit";
 import { css, html, LitElement, nothing, svg } from "lit";
@@ -49,6 +38,7 @@ import type { TemperatureUnit } from "../temperature";
 import {
   convertTemperature,
   displayUnit,
+  heatingDemandWidth,
   isTemperatureUnit,
   toWatts,
 } from "../temperature";
@@ -56,19 +46,6 @@ import type { HvacManagementCardConfig } from "./types";
 import { DEFAULTS } from "./types";
 
 const HOUR = 3600000;
-
-// Engineer mode: how long the power switch stays out
-const SWITCH_OUT_MS = 5000;
-
-const MODE_ICONS: Record<string, string> = {
-  heat: mdiFire,
-  cool: mdiSnowflake,
-  heat_cool: mdiThermostatAuto,
-  auto: mdiThermostatAuto,
-  dry: mdiWaterPercent,
-  fan_only: mdiFan,
-  off: mdiPowerOff,
-};
 
 /** A message of history/stream. */
 interface HistoryMessage {
@@ -130,11 +107,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   private _clock?: number;
 
-  // Engineer mode: whether the power switch has slid out
-  @state() private _switchOut = false;
-
-  private _switchTimer?: number;
-
   public setConfig(config: HvacManagementCardConfig): void {
     if (!config.entity || !config.entity.startsWith("climate.")) {
       throw new Error("Specify a climate entity");
@@ -168,8 +140,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
   public disconnectedCallback(): void {
     super.disconnectedCallback();
     clearInterval(this._clock);
-    clearTimeout(this._switchTimer);
-    this._switchOut = false;
     this._unsubscribeHistory();
   }
 
@@ -229,7 +199,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         class=${houseKeep ? "house-keep" : ""}
         style="--hvac-color: ${stateColorCss(stateObj)}"
       >
-        ${houseKeep ? nothing : this._renderCornerSwitch(engineer)}
+        ${houseKeep ? nothing : this._renderCornerSwitch(stateObj, engineer)}
         <div class="middle">
           <button class="head" @click=${() => this._moreInfo(config.entity)}>
             <span class="name">${name}</span>
@@ -249,9 +219,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
           .title=${localize("ui.panel.lovelace.cards.hvac-management.thermostat")}
           @click=${() => this._moreInfo(config.entity)}
         >
-          <ha-svg-icon
-            .path=${MODE_ICONS[stateObj.state] ?? mdiThermostat}
-          ></ha-svg-icon>
+          <ha-svg-icon .path=${mdiThermometer}></ha-svg-icon>
           <span class="corner-value">${this._targetText(stateObj, unit)}</span>
         </button>
       </ha-card>
@@ -341,7 +309,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   // --- Parts ----------------------------------------------------------------------
 
-  private _renderCornerSwitch(engineer: boolean) {
+  private _renderCornerSwitch(climate: HassEntity, engineer: boolean) {
     const entityId = this._config!.switch_entity;
     if (!entityId) {
       return html`<span class="corner-space"></span>`;
@@ -353,23 +321,24 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       this._config!.switch_name ??
       stateObj?.attributes.friendly_name ??
       entityId;
-    const tucked = engineer && !this._switchOut;
-    const classes = [
-      "corner",
-      "switch",
-      on ? "on" : "",
-      engineer ? "engineer" : "",
-      tucked ? "tucked" : "",
-    ].join(" ");
+    // Engineer: the width shows the heating demand
+    const demand = engineer ? this._heatingDemand(climate) : undefined;
+    const style = [
+      stateObj ? `--switch-color: ${stateColorCss(stateObj)}` : "",
+      demand !== undefined ? `--demand: ${demand}` : "",
+    ].join(";");
     return html`<button
-      class=${classes}
-      style=${stateObj ? `--switch-color: ${stateColorCss(stateObj)}` : ""}
-      .title=${label}
+      class=${[
+        "corner switch",
+        on ? "on" : "",
+        engineer ? "engineer" : "",
+      ].join(" ")}
+      style=${style}
+      .title=${
+        demand !== undefined ? `${label} · ${Math.round(demand * 100)}%` : label
+      }
       .disabled=${!available}
-      @click=${() =>
-        tucked
-          ? this._slideSwitchOut()
-          : this._toggleSwitch(entityId, engineer)}
+      @click=${() => toggleEntity(this.hass!, entityId)}
     >
       <ha-svg-icon .path=${mdiPower}></ha-svg-icon>
       <span class="corner-value"
@@ -378,21 +347,22 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     </button>`;
   }
 
-  /** Engineer mode: show the power switch for a while. */
-  private _slideSwitchOut(): void {
-    this._switchOut = true;
-    clearTimeout(this._switchTimer);
-    this._switchTimer = window.setTimeout(() => {
-      this._switchOut = false;
-    }, SWITCH_OUT_MS);
-  }
-
-  private _toggleSwitch(entityId: string, engineer: boolean): void {
-    toggleEntity(this.hass!, entityId);
-    if (engineer) {
-      clearTimeout(this._switchTimer);
-      this._switchOut = false;
-    }
+  /** Engineer mode: the share of its full width the power switch takes. */
+  private _heatingDemand(climate: HassEntity): number {
+    const systemUnit = this.hass!.config.unit_system.temperature;
+    const current = climate.attributes.current_temperature;
+    const targetEntity = this._config!.target_entity;
+    const target = targetEntity
+      ? Number(this.hass!.states[targetEntity]?.state)
+      : climate.attributes.temperature;
+    const toCelsius = (value: unknown, from: string) =>
+      typeof value === "number" && !isNaN(value)
+        ? convertTemperature(value, from, "°C")
+        : undefined;
+    return heatingDemandWidth(
+      toCelsius(current, systemUnit),
+      toCelsius(target, targetEntity ? this._targetUnit() : systemUnit)
+    );
   }
 
   private _renderReadings(unit: TemperatureUnit, houseKeep: boolean) {
@@ -678,6 +648,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     ha-card {
       /* Fills the rows the card is given in a sections view */
       height: 100%;
+      container-type: inline-size;
       box-sizing: border-box;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -732,25 +703,13 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       background: var(--switch-color);
       color: var(--text-primary-color, white);
     }
-    /* Engineer mode: a narrow tab that slides out to the full button */
+    /* Engineer mode: the width shows the heating demand, as a share of
+       its full width (40% of the card) */
     .switch.engineer {
-      transition:
-        min-width 0.2s ease,
-        width 0.2s ease,
-        padding 0.2s ease;
-      width: 64px;
+      width: calc(40cqw * var(--demand, 0.5));
+      min-width: 0;
       overflow: hidden;
-    }
-    .switch.engineer.tucked {
-      min-width: 18px;
-      width: 18px;
-      padding: 8px 0;
-    }
-    .switch.engineer.tucked ha-svg-icon {
-      --mdc-icon-size: 14px;
-    }
-    .switch.engineer.tucked .corner-value {
-      display: none;
+      transition: width 0.4s ease;
     }
     .corner:disabled {
       cursor: default;

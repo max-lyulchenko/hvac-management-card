@@ -39,7 +39,7 @@
               "graph_hours": "Valandos grafike",
               "graph_target": "Rodyti tikslinę temperatūrą",
               "helpers": {
-                "mode": "House keep praleidžia viską, kas susiję su elektra: galią ir maitinimo jungiklį. Inžinierius paverčia maitinimo jungiklį siauru liežuvėliu: bakstelėkite, kad jį ištrauktumėte, ir dar kartą, kad perjungtumėte.",
+                "mode": "House keep praleidžia viską, kas susiję su elektra: galią ir maitinimo jungiklį. Inžinierius: kuo labiau reikia šildymo, tuo platesnis maitinimo jungiklis: pusė pločio, kai šildymo nereikia, visas plotis, kai jo reikia kuo greičiau.",
                 "temperature_unit": "Temperatūros konvertuojamos į šį vienetą.",
                 "target_entity": "Palikite tuščią, kad būtų naudojamas klimato objekto tikslas. Jutiklis, number arba input number, pvz., šablono pagalbininkas.",
                 "external_entity": "Nuo HVAC atskiras jutiklis, pvz., kambario termometras."

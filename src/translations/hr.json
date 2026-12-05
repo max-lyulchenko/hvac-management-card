@@ -39,7 +39,7 @@
               "graph_hours": "Broj sati na grafikonu",
               "graph_target": "Prikaži ciljanu temperaturu",
               "helpers": {
-                "mode": "House keep izostavlja sve što se tiče električne energije: snagu i prekidač napajanja. Inženjer sažima prekidač u uski jezičac: dodirnite ga da ga izvučete, pa ponovno da prebacite.",
+                "mode": "House keep izostavlja sve što se tiče električne energije: snagu i prekidač napajanja. Inženjer: što je grijanje potrebnije, prekidač je širi: pola širine kad grijanje nije potrebno, puna širina kad je potrebno što prije.",
                 "temperature_unit": "Temperature se pretvaraju u ovu jedinicu.",
                 "target_entity": "Ostavite prazno za cilj klimatskog entiteta. Senzor, number ili input number, npr. pomoćnik s predloškom.",
                 "external_entity": "Senzor odvojen od HVAC-a, npr. sobni termometar."

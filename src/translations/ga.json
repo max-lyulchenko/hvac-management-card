@@ -39,7 +39,7 @@
               "graph_hours": "Uaireanta ar an ngraf",
               "graph_target": "Taispeáin an sprioctheocht",
               "helpers": {
-                "mode": "Fágann House keep amach gach rud a bhaineann le leictreachas: an chumhacht agus an lasc chumhachta. Coinníonn Innealtóir an lasc chumhachta mar chluaisín caol: tapáil é chun an lasc a tharraingt amach, agus arís chun é a athrú.",
+                "mode": "Fágann House keep amach gach rud a bhaineann le leictreachas: an chumhacht agus an lasc chumhachta. Innealtóir: dá mhéad téamh atá ag teastáil, is ea is leithne an lasc chumhachta: leath an leithid nuair nach bhfuil téamh ag teastáil, an leithead iomlán nuair a theastaíonn sé chomh luath agus is féidir.",
                 "temperature_unit": "Tiontaítear teochtaí go dtí an t-aonad seo.",
                 "target_entity": "Fág folamh chun sprioc an eintitis aeráide a úsáid. Braiteoir, number nó input number, mar shampla cúntóir teimpléid.",
                 "external_entity": "Braiteoir ar leith ón HVAC, mar shampla teirmiméadar seomra."

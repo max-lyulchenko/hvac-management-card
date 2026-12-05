@@ -39,7 +39,7 @@
               "graph_hours": "Órák a grafikonon",
               "graph_target": "Célhőmérséklet megjelenítése",
               "helpers": {
-                "mode": "A House keep mindent kihagy, ami az áramhoz tartozik: a teljesítményt és a főkapcsolót. A Mérnök mód keskeny fülbe húzza a főkapcsolót: koppintson rá a kihúzáshoz, majd újra a kapcsoláshoz.",
+                "mode": "A House keep mindent kihagy, ami az áramhoz tartozik: a teljesítményt és a főkapcsolót. Mérnök: minél több fűtés kell, annál szélesebb a főkapcsoló: fél szélesség, ha nem kell fűtés, teljes szélesség, ha minél előbb kell.",
                 "temperature_unit": "A hőmérsékletek erre a mértékegységre lesznek átváltva.",
                 "target_entity": "Hagyja üresen a klíma entitás céljához. Érzékelő, number vagy input number, például sablon segéd.",
                 "external_entity": "A HVAC-tól független érzékelő, például szobahőmérő."

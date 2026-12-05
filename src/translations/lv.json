@@ -39,7 +39,7 @@
               "graph_hours": "Stundas grafikā",
               "graph_target": "Rādīt mērķa temperatūru",
               "helpers": {
-                "mode": "House keep izlaiž visu, kas saistīts ar elektrību: jaudu un barošanas slēdzi. Inženieris pārvērš barošanas slēdzi šaurā mēlītē: pieskarieties, lai to izvilktu, un vēlreiz, lai pārslēgtu.",
+                "mode": "House keep izlaiž visu, kas saistīts ar elektrību: jaudu un barošanas slēdzi. Inženieris: jo vairāk vajadzīga apkure, jo platāks barošanas slēdzis: puse platuma, kad apkure nav vajadzīga, pilns platums, kad tā vajadzīga pēc iespējas ātrāk.",
                 "temperature_unit": "Temperatūras tiek pārvērstas šajā mērvienībā.",
                 "target_entity": "Atstājiet tukšu, lai izmantotu klimata vienības mērķi. Sensors, number vai input number, piemēram, veidnes palīgs.",
                 "external_entity": "No HVAC atsevišķs sensors, piemēram, istabas termometrs."

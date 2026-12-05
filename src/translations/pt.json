@@ -39,7 +39,7 @@
               "graph_hours": "Horas no gráfico",
               "graph_target": "Mostrar a temperatura alvo",
               "helpers": {
-                "mode": "House keep omite tudo o que diz respeito à eletricidade: a potência e o interruptor de alimentação. Engenheiro reduz o interruptor a uma aba estreita: toque para o fazer deslizar e toque novamente para comutar.",
+                "mode": "House keep omite tudo o que diz respeito à eletricidade: a potência e o interruptor de alimentação. Engenheiro: quanto mais aquecimento for necessário, mais largo é o interruptor: metade da largura quando não é necessário, largura total quando é necessário o mais depressa possível.",
                 "temperature_unit": "As temperaturas são convertidas para esta unidade.",
                 "target_entity": "Deixe vazio para usar o alvo da entidade de clima. Um sensor, number ou input number, como um auxiliar de modelo.",
                 "external_entity": "Um sensor independente do HVAC, como um termómetro de divisão."

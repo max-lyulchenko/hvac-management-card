@@ -39,7 +39,7 @@
               "graph_hours": "Hours to show",
               "graph_target": "Draw the target temperature",
               "helpers": {
-                "mode": "House keep leaves out everything about electricity: the power and the power switch. Engineer keeps the power switch as a small tab: tap it to slide the switch out, tap again to switch.",
+                "mode": "House keep leaves out everything about electricity: the power and the power switch. Engineer: the power switch gets wider the more heating is needed: half width when none is needed, full width when it is needed as soon as possible.",
                 "temperature_unit": "Temperatures are converted to this unit.",
                 "target_entity": "Leave empty to use the target of the climate entity. A sensor, number or input number, like a template helper.",
                 "external_entity": "A sensor apart from the HVAC, like a room thermometer."

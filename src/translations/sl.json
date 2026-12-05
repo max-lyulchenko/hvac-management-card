@@ -39,7 +39,7 @@
               "graph_hours": "Ure na grafu",
               "graph_target": "Prikaži ciljno temperaturo",
               "helpers": {
-                "mode": "House keep izpusti vse, kar zadeva elektriko: moč in stikalo za napajanje. Inženir skrije stikalo v ozek jeziček: tapnite ga, da ga izvlečete, in znova, da preklopite.",
+                "mode": "House keep izpusti vse, kar zadeva elektriko: moč in stikalo za napajanje. Inženir: bolj ko je ogrevanje potrebno, širše je stikalo: polovična širina, ko ogrevanje ni potrebno, polna širina, ko je potrebno čim prej.",
                 "temperature_unit": "Temperature se pretvorijo v to enoto.",
                 "target_entity": "Pustite prazno za cilj entitete klime. Senzor, number ali input number, npr. pomočnik s predlogo.",
                 "external_entity": "Senzor ločeno od HVAC, npr. sobni termometer."

@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Trenutna",
+            "target": "Ciljna",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Upravljanje HVAC",
+              "description": "HVAC na prvi pogled: trenutna temperatura, termostat in stikalo za napajanje ob straneh, zunanji senzor, moč in graf temperature.",
+              "mode": "Način",
+              "modes": {
+                "standard": "Standardni",
+                "house_keep": "House keep",
+                "engineer": "Inženir"
+              },
+              "temperature_unit": "Enota temperature",
+              "temperature_units": {
+                "auto": "Kot v Home Assistantu",
+                "celsius": "Celzij (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Senzorji",
+              "target_entity": "Entiteta ciljne temperature",
+              "power_entity": "Senzor moči",
+              "external_entity": "Zunanji senzor",
+              "external_name": "Ime zunanjega senzorja",
+              "power_switch": "Stikalo za napajanje",
+              "switch_entity": "Stikalo HVAC",
+              "switch_name": "Ime stikala",
+              "graph": "Graf temperature",
+              "show_graph": "Prikaži graf",
+              "graph_hours": "Ure na grafu",
+              "graph_target": "Prikaži ciljno temperaturo",
+              "helpers": {
+                "mode": "House keep izpusti vse, kar zadeva elektriko: moč in stikalo za napajanje. Inženir skrije stikalo v ozek jeziček: tapnite ga, da ga izvlečete, in znova, da preklopite.",
+                "temperature_unit": "Temperature se pretvorijo v to enoto.",
+                "target_entity": "Pustite prazno za cilj entitete klime. Senzor, number ali input number, npr. pomočnik s predlogo.",
+                "external_entity": "Senzor ločeno od HVAC, npr. sobni termometer."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

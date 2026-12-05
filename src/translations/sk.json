@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Aktuálna",
+            "target": "Cieľová",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Správa HVAC",
+              "description": "HVAC na prvý pohľad: aktuálna teplota, termostat a vypínač napájania po stranách, externý senzor, príkon a graf teploty.",
+              "mode": "Režim",
+              "modes": {
+                "standard": "Štandardný",
+                "house_keep": "House keep",
+                "engineer": "Inžinier"
+              },
+              "temperature_unit": "Jednotka teploty",
+              "temperature_units": {
+                "auto": "Ako v Home Assistant",
+                "celsius": "Celzius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Senzory",
+              "target_entity": "Entita cieľovej teploty",
+              "power_entity": "Senzor príkonu",
+              "external_entity": "Externý senzor",
+              "external_name": "Názov externého senzora",
+              "power_switch": "Vypínač napájania",
+              "switch_entity": "Vypínač HVAC",
+              "switch_name": "Názov vypínača",
+              "graph": "Graf teploty",
+              "show_graph": "Zobraziť graf",
+              "graph_hours": "Počet hodín v grafe",
+              "graph_target": "Zobraziť cieľovú teplotu",
+              "helpers": {
+                "mode": "House keep vynechá všetko, čo sa týka elektriny: príkon a vypínač napájania. Inžinier skryje vypínač do úzkeho jazýčka: ťuknutím ho vysuniete, ďalším ťuknutím prepnete.",
+                "temperature_unit": "Teploty sa prevádzajú na túto jednotku.",
+                "target_entity": "Nechajte prázdne pre cieľ entity klímy. Senzor, number alebo input number, napr. pomocník so šablónou.",
+                "external_entity": "Senzor mimo HVAC, napr. izbový teplomer."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

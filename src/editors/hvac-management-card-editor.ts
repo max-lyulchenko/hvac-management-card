@@ -13,7 +13,7 @@ import {
   string,
 } from "superstruct";
 import type { HvacManagementCardConfig } from "../cards/types";
-import { DEFAULTS } from "../cards/types";
+import { CARD_MODES, DEFAULTS, ELECTRICITY_OPTIONS } from "../cards/types";
 import type {
   HaFormSchema,
   HomeAssistant,
@@ -29,7 +29,7 @@ const cardConfigStruct = assign(
   object({
     entity: string(),
     name: optional(string()),
-    layout: optional(enums(["normal", "wide", "compact"])),
+    mode: optional(enums([...CARD_MODES])),
     temperature_unit: optional(enums(["auto", "celsius", "fahrenheit"])),
     target_entity: optional(string()),
     power_entity: optional(string()),
@@ -39,7 +39,6 @@ const cardConfigStruct = assign(
     switch_name: optional(string()),
     show_graph: optional(boolean()),
     graph_hours: optional(number()),
-    graph_width: optional(enums(["half", "two_thirds", "three_quarters"])),
     graph_target: optional(boolean()),
   })
 );
@@ -56,13 +55,13 @@ const schema = memoizeOne(
       },
       { name: "name", selector: { text: {} } },
       {
-        name: "layout",
+        name: "mode",
         selector: {
           select: {
             mode: "box",
-            options: ["normal", "wide", "compact"].map((value) => ({
+            options: CARD_MODES.map((value) => ({
               value,
-              label: localize(`${KEY}.layouts.${value}`),
+              label: localize(`${KEY}.modes.${value}`),
             })),
           },
         },
@@ -127,20 +126,6 @@ const schema = memoizeOne(
         schema: [
           { name: "show_graph", selector: { boolean: {} } },
           {
-            name: "graph_width",
-            selector: {
-              select: {
-                mode: "dropdown",
-                options: ["half", "two_thirds", "three_quarters"].map(
-                  (value) => ({
-                    value,
-                    label: localize(`${KEY}.graph_widths.${value}`),
-                  })
-                ),
-              },
-            },
-          },
-          {
             name: "graph_hours",
             selector: {
               number: {
@@ -159,18 +144,23 @@ const schema = memoizeOne(
 
 type Field = SchemaUnion<ReturnType<typeof schema>>;
 
-// The compact layout draws its graph across the whole card
-const NOT_COMPACT = new Set(["graph_width"]);
-
-const withoutFields = (fields: readonly HaFormSchema[]): HaFormSchema[] =>
+// House keep leaves out the power and the power switch; an expandable left
+// empty goes too
+const withoutElectricity = (fields: readonly HaFormSchema[]): HaFormSchema[] =>
   fields
-    .filter((field) => !NOT_COMPACT.has(field.name))
+    .filter(
+      (field) =>
+        !(ELECTRICITY_OPTIONS as readonly string[]).includes(field.name)
+    )
     .map((field) =>
-      field.schema ? { ...field, schema: withoutFields(field.schema) } : field
-    );
+      field.schema
+        ? { ...field, schema: withoutElectricity(field.schema) }
+        : field
+    )
+    .filter((field) => !field.schema || field.schema.length > 0);
 
-const compactSchema = memoizeOne((full: ReturnType<typeof schema>) =>
-  withoutFields(full)
+const houseKeepSchema = memoizeOne((full: ReturnType<typeof schema>) =>
+  withoutElectricity(full)
 );
 
 @customElement("hvac-management-card-editor")
@@ -201,8 +191,8 @@ export class HvacManagementCardEditor
       .hass=${this.hass}
       .data=${{ ...DEFAULTS, ...this._config }}
       .schema=${
-        this._config.layout === "compact"
-          ? compactSchema(schema(localize))
+        (this._config.mode ?? DEFAULTS.mode) === "house_keep"
+          ? houseKeepSchema(schema(localize))
           : schema(localize)
       }
       .computeLabel=${this._computeLabel}
@@ -241,7 +231,7 @@ export class HvacManagementCardEditor
   private _computeHelper = (field: Field) => {
     const localize = localizer(this.hass!);
     switch (field.name) {
-      case "layout":
+      case "mode":
       case "target_entity":
       case "external_entity":
       case "temperature_unit":

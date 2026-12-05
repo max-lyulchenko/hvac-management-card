@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Actuală",
+            "target": "Țintă",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Gestionare HVAC",
+              "description": "HVAC dintr-o privire: temperatura actuală, termostatul și un întrerupător de alimentare pe laturi, un senzor extern, puterea și un grafic al temperaturii.",
+              "mode": "Mod",
+              "modes": {
+                "standard": "Standard",
+                "house_keep": "House keep",
+                "engineer": "Inginer"
+              },
+              "temperature_unit": "Unitate de temperatură",
+              "temperature_units": {
+                "auto": "Ca în Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Senzori",
+              "target_entity": "Entitatea temperaturii țintă",
+              "power_entity": "Senzor de putere",
+              "external_entity": "Senzor extern",
+              "external_name": "Numele senzorului extern",
+              "power_switch": "Întrerupător de alimentare",
+              "switch_entity": "Întrerupătorul HVAC",
+              "switch_name": "Numele întrerupătorului",
+              "graph": "Graficul temperaturii",
+              "show_graph": "Afișează graficul",
+              "graph_hours": "Ore în grafic",
+              "graph_target": "Afișează temperatura țintă",
+              "helpers": {
+                "mode": "House keep omite tot ce ține de electricitate: puterea și întrerupătorul de alimentare. Inginer transformă întrerupătorul într-o filă îngustă: atingeți-o pentru a-l scoate, apoi din nou pentru a comuta.",
+                "temperature_unit": "Temperaturile sunt convertite în această unitate.",
+                "target_entity": "Lăsați gol pentru a folosi ținta entității de climă. Un senzor, number sau input number, de exemplu un ajutor șablon.",
+                "external_entity": "Un senzor separat de HVAC, de exemplu un termometru de cameră."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

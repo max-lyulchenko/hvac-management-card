@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Jelenlegi",
+            "target": "Cél",
+            "thermostat": "Termosztát"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC-kezelés",
+              "description": "A HVAC egy pillantással: a jelenlegi hőmérséklet, a termosztát és a főkapcsoló oldalt, egy külső érzékelő, a teljesítmény és egy hőmérséklet-grafikon.",
+              "mode": "Mód",
+              "modes": {
+                "standard": "Normál",
+                "house_keep": "House keep",
+                "engineer": "Mérnök"
+              },
+              "temperature_unit": "Hőmérséklet mértékegysége",
+              "temperature_units": {
+                "auto": "Ahogy a Home Assistantban",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Érzékelők",
+              "target_entity": "Célhőmérséklet entitás",
+              "power_entity": "Teljesítményérzékelő",
+              "external_entity": "Külső érzékelő",
+              "external_name": "Külső érzékelő neve",
+              "power_switch": "Főkapcsoló",
+              "switch_entity": "A HVAC kapcsolója",
+              "switch_name": "Kapcsoló neve",
+              "graph": "Hőmérséklet-grafikon",
+              "show_graph": "Grafikon megjelenítése",
+              "graph_hours": "Órák a grafikonon",
+              "graph_target": "Célhőmérséklet megjelenítése",
+              "helpers": {
+                "mode": "A House keep mindent kihagy, ami az áramhoz tartozik: a teljesítményt és a főkapcsolót. A Mérnök mód keskeny fülbe húzza a főkapcsolót: koppintson rá a kihúzáshoz, majd újra a kapcsoláshoz.",
+                "temperature_unit": "A hőmérsékletek erre a mértékegységre lesznek átváltva.",
+                "target_entity": "Hagyja üresen a klíma entitás céljához. Érzékelő, number vagy input number, például sablon segéd.",
+                "external_entity": "A HVAC-tól független érzékelő, például szobahőmérő."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Attwali",
+            "target": "Mira",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Ġestjoni tal-HVAC",
+              "description": "L-HVAC f'daqqa t'għajn: it-temperatura attwali, it-termostat u swiċċ tal-enerġija fuq il-ġnub, sensor estern, il-qawwa u graff tat-temperatura.",
+              "mode": "Modalità",
+              "modes": {
+                "standard": "Standard",
+                "house_keep": "House keep",
+                "engineer": "Inġinier"
+              },
+              "temperature_unit": "Unità tat-temperatura",
+              "temperature_units": {
+                "auto": "Bħal f'Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Sensuri",
+              "target_entity": "Entità tat-temperatura mmirata",
+              "power_entity": "Sensor tal-qawwa",
+              "external_entity": "Sensor estern",
+              "external_name": "Isem tas-sensor estern",
+              "power_switch": "Swiċċ tal-enerġija",
+              "switch_entity": "Swiċċ tal-HVAC",
+              "switch_name": "Isem tas-swiċċ",
+              "graph": "Graff tat-temperatura",
+              "show_graph": "Uri l-graff",
+              "graph_hours": "Sigħat fil-graff",
+              "graph_target": "Uri t-temperatura mmirata",
+              "helpers": {
+                "mode": "House keep iħalli barra kull ma għandu x'jaqsam mal-elettriku: il-qawwa u s-swiċċ tal-enerġija. Inġinier iżomm is-swiċċ bħala tabella dejqa: agħfasha biex toħroġ is-swiċċ, u erġa' agħfas biex taqleb.",
+                "temperature_unit": "It-temperaturi jinqalbu għal din l-unità.",
+                "target_entity": "Ħallih vojt biex tuża l-mira tal-entità tal-klima. Sensor, number jew input number, bħal helper ta' template.",
+                "external_entity": "Sensor separat mill-HVAC, bħal termometru tal-kamra."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

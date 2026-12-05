@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Attuale",
+            "target": "Obiettivo",
+            "thermostat": "Termostato"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Gestione HVAC",
+              "description": "L'HVAC a colpo d'occhio: la temperatura attuale, il termostato e un interruttore di alimentazione ai lati, un sensore esterno, la potenza e un grafico della temperatura.",
+              "mode": "Modalità",
+              "modes": {
+                "standard": "Standard",
+                "house_keep": "House keep",
+                "engineer": "Ingegnere"
+              },
+              "temperature_unit": "Unità di temperatura",
+              "temperature_units": {
+                "auto": "Come in Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Sensori",
+              "target_entity": "Entità della temperatura obiettivo",
+              "power_entity": "Sensore di potenza",
+              "external_entity": "Sensore esterno",
+              "external_name": "Nome del sensore esterno",
+              "power_switch": "Interruttore di alimentazione",
+              "switch_entity": "Interruttore dell'HVAC",
+              "switch_name": "Nome dell'interruttore",
+              "graph": "Grafico della temperatura",
+              "show_graph": "Mostra il grafico",
+              "graph_hours": "Ore nel grafico",
+              "graph_target": "Mostra la temperatura obiettivo",
+              "helpers": {
+                "mode": "House keep esclude tutto ciò che riguarda l'elettricità: la potenza e l'interruttore di alimentazione. Ingegnere riduce l'interruttore a una linguetta stretta: toccala per estrarlo, tocca di nuovo per commutare.",
+                "temperature_unit": "Le temperature vengono convertite in questa unità.",
+                "target_entity": "Lascia vuoto per usare l'obiettivo dell'entità clima. Un sensore, number o input number, ad esempio un aiutante modello.",
+                "external_entity": "Un sensore separato dall'HVAC, ad esempio un termometro ambiente."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

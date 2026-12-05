@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Praegune",
+            "target": "Siht",
+            "thermostat": "Termostaat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC-i haldus",
+              "description": "HVAC ühe pilguga: praegune temperatuur, termostaat ja toitelüliti külgedel, väline andur, võimsus ja temperatuurigraafik.",
+              "mode": "Režiim",
+              "modes": {
+                "standard": "Tavaline",
+                "house_keep": "House keep",
+                "engineer": "Insener"
+              },
+              "temperature_unit": "Temperatuuriühik",
+              "temperature_units": {
+                "auto": "Nagu Home Assistantis",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Andurid",
+              "target_entity": "Sihttemperatuuri olem",
+              "power_entity": "Võimsusandur",
+              "external_entity": "Väline andur",
+              "external_name": "Välise anduri nimi",
+              "power_switch": "Toitelüliti",
+              "switch_entity": "HVAC-i lüliti",
+              "switch_name": "Lüliti nimi",
+              "graph": "Temperatuurigraafik",
+              "show_graph": "Näita graafikut",
+              "graph_hours": "Tunde graafikul",
+              "graph_target": "Näita sihttemperatuuri",
+              "helpers": {
+                "mode": "House keep jätab välja kõik elektriga seotu: võimsuse ja toitelüliti. Insener peidab toitelüliti kitsaks sakiks: puudutage seda lüliti väljatõmbamiseks ja uuesti lülitamiseks.",
+                "temperature_unit": "Temperatuurid teisendatakse sellesse ühikusse.",
+                "target_entity": "Jätke tühjaks, et kasutada kliimaolemi sihti. Andur, number või input number, näiteks mallabiline.",
+                "external_entity": "HVAC-ist eraldi andur, näiteks toatermomeeter."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

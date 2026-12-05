@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Reatha",
+            "target": "Sprioc",
+            "thermostat": "Teirmeastat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Bainistiú HVAC",
+              "description": "An HVAC in aon amharc amháin: an teocht reatha, an teirmeastat agus lasc chumhachta ar na taobhanna, braiteoir seachtrach, cumhacht agus graf teochta.",
+              "mode": "Mód",
+              "modes": {
+                "standard": "Caighdeánach",
+                "house_keep": "House keep",
+                "engineer": "Innealtóir"
+              },
+              "temperature_unit": "Aonad teochta",
+              "temperature_units": {
+                "auto": "Mar atá in Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Braiteoirí",
+              "target_entity": "Eintiteas na sprioctheochta",
+              "power_entity": "Braiteoir cumhachta",
+              "external_entity": "Braiteoir seachtrach",
+              "external_name": "Ainm an bhraiteora sheachtraigh",
+              "power_switch": "Lasc chumhachta",
+              "switch_entity": "Lasc an HVAC",
+              "switch_name": "Ainm na laisce",
+              "graph": "Graf teochta",
+              "show_graph": "Taispeáin an graf",
+              "graph_hours": "Uaireanta ar an ngraf",
+              "graph_target": "Taispeáin an sprioctheocht",
+              "helpers": {
+                "mode": "Fágann House keep amach gach rud a bhaineann le leictreachas: an chumhacht agus an lasc chumhachta. Coinníonn Innealtóir an lasc chumhachta mar chluaisín caol: tapáil é chun an lasc a tharraingt amach, agus arís chun é a athrú.",
+                "temperature_unit": "Tiontaítear teochtaí go dtí an t-aonad seo.",
+                "target_entity": "Fág folamh chun sprioc an eintitis aeráide a úsáid. Braiteoir, number nó input number, mar shampla cúntóir teimpléid.",
+                "external_entity": "Braiteoir ar leith ón HVAC, mar shampla teirmiméadar seomra."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

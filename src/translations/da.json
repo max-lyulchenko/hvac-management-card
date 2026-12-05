@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Aktuel",
+            "target": "Mål",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC-styring",
+              "description": "HVAC med et blik: den aktuelle temperatur, termostaten og en strømafbryder i siderne, en ekstern sensor, effekt og en temperaturgraf.",
+              "mode": "Tilstand",
+              "modes": {
+                "standard": "Standard",
+                "house_keep": "House keep",
+                "engineer": "Ingeniør"
+              },
+              "temperature_unit": "Temperaturenhed",
+              "temperature_units": {
+                "auto": "Som i Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Sensorer",
+              "target_entity": "Enhed for måltemperatur",
+              "power_entity": "Effektsensor",
+              "external_entity": "Ekstern sensor",
+              "external_name": "Navn på ekstern sensor",
+              "power_switch": "Strømafbryder",
+              "switch_entity": "HVAC-afbryder",
+              "switch_name": "Navn på afbryder",
+              "graph": "Temperaturgraf",
+              "show_graph": "Vis grafen",
+              "graph_hours": "Timer i grafen",
+              "graph_target": "Vis måltemperaturen",
+              "helpers": {
+                "mode": "House keep udelader alt om elektricitet: effekten og strømafbryderen. Ingeniør gør strømafbryderen til en smal fane: tryk for at trække den frem, tryk igen for at skifte.",
+                "temperature_unit": "Temperaturer omregnes til denne enhed.",
+                "target_entity": "Lad stå tomt for at bruge klimaenhedens mål. En sensor, number eller input number, fx en skabelonhjælper.",
+                "external_entity": "En sensor uden for HVAC'en, fx et rumtermometer."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

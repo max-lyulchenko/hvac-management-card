@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Trenutna",
+            "target": "Ciljana",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Upravljanje HVAC-om",
+              "description": "HVAC na prvi pogled: trenutna temperatura, termostat i prekidač napajanja sa strane, vanjski senzor, snaga i grafikon temperature.",
+              "mode": "Način rada",
+              "modes": {
+                "standard": "Standardni",
+                "house_keep": "House keep",
+                "engineer": "Inženjer"
+              },
+              "temperature_unit": "Jedinica temperature",
+              "temperature_units": {
+                "auto": "Kao u Home Assistantu",
+                "celsius": "Celzijus (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Senzori",
+              "target_entity": "Entitet ciljane temperature",
+              "power_entity": "Senzor snage",
+              "external_entity": "Vanjski senzor",
+              "external_name": "Naziv vanjskog senzora",
+              "power_switch": "Prekidač napajanja",
+              "switch_entity": "Prekidač HVAC-a",
+              "switch_name": "Naziv prekidača",
+              "graph": "Grafikon temperature",
+              "show_graph": "Prikaži grafikon",
+              "graph_hours": "Broj sati na grafikonu",
+              "graph_target": "Prikaži ciljanu temperaturu",
+              "helpers": {
+                "mode": "House keep izostavlja sve što se tiče električne energije: snagu i prekidač napajanja. Inženjer sažima prekidač u uski jezičac: dodirnite ga da ga izvučete, pa ponovno da prebacite.",
+                "temperature_unit": "Temperature se pretvaraju u ovu jedinicu.",
+                "target_entity": "Ostavite prazno za cilj klimatskog entiteta. Senzor, number ili input number, npr. pomoćnik s predloškom.",
+                "external_entity": "Senzor odvojen od HVAC-a, npr. sobni termometar."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

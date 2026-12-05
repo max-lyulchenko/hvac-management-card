@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Aktuell",
+            "target": "Mål",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC-styrning",
+              "description": "HVAC i en blick: aktuell temperatur, termostaten och en strömbrytare på sidorna, en extern sensor, effekt och ett temperaturdiagram.",
+              "mode": "Läge",
+              "modes": {
+                "standard": "Standard",
+                "house_keep": "House keep",
+                "engineer": "Ingenjör"
+              },
+              "temperature_unit": "Temperaturenhet",
+              "temperature_units": {
+                "auto": "Som i Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Sensorer",
+              "target_entity": "Entitet för måltemperatur",
+              "power_entity": "Effektsensor",
+              "external_entity": "Extern sensor",
+              "external_name": "Namn på extern sensor",
+              "power_switch": "Strömbrytare",
+              "switch_entity": "HVAC-brytare",
+              "switch_name": "Namn på brytare",
+              "graph": "Temperaturdiagram",
+              "show_graph": "Visa diagrammet",
+              "graph_hours": "Timmar i diagrammet",
+              "graph_target": "Visa måltemperaturen",
+              "helpers": {
+                "mode": "House keep utelämnar allt som rör el: effekten och strömbrytaren. Ingenjör gör strömbrytaren till en smal flik: tryck för att dra ut den, tryck igen för att slå om.",
+                "temperature_unit": "Temperaturer räknas om till denna enhet.",
+                "target_entity": "Lämna tomt för att använda klimatentitetens mål. En sensor, number eller input number, till exempel en mallhjälpare.",
+                "external_entity": "En sensor fristående från HVAC, till exempel en rumstermometer."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

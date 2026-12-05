@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Huidig",
+            "target": "Doel",
+            "thermostat": "Thermostaat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC-beheer",
+              "description": "HVAC in één oogopslag: de huidige temperatuur, de thermostaat en een stroomschakelaar aan de zijkanten, een externe sensor, vermogen en een temperatuurgrafiek.",
+              "mode": "Modus",
+              "modes": {
+                "standard": "Standaard",
+                "house_keep": "House keep",
+                "engineer": "Ingenieur"
+              },
+              "temperature_unit": "Temperatuureenheid",
+              "temperature_units": {
+                "auto": "Zoals in Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Sensoren",
+              "target_entity": "Entiteit voor doeltemperatuur",
+              "power_entity": "Vermogenssensor",
+              "external_entity": "Externe sensor",
+              "external_name": "Naam externe sensor",
+              "power_switch": "Stroomschakelaar",
+              "switch_entity": "Schakelaar van de HVAC",
+              "switch_name": "Naam schakelaar",
+              "graph": "Temperatuurgrafiek",
+              "show_graph": "Grafiek tonen",
+              "graph_hours": "Uren in de grafiek",
+              "graph_target": "Doeltemperatuur tonen",
+              "helpers": {
+                "mode": "House keep laat alles over elektriciteit weg: het vermogen en de stroomschakelaar. Ingenieur maakt van de stroomschakelaar een smal lipje: tik om hem uit te schuiven, tik nog eens om te schakelen.",
+                "temperature_unit": "Temperaturen worden naar deze eenheid omgerekend.",
+                "target_entity": "Leeg laten om het doel van de klimaatentiteit te gebruiken. Een sensor, number of input number, zoals een sjabloonhelper.",
+                "external_entity": "Een sensor los van de HVAC, zoals een kamerthermometer."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

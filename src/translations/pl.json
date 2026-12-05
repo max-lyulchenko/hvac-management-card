@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Bieżąca",
+            "target": "Docelowa",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Zarządzanie HVAC",
+              "description": "HVAC w skrócie: bieżąca temperatura, termostat i wyłącznik zasilania po bokach, czujnik zewnętrzny, moc i wykres temperatury.",
+              "mode": "Tryb",
+              "modes": {
+                "standard": "Standardowy",
+                "house_keep": "House keep",
+                "engineer": "Inżynier"
+              },
+              "temperature_unit": "Jednostka temperatury",
+              "temperature_units": {
+                "auto": "Jak w Home Assistant",
+                "celsius": "Celsjusz (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Czujniki",
+              "target_entity": "Encja temperatury docelowej",
+              "power_entity": "Czujnik mocy",
+              "external_entity": "Czujnik zewnętrzny",
+              "external_name": "Nazwa czujnika zewnętrznego",
+              "power_switch": "Wyłącznik zasilania",
+              "switch_entity": "Wyłącznik HVAC",
+              "switch_name": "Nazwa wyłącznika",
+              "graph": "Wykres temperatury",
+              "show_graph": "Pokaż wykres",
+              "graph_hours": "Godziny na wykresie",
+              "graph_target": "Pokaż temperaturę docelową",
+              "helpers": {
+                "mode": "House keep pomija wszystko, co dotyczy prądu: moc i wyłącznik zasilania. Inżynier chowa wyłącznik w wąską zakładkę: stuknij, aby go wysunąć, i ponownie, aby przełączyć.",
+                "temperature_unit": "Temperatury są przeliczane na tę jednostkę.",
+                "target_entity": "Pozostaw puste, aby użyć celu encji klimatu. Czujnik, number lub input number, np. pomocnik szablonu.",
+                "external_entity": "Czujnik niezależny od HVAC, np. termometr pokojowy."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

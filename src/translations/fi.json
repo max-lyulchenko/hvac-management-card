@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Nykyinen",
+            "target": "Tavoite",
+            "thermostat": "Termostaatti"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC-hallinta",
+              "description": "HVAC yhdellä silmäyksellä: nykyinen lämpötila, termostaatti ja virtakytkin sivuilla, ulkoinen anturi, teho ja lämpötilakaavio.",
+              "mode": "Tila",
+              "modes": {
+                "standard": "Vakio",
+                "house_keep": "House keep",
+                "engineer": "Insinööri"
+              },
+              "temperature_unit": "Lämpötilan yksikkö",
+              "temperature_units": {
+                "auto": "Kuten Home Assistantissa",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Anturit",
+              "target_entity": "Tavoitelämpötilan entiteetti",
+              "power_entity": "Tehoanturi",
+              "external_entity": "Ulkoinen anturi",
+              "external_name": "Ulkoisen anturin nimi",
+              "power_switch": "Virtakytkin",
+              "switch_entity": "HVAC:n kytkin",
+              "switch_name": "Kytkimen nimi",
+              "graph": "Lämpötilakaavio",
+              "show_graph": "Näytä kaavio",
+              "graph_hours": "Tunteja kaaviossa",
+              "graph_target": "Näytä tavoitelämpötila",
+              "helpers": {
+                "mode": "House keep jättää pois kaiken sähköön liittyvän: tehon ja virtakytkimen. Insinööri pienentää virtakytkimen kapeaksi kielekkeeksi: napauta sitä vetääksesi kytkimen esiin ja uudelleen kytkeäksesi.",
+                "temperature_unit": "Lämpötilat muunnetaan tähän yksikköön.",
+                "target_entity": "Jätä tyhjäksi käyttääksesi ilmastoentiteetin tavoitetta. Anturi, number tai input number, esimerkiksi mallipohja-apuri.",
+                "external_entity": "HVAC:sta erillinen anturi, esimerkiksi huonelämpömittari."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

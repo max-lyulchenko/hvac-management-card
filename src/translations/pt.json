@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Atual",
+            "target": "Alvo",
+            "thermostat": "Termóstato"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Gestão do HVAC",
+              "description": "O HVAC num relance: a temperatura atual, o termóstato e um interruptor de alimentação nos lados, um sensor externo, a potência e um gráfico de temperatura.",
+              "mode": "Modo",
+              "modes": {
+                "standard": "Padrão",
+                "house_keep": "House keep",
+                "engineer": "Engenheiro"
+              },
+              "temperature_unit": "Unidade de temperatura",
+              "temperature_units": {
+                "auto": "Como no Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Sensores",
+              "target_entity": "Entidade da temperatura alvo",
+              "power_entity": "Sensor de potência",
+              "external_entity": "Sensor externo",
+              "external_name": "Nome do sensor externo",
+              "power_switch": "Interruptor de alimentação",
+              "switch_entity": "Interruptor do HVAC",
+              "switch_name": "Nome do interruptor",
+              "graph": "Gráfico de temperatura",
+              "show_graph": "Mostrar o gráfico",
+              "graph_hours": "Horas no gráfico",
+              "graph_target": "Mostrar a temperatura alvo",
+              "helpers": {
+                "mode": "House keep omite tudo o que diz respeito à eletricidade: a potência e o interruptor de alimentação. Engenheiro reduz o interruptor a uma aba estreita: toque para o fazer deslizar e toque novamente para comutar.",
+                "temperature_unit": "As temperaturas são convertidas para esta unidade.",
+                "target_entity": "Deixe vazio para usar o alvo da entidade de clima. Um sensor, number ou input number, como um auxiliar de modelo.",
+                "external_entity": "Um sensor independente do HVAC, como um termómetro de divisão."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

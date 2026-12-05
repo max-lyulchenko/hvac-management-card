@@ -6,22 +6,19 @@
           "hvac-management": {
             "current": "Current",
             "target": "Target",
-            "power": "Power",
-            "thermostat": "Thermostat",
-            "now": "Now",
-            "no_history": "No history yet"
+            "thermostat": "Thermostat"
           }
         },
         "editor": {
           "card": {
             "hvac-management": {
               "name": "HVAC management",
-              "description": "Manages an HVAC: a temperature graph, the current temperature, an external sensor, power, the thermostat and a power switch. Normal, wide or compact.",
-              "layout": "Card mode",
-              "layouts": {
-                "normal": "Normal",
-                "wide": "Wide",
-                "compact": "Compact"
+              "description": "Manages an HVAC at a glance: the current temperature, the thermostat and a power switch on the sides, an external sensor, power and a temperature graph.",
+              "mode": "Mode",
+              "modes": {
+                "standard": "Standard",
+                "house_keep": "House keep",
+                "engineer": "Engineer"
               },
               "temperature_unit": "Temperature unit",
               "temperature_units": {
@@ -39,16 +36,10 @@
               "switch_name": "Switch name",
               "graph": "Temperature graph",
               "show_graph": "Show the graph",
-              "graph_width": "Graph width",
-              "graph_widths": {
-                "half": "1/2 of the card",
-                "two_thirds": "2/3 of the card",
-                "three_quarters": "3/4 of the card"
-              },
               "graph_hours": "Hours to show",
               "graph_target": "Draw the target temperature",
               "helpers": {
-                "layout": "Normal: half width, the graph above the readings. Wide: full width, the graph beside them. Compact: half width, the temperature at a glance.",
+                "mode": "House keep leaves out everything about electricity: the power and the power switch. Engineer keeps the power switch as a small tab: tap it to slide the switch out, tap again to switch.",
                 "temperature_unit": "Temperatures are converted to this unit.",
                 "target_entity": "Leave empty to use the target of the climate entity. A sensor, number or input number, like a template helper.",
                 "external_entity": "A sensor apart from the HVAC, like a room thermometer."

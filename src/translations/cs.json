@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Aktuální",
+            "target": "Cílová",
+            "thermostat": "Termostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "Správa HVAC",
+              "description": "HVAC na první pohled: aktuální teplota, termostat a vypínač napájení po stranách, externí senzor, příkon a graf teploty.",
+              "mode": "Režim",
+              "modes": {
+                "standard": "Standardní",
+                "house_keep": "House keep",
+                "engineer": "Inženýr"
+              },
+              "temperature_unit": "Jednotka teploty",
+              "temperature_units": {
+                "auto": "Podle Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Senzory",
+              "target_entity": "Entita cílové teploty",
+              "power_entity": "Senzor příkonu",
+              "external_entity": "Externí senzor",
+              "external_name": "Název externího senzoru",
+              "power_switch": "Vypínač napájení",
+              "switch_entity": "Vypínač HVAC",
+              "switch_name": "Název vypínače",
+              "graph": "Graf teploty",
+              "show_graph": "Zobrazit graf",
+              "graph_hours": "Počet hodin v grafu",
+              "graph_target": "Zobrazit cílovou teplotu",
+              "helpers": {
+                "mode": "House keep vynechá vše, co se týká elektřiny: příkon a vypínač napájení. Inženýr schová vypínač do úzkého jazýčku: klepnutím ho vysunete, dalším klepnutím přepnete.",
+                "temperature_unit": "Teploty se převádějí na tuto jednotku.",
+                "target_entity": "Nechte prázdné pro cíl entity klimatizace. Senzor, number nebo input number, např. pomocník se šablonou.",
+                "external_entity": "Senzor mimo HVAC, např. pokojový teploměr."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

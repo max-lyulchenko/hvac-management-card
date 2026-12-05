@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Dabartinė",
+            "target": "Tikslinė",
+            "thermostat": "Termostatas"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC valdymas",
+              "description": "HVAC vienu žvilgsniu: dabartinė temperatūra, termostatas ir maitinimo jungiklis šonuose, išorinis jutiklis, galia ir temperatūros grafikas.",
+              "mode": "Režimas",
+              "modes": {
+                "standard": "Standartinis",
+                "house_keep": "House keep",
+                "engineer": "Inžinierius"
+              },
+              "temperature_unit": "Temperatūros vienetas",
+              "temperature_units": {
+                "auto": "Kaip Home Assistant",
+                "celsius": "Celsijus (°C)",
+                "fahrenheit": "Farenheitas (°F)"
+              },
+              "sensors": "Jutikliai",
+              "target_entity": "Tikslinės temperatūros objektas",
+              "power_entity": "Galios jutiklis",
+              "external_entity": "Išorinis jutiklis",
+              "external_name": "Išorinio jutiklio pavadinimas",
+              "power_switch": "Maitinimo jungiklis",
+              "switch_entity": "HVAC jungiklis",
+              "switch_name": "Jungiklio pavadinimas",
+              "graph": "Temperatūros grafikas",
+              "show_graph": "Rodyti grafiką",
+              "graph_hours": "Valandos grafike",
+              "graph_target": "Rodyti tikslinę temperatūrą",
+              "helpers": {
+                "mode": "House keep praleidžia viską, kas susiję su elektra: galią ir maitinimo jungiklį. Inžinierius paverčia maitinimo jungiklį siauru liežuvėliu: bakstelėkite, kad jį ištrauktumėte, ir dar kartą, kad perjungtumėte.",
+                "temperature_unit": "Temperatūros konvertuojamos į šį vienetą.",
+                "target_entity": "Palikite tuščią, kad būtų naudojamas klimato objekto tikslas. Jutiklis, number arba input number, pvz., šablono pagalbininkas.",
+                "external_entity": "Nuo HVAC atskiras jutiklis, pvz., kambario termometras."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

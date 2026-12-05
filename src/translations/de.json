@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Aktuell",
+            "target": "Soll",
+            "thermostat": "Thermostat"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC-Steuerung",
+              "description": "Die HVAC auf einen Blick: aktuelle Temperatur, Thermostat und Netzschalter an den Seiten, ein externer Sensor, Leistung und ein Temperaturverlauf.",
+              "mode": "Modus",
+              "modes": {
+                "standard": "Standard",
+                "house_keep": "House keep",
+                "engineer": "Ingenieur"
+              },
+              "temperature_unit": "Temperatureinheit",
+              "temperature_units": {
+                "auto": "Wie in Home Assistant",
+                "celsius": "Celsius (°C)",
+                "fahrenheit": "Fahrenheit (°F)"
+              },
+              "sensors": "Sensoren",
+              "target_entity": "Entität der Solltemperatur",
+              "power_entity": "Leistungssensor",
+              "external_entity": "Externer Sensor",
+              "external_name": "Name des externen Sensors",
+              "power_switch": "Netzschalter",
+              "switch_entity": "Schalter der HVAC",
+              "switch_name": "Name des Schalters",
+              "graph": "Temperaturverlauf",
+              "show_graph": "Verlauf anzeigen",
+              "graph_hours": "Stunden im Verlauf",
+              "graph_target": "Solltemperatur anzeigen",
+              "helpers": {
+                "mode": "House keep lässt alles zur Elektrizität weg: die Leistung und den Netzschalter. Ingenieur verkleinert den Netzschalter zu einer schmalen Lasche: tippen, um ihn herauszuschieben, erneut tippen, um zu schalten.",
+                "temperature_unit": "Temperaturen werden in diese Einheit umgerechnet.",
+                "target_entity": "Leer lassen, um den Sollwert der Klima-Entität zu nutzen. Ein Sensor, number oder input number, etwa ein Template-Helfer.",
+                "external_entity": "Ein Sensor unabhängig von der HVAC, etwa ein Raumthermometer."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

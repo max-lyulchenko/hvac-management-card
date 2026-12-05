@@ -1,0 +1,53 @@
+{
+  "ui": {
+    "panel": {
+      "lovelace": {
+        "cards": {
+          "hvac-management": {
+            "current": "Pašreizējā",
+            "target": "Mērķa",
+            "thermostat": "Termostats"
+          }
+        },
+        "editor": {
+          "card": {
+            "hvac-management": {
+              "name": "HVAC pārvaldība",
+              "description": "HVAC vienā skatienā: pašreizējā temperatūra, termostats un barošanas slēdzis sānos, ārējais sensors, jauda un temperatūras grafiks.",
+              "mode": "Režīms",
+              "modes": {
+                "standard": "Standarta",
+                "house_keep": "House keep",
+                "engineer": "Inženieris"
+              },
+              "temperature_unit": "Temperatūras mērvienība",
+              "temperature_units": {
+                "auto": "Kā Home Assistant",
+                "celsius": "Celsijs (°C)",
+                "fahrenheit": "Fārenheits (°F)"
+              },
+              "sensors": "Sensori",
+              "target_entity": "Mērķa temperatūras vienība",
+              "power_entity": "Jaudas sensors",
+              "external_entity": "Ārējais sensors",
+              "external_name": "Ārējā sensora nosaukums",
+              "power_switch": "Barošanas slēdzis",
+              "switch_entity": "HVAC slēdzis",
+              "switch_name": "Slēdža nosaukums",
+              "graph": "Temperatūras grafiks",
+              "show_graph": "Rādīt grafiku",
+              "graph_hours": "Stundas grafikā",
+              "graph_target": "Rādīt mērķa temperatūru",
+              "helpers": {
+                "mode": "House keep izlaiž visu, kas saistīts ar elektrību: jaudu un barošanas slēdzi. Inženieris pārvērš barošanas slēdzi šaurā mēlītē: pieskarieties, lai to izvilktu, un vēlreiz, lai pārslēgtu.",
+                "temperature_unit": "Temperatūras tiek pārvērstas šajā mērvienībā.",
+                "target_entity": "Atstājiet tukšu, lai izmantotu klimata vienības mērķi. Sensors, number vai input number, piemēram, veidnes palīgs.",
+                "external_entity": "No HVAC atsevišķs sensors, piemēram, istabas termometrs."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

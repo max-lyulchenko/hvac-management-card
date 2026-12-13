@@ -26,6 +26,12 @@
                 "celsius": "Celzijus (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Uska (pola širine)",
+              "buttons_side": "Strana gumba",
+              "buttons_sides": {
+                "left": "Lijevo",
+                "right": "Desno"
+              },
               "sensors": "Senzori",
               "target_entity": "Entitet ciljane temperature",
               "power_entity": "Senzor snage",
@@ -42,7 +48,9 @@
                 "mode": "House keep izostavlja sve što se tiče električne energije: snagu i prekidač napajanja. Inženjer: što je grijanje potrebnije, prekidač je širi: pola širine kad grijanje nije potrebno, puna širina kad je potrebno što prije.",
                 "temperature_unit": "Temperature se pretvaraju u ovu jedinicu.",
                 "target_entity": "Ostavite prazno za cilj klimatskog entiteta. Senzor, number ili input number, npr. pomoćnik s predloškom.",
-                "external_entity": "Senzor odvojen od HVAC-a, npr. sobni termometar."
+                "external_entity": "Senzor odvojen od HVAC-a, npr. sobni termometar.",
+                "narrow": "Zauzima pola širine odjeljka; nazivi očitanja se izostavljaju.",
+                "buttons_side": "Uska kartica: prekidač iznad termostata, na ovoj strani."
               }
             }
           }

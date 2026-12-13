@@ -26,6 +26,12 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Kapea (puolet leveydestä)",
+              "buttons_side": "Painikkeiden puoli",
+              "buttons_sides": {
+                "left": "Vasen",
+                "right": "Oikea"
+              },
               "sensors": "Anturit",
               "target_entity": "Tavoitelämpötilan entiteetti",
               "power_entity": "Tehoanturi",
@@ -42,7 +48,9 @@
                 "mode": "House keep jättää pois kaiken sähköön liittyvän: tehon ja virtakytkimen. Insinööri: mitä enemmän lämmitystä tarvitaan, sitä leveämpi virtakytkin on: puolet leveydestä, kun lämmitystä ei tarvita, koko leveys, kun sitä tarvitaan mahdollisimman pian.",
                 "temperature_unit": "Lämpötilat muunnetaan tähän yksikköön.",
                 "target_entity": "Jätä tyhjäksi käyttääksesi ilmastoentiteetin tavoitetta. Anturi, number tai input number, esimerkiksi mallipohja-apuri.",
-                "external_entity": "HVAC:sta erillinen anturi, esimerkiksi huonelämpömittari."
+                "external_entity": "HVAC:sta erillinen anturi, esimerkiksi huonelämpömittari.",
+                "narrow": "Vie puolet osion leveydestä; lukemien nimet jätetään pois.",
+                "buttons_side": "Kapea kortti: kytkin termostaatin yläpuolella, tällä puolella."
               }
             }
           }

@@ -26,6 +26,12 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Narrow (half the width)",
+              "buttons_side": "Side of the buttons",
+              "buttons_sides": {
+                "left": "Left",
+                "right": "Right"
+              },
               "sensors": "Sensors",
               "target_entity": "Target temperature entity",
               "power_entity": "Power sensor",
@@ -42,7 +48,9 @@
                 "mode": "House keep leaves out everything about electricity: the power and the power switch. Engineer: the power switch gets wider the more heating is needed: half width when none is needed, full width when it is needed as soon as possible.",
                 "temperature_unit": "Temperatures are converted to this unit.",
                 "target_entity": "Leave empty to use the target of the climate entity. A sensor, number or input number, like a template helper.",
-                "external_entity": "A sensor apart from the HVAC, like a room thermometer."
+                "external_entity": "A sensor apart from the HVAC, like a room thermometer.",
+                "narrow": "Takes half the width of a section; the names of the readings are left out.",
+                "buttons_side": "Narrow card: the switch above the thermostat, on this side."
               }
             }
           }

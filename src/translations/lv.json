@@ -26,6 +26,12 @@
                 "celsius": "Celsijs (°C)",
                 "fahrenheit": "Fārenheits (°F)"
               },
+              "narrow": "Šaura (puse platuma)",
+              "buttons_side": "Pogu puse",
+              "buttons_sides": {
+                "left": "Pa kreisi",
+                "right": "Pa labi"
+              },
               "sensors": "Sensori",
               "target_entity": "Mērķa temperatūras vienība",
               "power_entity": "Jaudas sensors",
@@ -42,7 +48,9 @@
                 "mode": "House keep izlaiž visu, kas saistīts ar elektrību: jaudu un barošanas slēdzi. Inženieris: jo vairāk vajadzīga apkure, jo platāks barošanas slēdzis: puse platuma, kad apkure nav vajadzīga, pilns platums, kad tā vajadzīga pēc iespējas ātrāk.",
                 "temperature_unit": "Temperatūras tiek pārvērstas šajā mērvienībā.",
                 "target_entity": "Atstājiet tukšu, lai izmantotu klimata vienības mērķi. Sensors, number vai input number, piemēram, veidnes palīgs.",
-                "external_entity": "No HVAC atsevišķs sensors, piemēram, istabas termometrs."
+                "external_entity": "No HVAC atsevišķs sensors, piemēram, istabas termometrs.",
+                "narrow": "Aizņem pusi sadaļas platuma; rādījumu nosaukumi netiek rādīti.",
+                "buttons_side": "Šaura kartīte: slēdzis virs termostata, šajā pusē."
               }
             }
           }

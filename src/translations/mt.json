@@ -26,6 +26,12 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Dejqa (nofs il-wisa')",
+              "buttons_side": "In-naħa tal-buttuni",
+              "buttons_sides": {
+                "left": "Xellug",
+                "right": "Lemin"
+              },
               "sensors": "Sensuri",
               "target_entity": "Entità tat-temperatura mmirata",
               "power_entity": "Sensor tal-qawwa",
@@ -42,7 +48,9 @@
                 "mode": "House keep iħalli barra kull ma għandu x'jaqsam mal-elettriku: il-qawwa u s-swiċċ tal-enerġija. Inġinier: iktar ma jkun meħtieġ it-tisħin, iktar ikun wiesa' s-swiċċ: nofs il-wisa' meta ma jkunx meħtieġ, il-wisa' kollu meta jkun meħtieġ malajr kemm jista' jkun.",
                 "temperature_unit": "It-temperaturi jinqalbu għal din l-unità.",
                 "target_entity": "Ħallih vojt biex tuża l-mira tal-entità tal-klima. Sensor, number jew input number, bħal helper ta' template.",
-                "external_entity": "Sensor separat mill-HVAC, bħal termometru tal-kamra."
+                "external_entity": "Sensor separat mill-HVAC, bħal termometru tal-kamra.",
+                "narrow": "Tieħu nofs il-wisa' ta' sezzjoni; l-ismijiet tal-qari jitħallew barra.",
+                "buttons_side": "Karta dejqa: is-swiċċ fuq it-termostat, f'din in-naħa."
               }
             }
           }

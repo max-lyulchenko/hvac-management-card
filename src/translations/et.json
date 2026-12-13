@@ -26,6 +26,12 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Kitsas (pool laiust)",
+              "buttons_side": "Nuppude pool",
+              "buttons_sides": {
+                "left": "Vasakul",
+                "right": "Paremal"
+              },
               "sensors": "Andurid",
               "target_entity": "Sihttemperatuuri olem",
               "power_entity": "Võimsusandur",
@@ -42,7 +48,9 @@
                 "mode": "House keep jätab välja kõik elektriga seotu: võimsuse ja toitelüliti. Insener: mida rohkem on kütet vaja, seda laiem on toitelüliti: pool laiust, kui kütet pole vaja, täislaius, kui seda on vaja võimalikult kiiresti.",
                 "temperature_unit": "Temperatuurid teisendatakse sellesse ühikusse.",
                 "target_entity": "Jätke tühjaks, et kasutada kliimaolemi sihti. Andur, number või input number, näiteks mallabiline.",
-                "external_entity": "HVAC-ist eraldi andur, näiteks toatermomeeter."
+                "external_entity": "HVAC-ist eraldi andur, näiteks toatermomeeter.",
+                "narrow": "Võtab poole jaotise laiusest; näitude nimesid ei kuvata.",
+                "buttons_side": "Kitsas kaart: lüliti termostaadi kohal, sellel poolel."
               }
             }
           }

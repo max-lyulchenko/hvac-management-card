@@ -118,12 +118,13 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     return 2;
   }
 
-  // Half a section; two rows, up to four
+  // A whole section, or half of it when narrow; two rows, up to four
   public getGridOptions(): LovelaceGridOptions {
+    const narrow = this._config?.narrow ?? DEFAULTS.narrow;
     return {
-      columns: 12,
+      columns: narrow ? 6 : 12,
       rows: 2,
-      min_columns: 6,
+      min_columns: narrow ? 3 : 6,
       min_rows: 2,
       max_rows: 4,
     };
@@ -193,13 +194,31 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     const houseKeep = mode === "house_keep";
     // Engineer: the power switch is a small tab that slides out first
     const engineer = mode === "engineer";
+    const narrow = config.narrow ?? DEFAULTS.narrow;
+    const side = config.buttons_side ?? DEFAULTS.buttons_side;
+    const powerSwitch = houseKeep
+      ? nothing
+      : this._renderCornerSwitch(stateObj, engineer);
+    const thermostat = html`<button
+      class=${off ? "corner thermostat" : "corner thermostat on"}
+      .title=${localize("ui.panel.lovelace.cards.hvac-management.thermostat")}
+      @click=${() => this._moreInfo(config.entity)}
+    >
+      <ha-svg-icon .path=${mdiThermometer}></ha-svg-icon>
+      <span class="corner-value">${this._targetText(stateObj, unit)}</span>
+    </button>`;
+    // Narrow: the switch above the thermostat, on one side
+    const buttons = html`<div class="side">${powerSwitch}${thermostat}</div>`;
     // The switch and the thermostat on the sides, all the rest between them
     return html`
       <ha-card
-        class=${houseKeep ? "house-keep" : ""}
+        class=${[
+          houseKeep ? "house-keep" : "",
+          narrow ? `narrow side-${side}` : "",
+        ].join(" ")}
         style="--hvac-color: ${stateColorCss(stateObj)}"
       >
-        ${houseKeep ? nothing : this._renderCornerSwitch(stateObj, engineer)}
+        ${narrow ? (side === "left" ? buttons : nothing) : powerSwitch}
         <div class="middle">
           <button class="head" @click=${() => this._moreInfo(config.entity)}>
             <span class="name">${name}</span>
@@ -214,14 +233,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
           ${this._renderReadings(unit, houseKeep)}
           ${showGraph ? this._renderGraph(unit) : nothing}
         </div>
-        <button
-          class=${off ? "corner thermostat" : "corner thermostat on"}
-          .title=${localize("ui.panel.lovelace.cards.hvac-management.thermostat")}
-          @click=${() => this._moreInfo(config.entity)}
-        >
-          <ha-svg-icon .path=${mdiThermometer}></ha-svg-icon>
-          <span class="corner-value">${this._targetText(stateObj, unit)}</span>
-        </button>
+        ${narrow ? (side === "right" ? buttons : nothing) : thermostat}
       </ha-card>
     `;
   }
@@ -807,6 +819,71 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     }
     .spark-label.low {
       bottom: 2px;
+    }
+    /* Narrow: half the width; smaller corners, the names left out */
+    .narrow .corner,
+    .narrow .corner-space {
+      min-width: 0;
+      padding: 6px 4px;
+    }
+    ha-card.narrow.side-left {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    ha-card.narrow.side-right {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    /* The two buttons share the height half and half */
+    .side {
+      display: grid;
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 2px;
+      width: 30cqw;
+      min-width: 56px;
+    }
+    .side-left .side .corner,
+    .side-left .side .corner-space {
+      justify-self: start;
+      width: 100%;
+      border-radius: 0 var(--ha-border-radius-lg, 12px)
+        var(--ha-border-radius-lg, 12px) 0;
+    }
+    .side-right .side .corner,
+    .side-right .side .corner-space {
+      justify-self: end;
+      width: 100%;
+      border-radius: var(--ha-border-radius-lg, 12px) 0 0
+        var(--ha-border-radius-lg, 12px);
+    }
+    .narrow .switch.engineer {
+      width: calc(30cqw * var(--demand, 0.5));
+    }
+    .narrow .corner ha-svg-icon {
+      --mdc-icon-size: 18px;
+    }
+    .narrow .corner-value {
+      font-size: 11px;
+    }
+    .narrow .head {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 0 4px;
+    }
+    .narrow .name {
+      font-size: 11px;
+      max-width: 100%;
+    }
+    .narrow .value {
+      font-size: 18px;
+    }
+    .narrow .chip-label {
+      display: none;
+    }
+    .narrow .chip {
+      padding: 1px 2px;
+    }
+    .narrow .chip-value {
+      font-size: 11px;
     }
     .warning {
       color: var(--warning-color);

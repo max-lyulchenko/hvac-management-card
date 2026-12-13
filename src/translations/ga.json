@@ -26,6 +26,12 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Caol (leath an leithid)",
+              "buttons_side": "Taobh na gcnaipí",
+              "buttons_sides": {
+                "left": "Clé",
+                "right": "Deas"
+              },
               "sensors": "Braiteoirí",
               "target_entity": "Eintiteas na sprioctheochta",
               "power_entity": "Braiteoir cumhachta",
@@ -42,7 +48,9 @@
                 "mode": "Fágann House keep amach gach rud a bhaineann le leictreachas: an chumhacht agus an lasc chumhachta. Innealtóir: dá mhéad téamh atá ag teastáil, is ea is leithne an lasc chumhachta: leath an leithid nuair nach bhfuil téamh ag teastáil, an leithead iomlán nuair a theastaíonn sé chomh luath agus is féidir.",
                 "temperature_unit": "Tiontaítear teochtaí go dtí an t-aonad seo.",
                 "target_entity": "Fág folamh chun sprioc an eintitis aeráide a úsáid. Braiteoir, number nó input number, mar shampla cúntóir teimpléid.",
-                "external_entity": "Braiteoir ar leith ón HVAC, mar shampla teirmiméadar seomra."
+                "external_entity": "Braiteoir ar leith ón HVAC, mar shampla teirmiméadar seomra.",
+                "narrow": "Tógann sé leath de leithead an rannáin; fágtar ainmneacha na léamh ar lár.",
+                "buttons_side": "Cárta caol: an lasc os cionn an teirmeastait, ar an taobh seo."
               }
             }
           }

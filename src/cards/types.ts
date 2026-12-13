@@ -14,6 +14,10 @@ export const CARD_MODES: readonly CardMode[] = [
   "engineer",
 ];
 
+export type ButtonsSide = "left" | "right";
+
+export const BUTTONS_SIDES: readonly ButtonsSide[] = ["left", "right"];
+
 /** The options of the electricity, which the house keep mode leaves out. */
 export const ELECTRICITY_OPTIONS = [
   "power_entity",
@@ -27,6 +31,10 @@ export interface HvacManagementCardConfig extends LovelaceCardConfig {
   name?: string;
   mode?: CardMode;
   temperature_unit?: TemperatureUnitSetting;
+  /** Half the width: 6 columns of a section instead of 12 */
+  narrow?: boolean;
+  /** Narrow: the side of the switch and the thermostat, one above the other */
+  buttons_side?: ButtonsSide;
   /**
    * The target temperature, when it is not the one of the climate entity:
    * a sensor, number or input_number, like a template helper
@@ -50,6 +58,8 @@ export interface HvacManagementCardConfig extends LovelaceCardConfig {
 export const DEFAULTS = {
   mode: "standard",
   temperature_unit: "auto",
+  narrow: false,
+  buttons_side: "left",
   show_graph: true,
   graph_hours: 24,
   graph_target: true,

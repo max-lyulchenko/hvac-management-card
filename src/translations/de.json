@@ -26,6 +26,12 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Schmal (halbe Breite)",
+              "buttons_side": "Seite der Tasten",
+              "buttons_sides": {
+                "left": "Links",
+                "right": "Rechts"
+              },
               "sensors": "Sensoren",
               "target_entity": "Entität der Solltemperatur",
               "power_entity": "Leistungssensor",
@@ -42,7 +48,9 @@
                 "mode": "House keep lässt alles zur Elektrizität weg: die Leistung und den Netzschalter. Ingenieur: Je mehr Heizung nötig ist, desto breiter der Netzschalter: halbe Breite, wenn keine Heizung nötig ist, volle Breite, wenn sie so schnell wie möglich nötig ist.",
                 "temperature_unit": "Temperaturen werden in diese Einheit umgerechnet.",
                 "target_entity": "Leer lassen, um den Sollwert der Klima-Entität zu nutzen. Ein Sensor, number oder input number, etwa ein Template-Helfer.",
-                "external_entity": "Ein Sensor unabhängig von der HVAC, etwa ein Raumthermometer."
+                "external_entity": "Ein Sensor unabhängig von der HVAC, etwa ein Raumthermometer.",
+                "narrow": "Nimmt die halbe Breite eines Abschnitts ein; die Namen der Messwerte entfallen.",
+                "buttons_side": "Schmale Karte: der Schalter über dem Thermostat, auf dieser Seite."
               }
             }
           }

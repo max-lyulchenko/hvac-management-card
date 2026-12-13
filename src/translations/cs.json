@@ -26,6 +26,12 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Úzká (poloviční šířka)",
+              "buttons_side": "Strana tlačítek",
+              "buttons_sides": {
+                "left": "Vlevo",
+                "right": "Vpravo"
+              },
               "sensors": "Senzory",
               "target_entity": "Entita cílové teploty",
               "power_entity": "Senzor příkonu",
@@ -42,7 +48,9 @@
                 "mode": "House keep vynechá vše, co se týká elektřiny: příkon a vypínač napájení. Inženýr: čím více je potřeba topit, tím je vypínač širší: poloviční šířka, když topení není potřeba, plná šířka, když je potřeba co nejdříve.",
                 "temperature_unit": "Teploty se převádějí na tuto jednotku.",
                 "target_entity": "Nechte prázdné pro cíl entity klimatizace. Senzor, number nebo input number, např. pomocník se šablonou.",
-                "external_entity": "Senzor mimo HVAC, např. pokojový teploměr."
+                "external_entity": "Senzor mimo HVAC, např. pokojový teploměr.",
+                "narrow": "Zabírá polovinu šířky sekce; názvy hodnot se nezobrazují.",
+                "buttons_side": "Úzká karta: vypínač nad termostatem, na této straně."
               }
             }
           }

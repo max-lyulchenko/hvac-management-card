@@ -26,6 +26,12 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
+              "narrow": "Keskeny (fél szélesség)",
+              "buttons_side": "A gombok oldala",
+              "buttons_sides": {
+                "left": "Bal",
+                "right": "Jobb"
+              },
               "sensors": "Érzékelők",
               "target_entity": "Célhőmérséklet entitás",
               "power_entity": "Teljesítményérzékelő",
@@ -42,7 +48,9 @@
                 "mode": "A House keep mindent kihagy, ami az áramhoz tartozik: a teljesítményt és a főkapcsolót. Mérnök: minél több fűtés kell, annál szélesebb a főkapcsoló: fél szélesség, ha nem kell fűtés, teljes szélesség, ha minél előbb kell.",
                 "temperature_unit": "A hőmérsékletek erre a mértékegységre lesznek átváltva.",
                 "target_entity": "Hagyja üresen a klíma entitás céljához. Érzékelő, number vagy input number, például sablon segéd.",
-                "external_entity": "A HVAC-tól független érzékelő, például szobahőmérő."
+                "external_entity": "A HVAC-tól független érzékelő, például szobahőmérő.",
+                "narrow": "A szakasz szélességének felét foglalja el; a mért értékek nevei elmaradnak.",
+                "buttons_side": "Keskeny kártya: a kapcsoló a termosztát felett, ezen az oldalon."
               }
             }
           }

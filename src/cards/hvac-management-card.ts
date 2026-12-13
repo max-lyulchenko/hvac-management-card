@@ -779,17 +779,21 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       grid-template-columns: minmax(0, 1fr) auto;
     }
     /* The two buttons share the height half and half; as wide in both
-       modes, 15% of a whole section */
+       modes, 9.92% of a whole section */
     .side {
       display: grid;
       grid-auto-rows: minmax(0, 1fr);
       gap: 2px;
-      width: 15cqw;
-      min-width: 72px;
+      width: 9.92cqw;
+      min-width: 47px;
     }
     .narrow .side {
-      width: 30cqw;
-      min-width: 56px;
+      width: 19.85cqw;
+      min-width: 38px;
+    }
+    .side .corner,
+    .side .corner-space {
+      min-width: 0;
     }
     .side-left .side .corner,
     .side-left .side .corner-space {

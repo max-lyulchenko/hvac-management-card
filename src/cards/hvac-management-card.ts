@@ -226,30 +226,39 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     `;
   }
 
-  /** The target temperature, from its own entity or the climate entity. */
+  /**
+   * The target temperature of the climate entity, with as many decimals as
+   * its step, like the thermostat of Home Assistant: 21.0 °C, 70 °F.
+   */
   protected _targetText(stateObj: HassEntity, unit: TemperatureUnit): string {
     const attributes = stateObj.attributes;
     const systemUnit = this.hass!.config.unit_system.temperature;
-    const targetEntity = this._config!.target_entity;
-    const target = targetEntity
-      ? this._formatTemperature(
-          Number(this.hass!.states[targetEntity]?.state),
-          this._targetUnit(),
-          unit
-        )
-      : typeof attributes.temperature === "number"
-        ? this._formatTemperature(attributes.temperature, systemUnit, unit)
-        : typeof attributes.target_temp_low === "number" &&
-            typeof attributes.target_temp_high === "number"
-          ? `${this._formatNumber(
-              convertTemperature(attributes.target_temp_low, systemUnit, unit)
-            )}–${this._formatTemperature(
-              attributes.target_temp_high,
-              systemUnit,
-              unit
-            )}`
-          : this.hass!.formatEntityState(stateObj);
-    return target;
+    const digits = this._targetDigits(stateObj, unit);
+    const format = (value: number) =>
+      new Intl.NumberFormat(this.hass!.language, {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      }).format(convertTemperature(value, systemUnit, unit));
+    return typeof attributes.temperature === "number"
+      ? `${format(attributes.temperature)} ${unit}`
+      : typeof attributes.target_temp_low === "number" &&
+          typeof attributes.target_temp_high === "number"
+        ? `${format(attributes.target_temp_low)}–${format(
+            attributes.target_temp_high
+          )} ${unit}`
+        : this.hass!.formatEntityState(stateObj);
+  }
+
+  /** The decimals of the target: from the step of the climate entity. */
+  private _targetDigits(stateObj: HassEntity, unit: TemperatureUnit): number {
+    const systemUnit = this.hass!.config.unit_system.temperature;
+    if (unit !== systemUnit) {
+      return unit === "°F" ? 0 : 1;
+    }
+    const step =
+      Number(stateObj.attributes.target_temp_step) ||
+      (systemUnit === "°F" ? 1 : 0.5);
+    return step % 1 === 0 ? 0 : 1;
   }
 
   /** The lines of the graph from `start` on, in `unit`. */
@@ -274,9 +283,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       series.push({
         key: "target",
         label: localize("ui.panel.lovelace.cards.hvac-management.target"),
-        points: toUnit(config.target_entity ? this._targetUnit() : systemUnit)(
-          this._history.target
-        ),
+        points: toUnit(systemUnit)(this._history.target),
         stepped: true,
       });
     }
@@ -301,10 +308,27 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         const value = valueAt(line.points, this._hoverTime!);
         return html`<div class="key ${line.key}">
           <span class="swatch"></span>${line.label}:
-          ${value === undefined ? "—" : `${this._formatNumber(value)} ${unit}`}
+          ${value === undefined ? "—" : `${this._formatSeriesValue(line.key, value, unit)} ${unit}`}
         </div>`;
       })}
     </div>`;
+  }
+
+  /** A value of the graph: the target with the decimals of the button. */
+  private _formatSeriesValue(
+    key: keyof History,
+    value: number,
+    unit: TemperatureUnit
+  ): string {
+    const stateObj = this.hass!.states[this._config!.entity];
+    if (key !== "target" || !stateObj) {
+      return this._formatNumber(value);
+    }
+    const digits = this._targetDigits(stateObj, unit);
+    return new Intl.NumberFormat(this.hass!.language, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    }).format(value);
   }
 
   // --- Parts ----------------------------------------------------------------------
@@ -458,28 +482,12 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     return hours > 0 ? Math.min(hours, 168) : DEFAULTS.graph_hours;
   }
 
-  /** The unit of the target entity: its own, else that of Home Assistant. */
-  protected _targetUnit(): string {
-    const unit =
-      this.hass!.states[this._config!.target_entity!]?.attributes
-        .unit_of_measurement;
-    return isTemperatureUnit(unit)
-      ? (unit as string)
-      : this.hass!.config.unit_system.temperature;
-  }
-
   private _subscribeHistory(): void {
     if (!this.hass || !this._config || !this.isConnected) {
       return;
     }
     const config = this._config;
     const entityIds = [config.entity];
-    if (
-      config.target_entity &&
-      (config.graph_target ?? DEFAULTS.graph_target)
-    ) {
-      entityIds.push(config.target_entity);
-    }
     const show = config.show_graph ?? DEFAULTS.show_graph;
     const hours = this._hours();
     const key = show ? `${entityIds.join(",")}|${hours}` : "";
@@ -539,17 +547,9 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         ? pointsSince(mergePoints(points, toPoints(rows, attribute)), since)
         : points;
     const climateRows = message.states[config.entity];
-    // The target: from its own entity, else from the climate entity
-    const targetRows = config.target_entity
-      ? message.states[config.target_entity]
-      : climateRows;
     this._history = {
       current: add(this._history.current, climateRows, "current_temperature"),
-      target: add(
-        this._history.target,
-        targetRows,
-        config.target_entity ? undefined : "temperature"
-      ),
+      target: add(this._history.target, climateRows, "temperature"),
     };
     this._now = Date.now();
   }
@@ -573,7 +573,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     const config = this._config!;
     return [
       config.entity,
-      config.target_entity,
       config.power_entity,
       config.external_entity,
       config.switch_entity,

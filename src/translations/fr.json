@@ -31,9 +31,8 @@
                 "right": "Droite"
               },
               "sensors": "Capteurs",
-              "target_entity": "Entité de température cible",
               "power_entity": "Capteur de puissance",
-              "external_entity": "Capteur externe",
+              "external_entity": "Capteur de température externe",
               "external_name": "Nom du capteur externe",
               "power_switch": "Interrupteur d'alimentation",
               "switch_entity": "Interrupteur du HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Étroite : occupe la moitié de la largeur d'une section ; les noms des relevés sont omis.",
                 "temperature_unit": "Les températures sont converties dans cette unité.",
-                "target_entity": "Laissez vide pour utiliser la cible de l'entité climat. Un capteur, un number ou un input number, comme une entrée de modèle.",
                 "external_entity": "Un capteur indépendant du HVAC, comme un thermomètre d'ambiance.",
                 "buttons_side": "L'interrupteur au-dessus du thermostat, de ce côté."
               }

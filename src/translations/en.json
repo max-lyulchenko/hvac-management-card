@@ -31,9 +31,8 @@
                 "right": "Right"
               },
               "sensors": "Sensors",
-              "target_entity": "Target temperature entity",
               "power_entity": "Power sensor",
-              "external_entity": "External sensor",
+              "external_entity": "External temp sensor",
               "external_name": "External sensor name",
               "power_switch": "Power switch",
               "switch_entity": "Switch of the HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Narrow: takes half the width of a section; the names of the readings are left out.",
                 "temperature_unit": "Temperatures are converted to this unit.",
-                "target_entity": "Leave empty to use the target of the climate entity. A sensor, number or input number, like a template helper.",
                 "external_entity": "A sensor apart from the HVAC, like a room thermometer.",
                 "buttons_side": "The switch above the thermostat, on this side."
               }

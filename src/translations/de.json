@@ -31,9 +31,8 @@
                 "right": "Rechts"
               },
               "sensors": "Sensoren",
-              "target_entity": "Entität der Solltemperatur",
               "power_entity": "Leistungssensor",
-              "external_entity": "Externer Sensor",
+              "external_entity": "Externer Temperatursensor",
               "external_name": "Name des externen Sensors",
               "power_switch": "Netzschalter",
               "switch_entity": "Schalter der HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Schmal: nimmt die halbe Breite eines Abschnitts ein; die Namen der Messwerte entfallen.",
                 "temperature_unit": "Temperaturen werden in diese Einheit umgerechnet.",
-                "target_entity": "Leer lassen, um den Sollwert der Klima-Entität zu nutzen. Ein Sensor, number oder input number, etwa ein Template-Helfer.",
                 "external_entity": "Ein Sensor unabhängig von der HVAC, etwa ein Raumthermometer.",
                 "buttons_side": "Der Schalter über dem Thermostat, auf dieser Seite."
               }

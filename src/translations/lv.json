@@ -31,9 +31,8 @@
                 "right": "Pa labi"
               },
               "sensors": "Sensori",
-              "target_entity": "Mērķa temperatūras vienība",
               "power_entity": "Jaudas sensors",
-              "external_entity": "Ārējais sensors",
+              "external_entity": "Ārējais temperatūras sensors",
               "external_name": "Ārējā sensora nosaukums",
               "power_switch": "Barošanas slēdzis",
               "switch_entity": "HVAC slēdzis",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Šaura: aizņem pusi sadaļas platuma; rādījumu nosaukumi netiek rādīti.",
                 "temperature_unit": "Temperatūras tiek pārvērstas šajā mērvienībā.",
-                "target_entity": "Atstājiet tukšu, lai izmantotu klimata vienības mērķi. Sensors, number vai input number, piemēram, veidnes palīgs.",
                 "external_entity": "No HVAC atsevišķs sensors, piemēram, istabas termometrs.",
                 "buttons_side": "Slēdzis virs termostata, šajā pusē."
               }

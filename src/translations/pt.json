@@ -31,9 +31,8 @@
                 "right": "Direita"
               },
               "sensors": "Sensores",
-              "target_entity": "Entidade da temperatura alvo",
               "power_entity": "Sensor de potência",
-              "external_entity": "Sensor externo",
+              "external_entity": "Sensor de temperatura externo",
               "external_name": "Nome do sensor externo",
               "power_switch": "Interruptor de alimentação",
               "switch_entity": "Interruptor do HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Estreita: ocupa metade da largura de uma secção; os nomes das leituras são omitidos.",
                 "temperature_unit": "As temperaturas são convertidas para esta unidade.",
-                "target_entity": "Deixe vazio para usar o alvo da entidade de clima. Um sensor, number ou input number, como um auxiliar de modelo.",
                 "external_entity": "Um sensor independente do HVAC, como um termómetro de divisão.",
                 "buttons_side": "O interruptor acima do termóstato, deste lado."
               }

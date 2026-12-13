@@ -31,9 +31,8 @@
                 "right": "Deas"
               },
               "sensors": "Braiteoirí",
-              "target_entity": "Eintiteas na sprioctheochta",
               "power_entity": "Braiteoir cumhachta",
-              "external_entity": "Braiteoir seachtrach",
+              "external_entity": "Braiteoir teochta seachtrach",
               "external_name": "Ainm an bhraiteora sheachtraigh",
               "power_switch": "Lasc chumhachta",
               "switch_entity": "Lasc an HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Caol: tógann sé leath de leithead an rannáin; fágtar ainmneacha na léamh ar lár.",
                 "temperature_unit": "Tiontaítear teochtaí go dtí an t-aonad seo.",
-                "target_entity": "Fág folamh chun sprioc an eintitis aeráide a úsáid. Braiteoir, number nó input number, mar shampla cúntóir teimpléid.",
                 "external_entity": "Braiteoir ar leith ón HVAC, mar shampla teirmiméadar seomra.",
                 "buttons_side": "An lasc os cionn an teirmeastait, ar an taobh seo."
               }

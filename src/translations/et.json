@@ -31,9 +31,8 @@
                 "right": "Paremal"
               },
               "sensors": "Andurid",
-              "target_entity": "Sihttemperatuuri olem",
               "power_entity": "Võimsusandur",
-              "external_entity": "Väline andur",
+              "external_entity": "Väline temperatuuriandur",
               "external_name": "Välise anduri nimi",
               "power_switch": "Toitelüliti",
               "switch_entity": "HVAC-i lüliti",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Kitsas: võtab poole jaotise laiusest; näitude nimesid ei kuvata.",
                 "temperature_unit": "Temperatuurid teisendatakse sellesse ühikusse.",
-                "target_entity": "Jätke tühjaks, et kasutada kliimaolemi sihti. Andur, number või input number, näiteks mallabiline.",
                 "external_entity": "HVAC-ist eraldi andur, näiteks toatermomeeter.",
                 "buttons_side": "Lüliti termostaadi kohal, sellel poolel."
               }

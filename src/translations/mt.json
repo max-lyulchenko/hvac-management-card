@@ -31,9 +31,8 @@
                 "right": "Lemin"
               },
               "sensors": "Sensuri",
-              "target_entity": "Entità tat-temperatura mmirata",
               "power_entity": "Sensor tal-qawwa",
-              "external_entity": "Sensor estern",
+              "external_entity": "Sensor estern tat-temperatura",
               "external_name": "Isem tas-sensor estern",
               "power_switch": "Swiċċ tal-enerġija",
               "switch_entity": "Swiċċ tal-HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Dejqa: tieħu nofs il-wisa' ta' sezzjoni; l-ismijiet tal-qari jitħallew barra.",
                 "temperature_unit": "It-temperaturi jinqalbu għal din l-unità.",
-                "target_entity": "Ħallih vojt biex tuża l-mira tal-entità tal-klima. Sensor, number jew input number, bħal helper ta' template.",
                 "external_entity": "Sensor separat mill-HVAC, bħal termometru tal-kamra.",
                 "buttons_side": "Is-swiċċ fuq it-termostat, f'din in-naħa."
               }

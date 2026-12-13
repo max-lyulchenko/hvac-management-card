@@ -31,9 +31,8 @@
                 "right": "Destra"
               },
               "sensors": "Sensori",
-              "target_entity": "Entità della temperatura obiettivo",
               "power_entity": "Sensore di potenza",
-              "external_entity": "Sensore esterno",
+              "external_entity": "Sensore di temperatura esterno",
               "external_name": "Nome del sensore esterno",
               "power_switch": "Interruttore di alimentazione",
               "switch_entity": "Interruttore dell'HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Stretta: occupa metà della larghezza di una sezione; i nomi delle letture sono omessi.",
                 "temperature_unit": "Le temperature vengono convertite in questa unità.",
-                "target_entity": "Lascia vuoto per usare l'obiettivo dell'entità clima. Un sensore, number o input number, ad esempio un aiutante modello.",
                 "external_entity": "Un sensore separato dall'HVAC, ad esempio un termometro ambiente.",
                 "buttons_side": "L'interruttore sopra il termostato, su questo lato."
               }

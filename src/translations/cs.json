@@ -31,9 +31,8 @@
                 "right": "Vpravo"
               },
               "sensors": "Senzory",
-              "target_entity": "Entita cílové teploty",
               "power_entity": "Senzor příkonu",
-              "external_entity": "Externí senzor",
+              "external_entity": "Externí teplotní senzor",
               "external_name": "Název externího senzoru",
               "power_switch": "Vypínač napájení",
               "switch_entity": "Vypínač HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Úzká: zabírá polovinu šířky sekce; názvy hodnot se nezobrazují.",
                 "temperature_unit": "Teploty se převádějí na tuto jednotku.",
-                "target_entity": "Nechte prázdné pro cíl entity klimatizace. Senzor, number nebo input number, např. pomocník se šablonou.",
                 "external_entity": "Senzor mimo HVAC, např. pokojový teploměr.",
                 "buttons_side": "Vypínač nad termostatem, na této straně."
               }

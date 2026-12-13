@@ -11,9 +11,9 @@ draws and a temperature graph.
 
 - **Power switch**: a `switch` or `input_boolean` that powers the HVAC on and
   off, coloured when on.
-- **Thermostat**: the target temperature; a click opens the usual climate
-  dialog of Home Assistant. The target can come from its own entity, like a
-  template sensor (see [below](#the-target-temperature-entity)).
+- **Thermostat**: the target temperature of the HVAC, shown as the
+  thermostat of Home Assistant shows it; a click opens the usual climate
+  dialog.
 - **Current temperature** in °C or °F: the unit of Home Assistant, or one
   set on the card.
 - **External sensor**: another reading, like a room thermometer.
@@ -61,7 +61,6 @@ type: custom:hvac-management-card
 entity: climate.living_room
 name: Living room
 temperature_unit: celsius
-target_entity: sensor.hvac_target_temperature
 power_entity: sensor.heat_pump_power
 external_entity: sensor.living_room_temperature
 external_name: Living room
@@ -70,61 +69,21 @@ switch_name: Heat pump
 graph_hours: 24
 ```
 
-| Option             | Default        | Description                                                    |
-| ------------------ | -------------- | -------------------------------------------------------------- |
-| `entity`           | (required)     | A `climate` entity                                             |
-| `name`             | entity name    | The title                                                      |
-| `mode`             | `standard`     | `standard`, or `narrow` (half a section wide)                  |
-| `buttons_side`     | `left`         | The side of the switch and the thermostat, `left` or `right`   |
-| `temperature_unit` | `auto`         | `auto` (as in Home Assistant), `celsius` or `fahrenheit`       |
-| `target_entity`    | climate target | The target temperature: a `sensor`, `number` or `input_number` |
-| `power_entity`     |                | A power sensor (W, kW or MW), shown in W                       |
-| `external_entity`  |                | Another sensor; converted to the unit above if a temperature   |
-| `external_name`    | entity name    | The label of the external sensor                               |
-| `switch_entity`    |                | A `switch` or `input_boolean` that powers the HVAC on and off  |
-| `switch_name`      | entity name    | The label of the switch                                        |
-| `show_graph`       | `true`         | Show the temperature graph                                     |
-| `graph_hours`      | `24`           | Hours of history in the graph (1–168)                          |
-| `graph_target`     | `true`         | Draw the target temperature                                    |
-
-### The target temperature entity
-
-By default the card reads the target from the climate entity (its
-`temperature` attribute). Some HVACs do not report a usable target, or keep
-it somewhere else, like the setpoint of a separate controller. Then make a
-synthetic entity for it and set it as `target_entity`. The card reads its
-state as the target, draws its history in the graph and shows it on the
-thermostat button; the button still opens the climate dialog.
-
-**A template sensor (UI)**: Settings → Devices & services → Helpers →
-**Create helper** → **Template** → **Template a sensor**:
-
-- Name: `HVAC target temperature`
-- State template: `{{ state_attr('climate.living_room', 'temperature') }}`
-  (or any template that gives the setpoint)
-- Unit of measurement: `°C` (or `°F`), Device class: **Temperature**,
-  State class: **Measurement**
-
-**A template sensor (YAML)**, in `configuration.yaml`:
-
-```yaml
-template:
-  - sensor:
-      - name: HVAC target temperature
-        unique_id: hvac_target_temperature
-        unit_of_measurement: "°C"
-        device_class: temperature
-        state_class: measurement
-        state: "{{ state_attr('climate.living_room', 'temperature') }}"
-        availability: "{{ state_attr('climate.living_room', 'temperature') is number }}"
-```
-
-**A target you set yourself**: a **Number** helper (`input_number`, say 7–35
-in steps of 0.5, unit `°C`), used by your own automations to drive the HVAC.
-
-The entity's unit is used to convert it (°C, °F or K); without a unit, the
-card takes Home Assistant's temperature unit. Its history needs the recorder,
-which is on by default.
+| Option             | Default     | Description                                                   |
+| ------------------ | ----------- | ------------------------------------------------------------- |
+| `entity`           | (required)  | A `climate` entity                                            |
+| `name`             | entity name | The title                                                     |
+| `mode`             | `standard`  | `standard`, or `narrow` (half a section wide)                 |
+| `buttons_side`     | `left`      | The side of the switch and the thermostat, `left` or `right`  |
+| `temperature_unit` | `auto`      | `auto` (as in Home Assistant), `celsius` or `fahrenheit`      |
+| `power_entity`     |             | A power sensor (W, kW or MW), shown in W                      |
+| `external_entity`  |             | Another sensor; converted to the unit above if a temperature  |
+| `external_name`    | entity name | The label of the external sensor                              |
+| `switch_entity`    |             | A `switch` or `input_boolean` that powers the HVAC on and off |
+| `switch_name`      | entity name | The label of the switch                                       |
+| `show_graph`       | `true`      | Show the temperature graph                                    |
+| `graph_hours`      | `24`        | Hours of history in the graph (1–168)                         |
+| `graph_target`     | `true`      | Draw the target temperature                                   |
 
 ## Development
 

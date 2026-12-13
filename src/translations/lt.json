@@ -31,9 +31,8 @@
                 "right": "Dešinėje"
               },
               "sensors": "Jutikliai",
-              "target_entity": "Tikslinės temperatūros objektas",
               "power_entity": "Galios jutiklis",
-              "external_entity": "Išorinis jutiklis",
+              "external_entity": "Išorinis temperatūros jutiklis",
               "external_name": "Išorinio jutiklio pavadinimas",
               "power_switch": "Maitinimo jungiklis",
               "switch_entity": "HVAC jungiklis",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Siaura: užima pusę skilties pločio; rodmenų pavadinimai nerodomi.",
                 "temperature_unit": "Temperatūros konvertuojamos į šį vienetą.",
-                "target_entity": "Palikite tuščią, kad būtų naudojamas klimato objekto tikslas. Jutiklis, number arba input number, pvz., šablono pagalbininkas.",
                 "external_entity": "Nuo HVAC atskiras jutiklis, pvz., kambario termometras.",
                 "buttons_side": "Jungiklis virš termostato, šioje pusėje."
               }

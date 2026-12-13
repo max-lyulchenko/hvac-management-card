@@ -31,9 +31,8 @@
                 "right": "Oikea"
               },
               "sensors": "Anturit",
-              "target_entity": "Tavoitelämpötilan entiteetti",
               "power_entity": "Tehoanturi",
-              "external_entity": "Ulkoinen anturi",
+              "external_entity": "Ulkoinen lämpötila-anturi",
               "external_name": "Ulkoisen anturin nimi",
               "power_switch": "Virtakytkin",
               "switch_entity": "HVAC:n kytkin",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Kapea: vie puolet osion leveydestä; lukemien nimet jätetään pois.",
                 "temperature_unit": "Lämpötilat muunnetaan tähän yksikköön.",
-                "target_entity": "Jätä tyhjäksi käyttääksesi ilmastoentiteetin tavoitetta. Anturi, number tai input number, esimerkiksi mallipohja-apuri.",
                 "external_entity": "HVAC:sta erillinen anturi, esimerkiksi huonelämpömittari.",
                 "buttons_side": "Kytkin termostaatin yläpuolella, tällä puolella."
               }

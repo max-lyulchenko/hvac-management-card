@@ -21,11 +21,6 @@ export interface HvacManagementCardConfig extends LovelaceCardConfig {
   temperature_unit?: TemperatureUnitSetting;
   /** The side of the switch and the thermostat, one above the other */
   buttons_side?: ButtonsSide;
-  /**
-   * The target temperature, when it is not the one of the climate entity:
-   * a sensor, number or input_number, like a template helper
-   */
-  target_entity?: string;
   /** A power sensor of the HVAC, shown in W */
   power_entity?: string;
   /** A sensor apart from the HVAC, like a room thermometer */

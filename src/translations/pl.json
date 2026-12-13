@@ -31,9 +31,8 @@
                 "right": "Po prawej"
               },
               "sensors": "Czujniki",
-              "target_entity": "Encja temperatury docelowej",
               "power_entity": "Czujnik mocy",
-              "external_entity": "Czujnik zewnętrzny",
+              "external_entity": "Zewnętrzny czujnik temperatury",
               "external_name": "Nazwa czujnika zewnętrznego",
               "power_switch": "Wyłącznik zasilania",
               "switch_entity": "Wyłącznik HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Wąska: zajmuje połowę szerokości sekcji; nazwy odczytów są pomijane.",
                 "temperature_unit": "Temperatury są przeliczane na tę jednostkę.",
-                "target_entity": "Pozostaw puste, aby użyć celu encji klimatu. Czujnik, number lub input number, np. pomocnik szablonu.",
                 "external_entity": "Czujnik niezależny od HVAC, np. termometr pokojowy.",
                 "buttons_side": "Przełącznik nad termostatem, po tej stronie."
               }

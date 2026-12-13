@@ -31,9 +31,8 @@
                 "right": "Rechts"
               },
               "sensors": "Sensoren",
-              "target_entity": "Entiteit voor doeltemperatuur",
               "power_entity": "Vermogenssensor",
-              "external_entity": "Externe sensor",
+              "external_entity": "Externe temperatuursensor",
               "external_name": "Naam externe sensor",
               "power_switch": "Stroomschakelaar",
               "switch_entity": "Schakelaar van de HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Smal: neemt de halve breedte van een sectie in; de namen van de meetwaarden vervallen.",
                 "temperature_unit": "Temperaturen worden naar deze eenheid omgerekend.",
-                "target_entity": "Leeg laten om het doel van de klimaatentiteit te gebruiken. Een sensor, number of input number, zoals een sjabloonhelper.",
                 "external_entity": "Een sensor los van de HVAC, zoals een kamerthermometer.",
                 "buttons_side": "De schakelaar boven de thermostaat, aan deze kant."
               }

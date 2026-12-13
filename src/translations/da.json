@@ -31,9 +31,8 @@
                 "right": "Højre"
               },
               "sensors": "Sensorer",
-              "target_entity": "Enhed for måltemperatur",
               "power_entity": "Effektsensor",
-              "external_entity": "Ekstern sensor",
+              "external_entity": "Ekstern temperatursensor",
               "external_name": "Navn på ekstern sensor",
               "power_switch": "Strømafbryder",
               "switch_entity": "HVAC-afbryder",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Smal: fylder halvdelen af en sektions bredde; navnene på målingerne udelades.",
                 "temperature_unit": "Temperaturer omregnes til denne enhed.",
-                "target_entity": "Lad stå tomt for at bruge klimaenhedens mål. En sensor, number eller input number, fx en skabelonhjælper.",
                 "external_entity": "En sensor uden for HVAC'en, fx et rumtermometer.",
                 "buttons_side": "Kontakten over termostaten, i denne side."
               }

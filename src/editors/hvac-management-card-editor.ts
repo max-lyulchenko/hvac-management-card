@@ -32,8 +32,9 @@ const cardConfigStruct = assign(
     mode: optional(enums([...CARD_MODES])),
     temperature_unit: optional(enums(["auto", "celsius", "fahrenheit"])),
     buttons_side: optional(enums([...BUTTONS_SIDES])),
-    target_entity: optional(string()),
     power_entity: optional(string()),
+    // No longer used: the target is that of the climate entity
+    target_entity: optional(string()),
     external_entity: optional(string()),
     external_name: optional(string()),
     switch_entity: optional(string()),
@@ -53,12 +54,6 @@ const schema = memoizeOne(
         name: "entity",
         required: true,
         selector: { entity: { domain: "climate" } },
-      },
-      {
-        name: "target_entity",
-        selector: {
-          entity: { domain: ["sensor", "number", "input_number"] },
-        },
       },
       { name: "name", selector: { text: {} } },
       {
@@ -222,7 +217,6 @@ export class HvacManagementCardEditor
     const localize = localizer(this.hass!);
     switch (field.name) {
       case "mode":
-      case "target_entity":
       case "external_entity":
       case "temperature_unit":
       case "buttons_side":

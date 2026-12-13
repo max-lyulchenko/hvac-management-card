@@ -31,9 +31,8 @@
                 "right": "Desno"
               },
               "sensors": "Senzori",
-              "target_entity": "Entitet ciljane temperature",
               "power_entity": "Senzor snage",
-              "external_entity": "Vanjski senzor",
+              "external_entity": "Vanjski senzor temperature",
               "external_name": "Naziv vanjskog senzora",
               "power_switch": "Prekidač napajanja",
               "switch_entity": "Prekidač HVAC-a",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Uska: zauzima pola širine odjeljka; nazivi očitanja se izostavljaju.",
                 "temperature_unit": "Temperature se pretvaraju u ovu jedinicu.",
-                "target_entity": "Ostavite prazno za cilj klimatskog entiteta. Senzor, number ili input number, npr. pomoćnik s predloškom.",
                 "external_entity": "Senzor odvojen od HVAC-a, npr. sobni termometar.",
                 "buttons_side": "Prekidač iznad termostata, na ovoj strani."
               }

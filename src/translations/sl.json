@@ -31,9 +31,8 @@
                 "right": "Desno"
               },
               "sensors": "Senzorji",
-              "target_entity": "Entiteta ciljne temperature",
               "power_entity": "Senzor moči",
-              "external_entity": "Zunanji senzor",
+              "external_entity": "Zunanji temperaturni senzor",
               "external_name": "Ime zunanjega senzorja",
               "power_switch": "Stikalo za napajanje",
               "switch_entity": "Stikalo HVAC",
@@ -45,7 +44,6 @@
               "helpers": {
                 "mode": "Ozka: zavzame pol širine razdelka; imena odčitkov so izpuščena.",
                 "temperature_unit": "Temperature se pretvorijo v to enoto.",
-                "target_entity": "Pustite prazno za cilj entitete klime. Senzor, number ali input number, npr. pomočnik s predlogo.",
                 "external_entity": "Senzor ločeno od HVAC, npr. sobni termometer.",
                 "buttons_side": "Stikalo nad termostatom, na tej strani."
               }

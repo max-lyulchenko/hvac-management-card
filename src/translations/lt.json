@@ -17,8 +17,7 @@
               "mode": "Režimas",
               "modes": {
                 "standard": "Standartinis",
-                "house_keep": "House keep",
-                "engineer": "Inžinierius"
+                "narrow": "Siaura"
               },
               "temperature_unit": "Temperatūros vienetas",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsijus (°C)",
                 "fahrenheit": "Farenheitas (°F)"
               },
-              "narrow": "Siaura (pusė pločio)",
               "buttons_side": "Mygtukų pusė",
               "buttons_sides": {
                 "left": "Kairėje",
@@ -45,12 +43,11 @@
               "graph_hours": "Valandos grafike",
               "graph_target": "Rodyti tikslinę temperatūrą",
               "helpers": {
-                "mode": "House keep praleidžia viską, kas susiję su elektra: galią ir maitinimo jungiklį. Inžinierius: kuo labiau reikia šildymo, tuo platesnis maitinimo jungiklis: pusė pločio, kai šildymo nereikia, visas plotis, kai jo reikia kuo greičiau.",
+                "mode": "Siaura: užima pusę skilties pločio; rodmenų pavadinimai nerodomi.",
                 "temperature_unit": "Temperatūros konvertuojamos į šį vienetą.",
                 "target_entity": "Palikite tuščią, kad būtų naudojamas klimato objekto tikslas. Jutiklis, number arba input number, pvz., šablono pagalbininkas.",
                 "external_entity": "Nuo HVAC atskiras jutiklis, pvz., kambario termometras.",
-                "narrow": "Užima pusę skilties pločio; rodmenų pavadinimai nerodomi.",
-                "buttons_side": "Siaura kortelė: jungiklis virš termostato, šioje pusėje."
+                "buttons_side": "Jungiklis virš termostato, šioje pusėje."
               }
             }
           }

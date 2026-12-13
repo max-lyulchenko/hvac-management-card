@@ -17,8 +17,7 @@
               "mode": "Tryb",
               "modes": {
                 "standard": "Standardowy",
-                "house_keep": "House keep",
-                "engineer": "Inżynier"
+                "narrow": "Wąska"
               },
               "temperature_unit": "Jednostka temperatury",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsjusz (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Wąska (połowa szerokości)",
               "buttons_side": "Strona przycisków",
               "buttons_sides": {
                 "left": "Po lewej",
@@ -45,12 +43,11 @@
               "graph_hours": "Godziny na wykresie",
               "graph_target": "Pokaż temperaturę docelową",
               "helpers": {
-                "mode": "House keep pomija wszystko, co dotyczy prądu: moc i wyłącznik zasilania. Inżynier: im bardziej potrzebne jest ogrzewanie, tym szerszy wyłącznik zasilania: połowa szerokości, gdy ogrzewanie nie jest potrzebne, pełna szerokość, gdy jest potrzebne jak najszybciej.",
+                "mode": "Wąska: zajmuje połowę szerokości sekcji; nazwy odczytów są pomijane.",
                 "temperature_unit": "Temperatury są przeliczane na tę jednostkę.",
                 "target_entity": "Pozostaw puste, aby użyć celu encji klimatu. Czujnik, number lub input number, np. pomocnik szablonu.",
                 "external_entity": "Czujnik niezależny od HVAC, np. termometr pokojowy.",
-                "narrow": "Zajmuje połowę szerokości sekcji; nazwy odczytów są pomijane.",
-                "buttons_side": "Wąska karta: przełącznik nad termostatem, po tej stronie."
+                "buttons_side": "Przełącznik nad termostatem, po tej stronie."
               }
             }
           }

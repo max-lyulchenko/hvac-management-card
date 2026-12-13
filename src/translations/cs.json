@@ -17,8 +17,7 @@
               "mode": "Režim",
               "modes": {
                 "standard": "Standardní",
-                "house_keep": "House keep",
-                "engineer": "Inženýr"
+                "narrow": "Úzká"
               },
               "temperature_unit": "Jednotka teploty",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Úzká (poloviční šířka)",
               "buttons_side": "Strana tlačítek",
               "buttons_sides": {
                 "left": "Vlevo",
@@ -45,12 +43,11 @@
               "graph_hours": "Počet hodin v grafu",
               "graph_target": "Zobrazit cílovou teplotu",
               "helpers": {
-                "mode": "House keep vynechá vše, co se týká elektřiny: příkon a vypínač napájení. Inženýr: čím více je potřeba topit, tím je vypínač širší: poloviční šířka, když topení není potřeba, plná šířka, když je potřeba co nejdříve.",
+                "mode": "Úzká: zabírá polovinu šířky sekce; názvy hodnot se nezobrazují.",
                 "temperature_unit": "Teploty se převádějí na tuto jednotku.",
                 "target_entity": "Nechte prázdné pro cíl entity klimatizace. Senzor, number nebo input number, např. pomocník se šablonou.",
                 "external_entity": "Senzor mimo HVAC, např. pokojový teploměr.",
-                "narrow": "Zabírá polovinu šířky sekce; názvy hodnot se nezobrazují.",
-                "buttons_side": "Úzká karta: vypínač nad termostatem, na této straně."
+                "buttons_side": "Vypínač nad termostatem, na této straně."
               }
             }
           }

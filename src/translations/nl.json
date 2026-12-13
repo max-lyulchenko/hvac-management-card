@@ -17,8 +17,7 @@
               "mode": "Modus",
               "modes": {
                 "standard": "Standaard",
-                "house_keep": "House keep",
-                "engineer": "Ingenieur"
+                "narrow": "Smal"
               },
               "temperature_unit": "Temperatuureenheid",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Smal (halve breedte)",
               "buttons_side": "Kant van de knoppen",
               "buttons_sides": {
                 "left": "Links",
@@ -45,12 +43,11 @@
               "graph_hours": "Uren in de grafiek",
               "graph_target": "Doeltemperatuur tonen",
               "helpers": {
-                "mode": "House keep laat alles over elektriciteit weg: het vermogen en de stroomschakelaar. Ingenieur: hoe meer verwarming nodig is, hoe breder de stroomschakelaar: halve breedte als er geen verwarming nodig is, volle breedte als die zo snel mogelijk nodig is.",
+                "mode": "Smal: neemt de halve breedte van een sectie in; de namen van de meetwaarden vervallen.",
                 "temperature_unit": "Temperaturen worden naar deze eenheid omgerekend.",
                 "target_entity": "Leeg laten om het doel van de klimaatentiteit te gebruiken. Een sensor, number of input number, zoals een sjabloonhelper.",
                 "external_entity": "Een sensor los van de HVAC, zoals een kamerthermometer.",
-                "narrow": "Neemt de halve breedte van een sectie in; de namen van de meetwaarden vervallen.",
-                "buttons_side": "Smalle kaart: de schakelaar boven de thermostaat, aan deze kant."
+                "buttons_side": "De schakelaar boven de thermostaat, aan deze kant."
               }
             }
           }

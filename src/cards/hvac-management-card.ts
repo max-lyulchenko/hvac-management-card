@@ -38,7 +38,6 @@ import type { TemperatureUnit } from "../temperature";
 import {
   convertTemperature,
   displayUnit,
-  heatingDemandWidth,
   isTemperatureUnit,
   toWatts,
 } from "../temperature";
@@ -118,9 +117,9 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     return 2;
   }
 
-  // A whole section, or half of it when narrow; two rows, up to four
+  // A whole section, or half of it in narrow mode; two rows, up to four
   public getGridOptions(): LovelaceGridOptions {
-    const narrow = this._config?.narrow ?? DEFAULTS.narrow;
+    const narrow = this._config?.mode === "narrow";
     return {
       columns: narrow ? 6 : 12,
       rows: 2,
@@ -189,16 +188,9 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       config.name ?? stateObj.attributes.friendly_name ?? stateObj.entity_id;
     const off = stateObj.state === "off" || stateObj.state === UNAVAILABLE;
     const showGraph = config.show_graph ?? DEFAULTS.show_graph;
-    // House keep: nothing about electricity, no power and no power switch
-    const mode = config.mode ?? DEFAULTS.mode;
-    const houseKeep = mode === "house_keep";
-    // Engineer: the power switch is a small tab that slides out first
-    const engineer = mode === "engineer";
-    const narrow = config.narrow ?? DEFAULTS.narrow;
+    const narrow = config.mode === "narrow";
     const side = config.buttons_side ?? DEFAULTS.buttons_side;
-    const powerSwitch = houseKeep
-      ? nothing
-      : this._renderCornerSwitch(stateObj, engineer);
+    const powerSwitch = this._renderCornerSwitch();
     const thermostat = html`<button
       class=${off ? "corner thermostat" : "corner thermostat on"}
       .title=${localize("ui.panel.lovelace.cards.hvac-management.thermostat")}
@@ -207,18 +199,14 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       <ha-svg-icon .path=${mdiThermometer}></ha-svg-icon>
       <span class="corner-value">${this._targetText(stateObj, unit)}</span>
     </button>`;
-    // Narrow: the switch above the thermostat, on one side
+    // The switch above the thermostat, on one side
     const buttons = html`<div class="side">${powerSwitch}${thermostat}</div>`;
-    // The switch and the thermostat on the sides, all the rest between them
     return html`
       <ha-card
-        class=${[
-          houseKeep ? "house-keep" : "",
-          narrow ? `narrow side-${side}` : "",
-        ].join(" ")}
+        class=${narrow ? `narrow side-${side}` : `side-${side}`}
         style="--hvac-color: ${stateColorCss(stateObj)}"
       >
-        ${narrow ? (side === "left" ? buttons : nothing) : powerSwitch}
+        ${side === "left" ? buttons : nothing}
         <div class="middle">
           <button class="head" @click=${() => this._moreInfo(config.entity)}>
             <span class="name">${name}</span>
@@ -230,10 +218,10 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
               )}</span
             >
           </button>
-          ${this._renderReadings(unit, houseKeep)}
+          ${this._renderReadings(unit)}
           ${showGraph ? this._renderGraph(unit) : nothing}
         </div>
-        ${narrow ? (side === "right" ? buttons : nothing) : thermostat}
+        ${side === "right" ? buttons : nothing}
       </ha-card>
     `;
   }
@@ -321,7 +309,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   // --- Parts ----------------------------------------------------------------------
 
-  private _renderCornerSwitch(climate: HassEntity, engineer: boolean) {
+  private _renderCornerSwitch() {
     const entityId = this._config!.switch_entity;
     if (!entityId) {
       return html`<span class="corner-space"></span>`;
@@ -333,22 +321,10 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       this._config!.switch_name ??
       stateObj?.attributes.friendly_name ??
       entityId;
-    // Engineer: the width shows the heating demand
-    const demand = engineer ? this._heatingDemand(climate) : undefined;
-    const style = [
-      stateObj ? `--switch-color: ${stateColorCss(stateObj)}` : "",
-      demand !== undefined ? `--demand: ${demand}` : "",
-    ].join(";");
     return html`<button
-      class=${[
-        "corner switch",
-        on ? "on" : "",
-        engineer ? "engineer" : "",
-      ].join(" ")}
-      style=${style}
-      .title=${
-        demand !== undefined ? `${label} · ${Math.round(demand * 100)}%` : label
-      }
+      class=${on ? "corner switch on" : "corner switch"}
+      style=${stateObj ? `--switch-color: ${stateColorCss(stateObj)}` : ""}
+      .title=${label}
       .disabled=${!available}
       @click=${() => toggleEntity(this.hass!, entityId)}
     >
@@ -359,27 +335,9 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     </button>`;
   }
 
-  /** Engineer mode: the share of its full width the power switch takes. */
-  private _heatingDemand(climate: HassEntity): number {
-    const systemUnit = this.hass!.config.unit_system.temperature;
-    const current = climate.attributes.current_temperature;
-    const targetEntity = this._config!.target_entity;
-    const target = targetEntity
-      ? Number(this.hass!.states[targetEntity]?.state)
-      : climate.attributes.temperature;
-    const toCelsius = (value: unknown, from: string) =>
-      typeof value === "number" && !isNaN(value)
-        ? convertTemperature(value, from, "°C")
-        : undefined;
-    return heatingDemandWidth(
-      toCelsius(current, systemUnit),
-      toCelsius(target, targetEntity ? this._targetUnit() : systemUnit)
-    );
-  }
-
-  private _renderReadings(unit: TemperatureUnit, houseKeep: boolean) {
+  private _renderReadings(unit: TemperatureUnit) {
     const config = this._config!;
-    const showPower = Boolean(config.power_entity) && !houseKeep;
+    const showPower = Boolean(config.power_entity);
     if (!config.external_entity && !showPower) {
       return nothing;
     }
@@ -654,9 +612,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
   }
 
   static styles = css`
-    ha-card.house-keep {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
     ha-card {
       /* Fills the rows the card is given in a sections view */
       height: 100%;
@@ -714,14 +669,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     .switch.on {
       background: var(--switch-color);
       color: var(--text-primary-color, white);
-    }
-    /* Engineer mode: the width shows the heating demand, as a share of
-       its full width (40% of the card) */
-    .switch.engineer {
-      width: calc(40cqw * var(--demand, 0.5));
-      min-width: 0;
-      overflow: hidden;
-      transition: width 0.4s ease;
     }
     .corner:disabled {
       cursor: default;
@@ -820,23 +767,28 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     .spark-label.low {
       bottom: 2px;
     }
-    /* Narrow: half the width; smaller corners, the names left out */
+    /* Narrow mode: half the width; smaller corners, the names left out */
     .narrow .corner,
     .narrow .corner-space {
       min-width: 0;
       padding: 6px 4px;
     }
-    ha-card.narrow.side-left {
+    ha-card.side-left {
       grid-template-columns: auto minmax(0, 1fr);
     }
-    ha-card.narrow.side-right {
+    ha-card.side-right {
       grid-template-columns: minmax(0, 1fr) auto;
     }
-    /* The two buttons share the height half and half */
+    /* The two buttons share the height half and half; as wide in both
+       modes, 15% of a whole section */
     .side {
       display: grid;
       grid-auto-rows: minmax(0, 1fr);
       gap: 2px;
+      width: 15cqw;
+      min-width: 72px;
+    }
+    .narrow .side {
       width: 30cqw;
       min-width: 56px;
     }
@@ -853,9 +805,6 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       width: 100%;
       border-radius: var(--ha-border-radius-lg, 12px) 0 0
         var(--ha-border-radius-lg, 12px);
-    }
-    .narrow .switch.engineer {
-      width: calc(30cqw * var(--demand, 0.5));
     }
     .narrow .corner ha-svg-icon {
       --mdc-icon-size: 18px;

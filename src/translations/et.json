@@ -17,8 +17,7 @@
               "mode": "Režiim",
               "modes": {
                 "standard": "Tavaline",
-                "house_keep": "House keep",
-                "engineer": "Insener"
+                "narrow": "Kitsas"
               },
               "temperature_unit": "Temperatuuriühik",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Kitsas (pool laiust)",
               "buttons_side": "Nuppude pool",
               "buttons_sides": {
                 "left": "Vasakul",
@@ -45,12 +43,11 @@
               "graph_hours": "Tunde graafikul",
               "graph_target": "Näita sihttemperatuuri",
               "helpers": {
-                "mode": "House keep jätab välja kõik elektriga seotu: võimsuse ja toitelüliti. Insener: mida rohkem on kütet vaja, seda laiem on toitelüliti: pool laiust, kui kütet pole vaja, täislaius, kui seda on vaja võimalikult kiiresti.",
+                "mode": "Kitsas: võtab poole jaotise laiusest; näitude nimesid ei kuvata.",
                 "temperature_unit": "Temperatuurid teisendatakse sellesse ühikusse.",
                 "target_entity": "Jätke tühjaks, et kasutada kliimaolemi sihti. Andur, number või input number, näiteks mallabiline.",
                 "external_entity": "HVAC-ist eraldi andur, näiteks toatermomeeter.",
-                "narrow": "Võtab poole jaotise laiusest; näitude nimesid ei kuvata.",
-                "buttons_side": "Kitsas kaart: lüliti termostaadi kohal, sellel poolel."
+                "buttons_side": "Lüliti termostaadi kohal, sellel poolel."
               }
             }
           }

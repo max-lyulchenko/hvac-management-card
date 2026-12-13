@@ -17,8 +17,7 @@
               "mode": "Modalità",
               "modes": {
                 "standard": "Standard",
-                "house_keep": "House keep",
-                "engineer": "Ingegnere"
+                "narrow": "Stretta"
               },
               "temperature_unit": "Unità di temperatura",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Stretta (metà larghezza)",
               "buttons_side": "Lato dei pulsanti",
               "buttons_sides": {
                 "left": "Sinistra",
@@ -45,12 +43,11 @@
               "graph_hours": "Ore nel grafico",
               "graph_target": "Mostra la temperatura obiettivo",
               "helpers": {
-                "mode": "House keep esclude tutto ciò che riguarda l'elettricità: la potenza e l'interruttore di alimentazione. Ingegnere: più serve il riscaldamento, più l'interruttore è largo: metà larghezza quando non serve, larghezza piena quando serve il prima possibile.",
+                "mode": "Stretta: occupa metà della larghezza di una sezione; i nomi delle letture sono omessi.",
                 "temperature_unit": "Le temperature vengono convertite in questa unità.",
                 "target_entity": "Lascia vuoto per usare l'obiettivo dell'entità clima. Un sensore, number o input number, ad esempio un aiutante modello.",
                 "external_entity": "Un sensore separato dall'HVAC, ad esempio un termometro ambiente.",
-                "narrow": "Occupa metà della larghezza di una sezione; i nomi delle letture sono omessi.",
-                "buttons_side": "Scheda stretta: l'interruttore sopra il termostato, su questo lato."
+                "buttons_side": "L'interruttore sopra il termostato, su questo lato."
               }
             }
           }

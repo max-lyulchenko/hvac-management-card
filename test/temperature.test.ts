@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   convertTemperature,
   displayUnit,
-  heatingDemandWidth,
   isTemperatureUnit,
   toWatts,
 } from "../src/temperature";
@@ -39,24 +38,5 @@ describe("toWatts", () => {
     expect(toWatts(1.25, "kW")).toBe(1250);
     expect(toWatts(0.002, "MW")).toBe(2000);
     expect(toWatts(800, "W")).toBe(800);
-  });
-});
-
-describe("heatingDemandWidth", () => {
-  it("is half width when no heating is needed", () => {
-    expect(heatingDemandWidth(21, 21)).toBe(0.5);
-  });
-  it("is full width 2 °C or more below the target", () => {
-    expect(heatingDemandWidth(19, 21)).toBe(1);
-    expect(heatingDemandWidth(15, 21)).toBe(1);
-    expect(heatingDemandWidth(20, 21)).toBe(0.75);
-  });
-  it("narrows above the target, never below 30%", () => {
-    expect(heatingDemandWidth(21.5, 21)).toBeCloseTo(0.4);
-    expect(heatingDemandWidth(25, 21)).toBe(0.3);
-  });
-  it("is half width without a temperature", () => {
-    expect(heatingDemandWidth(undefined, 21)).toBe(0.5);
-    expect(heatingDemandWidth(20, NaN)).toBe(0.5);
   });
 });

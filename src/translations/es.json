@@ -17,8 +17,7 @@
               "mode": "Modo",
               "modes": {
                 "standard": "Estándar",
-                "house_keep": "House keep",
-                "engineer": "Ingeniero"
+                "narrow": "Estrecha"
               },
               "temperature_unit": "Unidad de temperatura",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Estrecha (mitad de ancho)",
               "buttons_side": "Lado de los botones",
               "buttons_sides": {
                 "left": "Izquierda",
@@ -45,12 +43,11 @@
               "graph_hours": "Horas en el gráfico",
               "graph_target": "Mostrar la temperatura objetivo",
               "helpers": {
-                "mode": "House keep omite todo lo relacionado con la electricidad: la potencia y el interruptor de alimentación. Ingeniero: cuanta más calefacción hace falta, más ancho es el interruptor: media anchura cuando no hace falta, anchura completa cuando hace falta lo antes posible.",
+                "mode": "Estrecha: ocupa la mitad del ancho de una sección; se omiten los nombres de las lecturas.",
                 "temperature_unit": "Las temperaturas se convierten a esta unidad.",
                 "target_entity": "Déjalo vacío para usar el objetivo de la entidad de clima. Un sensor, number o input number, como un ayudante de plantilla.",
                 "external_entity": "Un sensor independiente del HVAC, como un termómetro de habitación.",
-                "narrow": "Ocupa la mitad del ancho de una sección; se omiten los nombres de las lecturas.",
-                "buttons_side": "Tarjeta estrecha: el interruptor sobre el termostato, en este lado."
+                "buttons_side": "El interruptor sobre el termostato, en este lado."
               }
             }
           }

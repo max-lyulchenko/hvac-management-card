@@ -17,8 +17,7 @@
               "mode": "Modo",
               "modes": {
                 "standard": "Padrão",
-                "house_keep": "House keep",
-                "engineer": "Engenheiro"
+                "narrow": "Estreita"
               },
               "temperature_unit": "Unidade de temperatura",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Estreita (metade da largura)",
               "buttons_side": "Lado dos botões",
               "buttons_sides": {
                 "left": "Esquerda",
@@ -45,12 +43,11 @@
               "graph_hours": "Horas no gráfico",
               "graph_target": "Mostrar a temperatura alvo",
               "helpers": {
-                "mode": "House keep omite tudo o que diz respeito à eletricidade: a potência e o interruptor de alimentação. Engenheiro: quanto mais aquecimento for necessário, mais largo é o interruptor: metade da largura quando não é necessário, largura total quando é necessário o mais depressa possível.",
+                "mode": "Estreita: ocupa metade da largura de uma secção; os nomes das leituras são omitidos.",
                 "temperature_unit": "As temperaturas são convertidas para esta unidade.",
                 "target_entity": "Deixe vazio para usar o alvo da entidade de clima. Um sensor, number ou input number, como um auxiliar de modelo.",
                 "external_entity": "Um sensor independente do HVAC, como um termómetro de divisão.",
-                "narrow": "Ocupa metade da largura de uma secção; os nomes das leituras são omitidos.",
-                "buttons_side": "Cartão estreito: o interruptor acima do termóstato, deste lado."
+                "buttons_side": "O interruptor acima do termóstato, deste lado."
               }
             }
           }

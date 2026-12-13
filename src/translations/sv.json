@@ -17,8 +17,7 @@
               "mode": "Läge",
               "modes": {
                 "standard": "Standard",
-                "house_keep": "House keep",
-                "engineer": "Ingenjör"
+                "narrow": "Smal"
               },
               "temperature_unit": "Temperaturenhet",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Smal (halv bredd)",
               "buttons_side": "Knapparnas sida",
               "buttons_sides": {
                 "left": "Vänster",
@@ -45,12 +43,11 @@
               "graph_hours": "Timmar i diagrammet",
               "graph_target": "Visa måltemperaturen",
               "helpers": {
-                "mode": "House keep utelämnar allt som rör el: effekten och strömbrytaren. Ingenjör: ju mer värme som behövs, desto bredare strömbrytare: halv bredd när ingen värme behövs, full bredd när den behövs så snart som möjligt.",
+                "mode": "Smal: tar halva bredden av en sektion; namnen på mätvärdena utelämnas.",
                 "temperature_unit": "Temperaturer räknas om till denna enhet.",
                 "target_entity": "Lämna tomt för att använda klimatentitetens mål. En sensor, number eller input number, till exempel en mallhjälpare.",
                 "external_entity": "En sensor fristående från HVAC, till exempel en rumstermometer.",
-                "narrow": "Tar halva bredden av en sektion; namnen på mätvärdena utelämnas.",
-                "buttons_side": "Smalt kort: brytaren ovanför termostaten, på denna sida."
+                "buttons_side": "Brytaren ovanför termostaten, på denna sida."
               }
             }
           }

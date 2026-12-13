@@ -17,8 +17,7 @@
               "mode": "Tilstand",
               "modes": {
                 "standard": "Standard",
-                "house_keep": "House keep",
-                "engineer": "Ingeniør"
+                "narrow": "Smal"
               },
               "temperature_unit": "Temperaturenhed",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celsius (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Smal (halv bredde)",
               "buttons_side": "Knappernes side",
               "buttons_sides": {
                 "left": "Venstre",
@@ -45,12 +43,11 @@
               "graph_hours": "Timer i grafen",
               "graph_target": "Vis måltemperaturen",
               "helpers": {
-                "mode": "House keep udelader alt om elektricitet: effekten og strømafbryderen. Ingeniør: jo mere varme der er brug for, jo bredere er strømafbryderen: halv bredde, når der ikke er brug for varme, fuld bredde, når der er brug for den hurtigst muligt.",
+                "mode": "Smal: fylder halvdelen af en sektions bredde; navnene på målingerne udelades.",
                 "temperature_unit": "Temperaturer omregnes til denne enhed.",
                 "target_entity": "Lad stå tomt for at bruge klimaenhedens mål. En sensor, number eller input number, fx en skabelonhjælper.",
                 "external_entity": "En sensor uden for HVAC'en, fx et rumtermometer.",
-                "narrow": "Fylder halvdelen af en sektions bredde; navnene på målingerne udelades.",
-                "buttons_side": "Smalt kort: kontakten over termostaten, i denne side."
+                "buttons_side": "Kontakten over termostaten, i denne side."
               }
             }
           }

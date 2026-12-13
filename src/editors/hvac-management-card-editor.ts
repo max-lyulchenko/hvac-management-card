@@ -13,12 +13,7 @@ import {
   string,
 } from "superstruct";
 import type { HvacManagementCardConfig } from "../cards/types";
-import {
-  BUTTONS_SIDES,
-  CARD_MODES,
-  DEFAULTS,
-  ELECTRICITY_OPTIONS,
-} from "../cards/types";
+import { BUTTONS_SIDES, CARD_MODES, DEFAULTS } from "../cards/types";
 import type {
   HaFormSchema,
   HomeAssistant,
@@ -36,7 +31,6 @@ const cardConfigStruct = assign(
     name: optional(string()),
     mode: optional(enums([...CARD_MODES])),
     temperature_unit: optional(enums(["auto", "celsius", "fahrenheit"])),
-    narrow: optional(boolean()),
     buttons_side: optional(enums([...BUTTONS_SIDES])),
     target_entity: optional(string()),
     power_entity: optional(string()),
@@ -91,7 +85,6 @@ const schema = memoizeOne(
           },
         },
       },
-      { name: "narrow", selector: { boolean: {} } },
       {
         name: "buttons_side",
         selector: {
@@ -164,28 +157,6 @@ const schema = memoizeOne(
 
 type Field = SchemaUnion<ReturnType<typeof schema>>;
 
-// Leaves out the fields named in `hidden`; an expandable left empty goes too
-const without = (
-  fields: readonly HaFormSchema[],
-  hidden: readonly string[]
-): HaFormSchema[] =>
-  fields
-    .filter((field) => !hidden.includes(field.name))
-    .map((field) =>
-      field.schema ? { ...field, schema: without(field.schema, hidden) } : field
-    )
-    .filter((field) => !field.schema || field.schema.length > 0);
-
-// House keep leaves out the power and the power switch; the side of the
-// buttons is only for the narrow card
-const visibleSchema = memoizeOne(
-  (full: ReturnType<typeof schema>, houseKeep: boolean, narrow: boolean) =>
-    without(full, [
-      ...(houseKeep ? ELECTRICITY_OPTIONS : []),
-      ...(narrow ? [] : ["buttons_side"]),
-    ])
-);
-
 @customElement("hvac-management-card-editor")
 export class HvacManagementCardEditor
   extends LitElement
@@ -213,11 +184,7 @@ export class HvacManagementCardEditor
     return html`<ha-form
       .hass=${this.hass}
       .data=${{ ...DEFAULTS, ...this._config }}
-      .schema=${visibleSchema(
-        schema(localize),
-        (this._config.mode ?? DEFAULTS.mode) === "house_keep",
-        this._config.narrow ?? DEFAULTS.narrow
-      )}
+      .schema=${schema(localize)}
       .computeLabel=${this._computeLabel}
       .computeHelper=${this._computeHelper}
       @value-changed=${this._valueChanged}
@@ -258,7 +225,6 @@ export class HvacManagementCardEditor
       case "target_entity":
       case "external_entity":
       case "temperature_unit":
-      case "narrow":
       case "buttons_side":
         return localize(`${KEY}.helpers.${field.name}`);
       default:

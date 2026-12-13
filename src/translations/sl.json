@@ -17,8 +17,7 @@
               "mode": "Način",
               "modes": {
                 "standard": "Standardni",
-                "house_keep": "House keep",
-                "engineer": "Inženir"
+                "narrow": "Ozka"
               },
               "temperature_unit": "Enota temperature",
               "temperature_units": {
@@ -26,7 +25,6 @@
                 "celsius": "Celzij (°C)",
                 "fahrenheit": "Fahrenheit (°F)"
               },
-              "narrow": "Ozka (pol širine)",
               "buttons_side": "Stran gumbov",
               "buttons_sides": {
                 "left": "Levo",
@@ -45,12 +43,11 @@
               "graph_hours": "Ure na grafu",
               "graph_target": "Prikaži ciljno temperaturo",
               "helpers": {
-                "mode": "House keep izpusti vse, kar zadeva elektriko: moč in stikalo za napajanje. Inženir: bolj ko je ogrevanje potrebno, širše je stikalo: polovična širina, ko ogrevanje ni potrebno, polna širina, ko je potrebno čim prej.",
+                "mode": "Ozka: zavzame pol širine razdelka; imena odčitkov so izpuščena.",
                 "temperature_unit": "Temperature se pretvorijo v to enoto.",
                 "target_entity": "Pustite prazno za cilj entitete klime. Senzor, number ali input number, npr. pomočnik s predlogo.",
                 "external_entity": "Senzor ločeno od HVAC, npr. sobni termometer.",
-                "narrow": "Zavzame pol širine razdelka; imena odčitkov so izpuščena.",
-                "buttons_side": "Ozka kartica: stikalo nad termostatom, na tej strani."
+                "buttons_side": "Stikalo nad termostatom, na tej strani."
               }
             }
           }

@@ -252,7 +252,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       >
         ${side === "left" ? buttons : nothing}
         <div class="middle">
-          <button class="head" @click=${() => this._moreInfo(config.entity)}>
+          <button class="head" @click=${() => this._temperatureDetails()}>
             <span class="name">${name}</span>
             <span class="value"
               >${this._formatTemperature(
@@ -520,9 +520,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         : undefined;
     return html`<div
       class="spark-area"
-      @click=${() =>
-        // The details of the sensor drawn: the external one, else the climate
-        this._moreInfo(this._config!.external_entity || this._config!.entity)}
+      @click=${() => this._temperatureDetails()}
       @pointermove=${(ev: PointerEvent) => this._hover(ev, start, end)}
       @pointerleave=${() => {
         this._hoverTime = undefined;
@@ -704,6 +702,14 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       Math.max(0, (ev.clientX - box.left) / box.width)
     );
     this._hoverTime = start + fraction * (end - start);
+  }
+
+  /**
+   * The details of the temperature: the external temperature sensor, else
+   * the climate entity. Opened from the temperature at the top and the graph.
+   */
+  private _temperatureDetails(): void {
+    this._moreInfo(this._config!.external_entity || this._config!.entity);
   }
 
   protected _moreInfo(entityId: string): void {

@@ -112,7 +112,9 @@ const schema = memoizeOne(
           },
           {
             name: "external_entity",
-            selector: { entity: { domain: "sensor" } },
+            selector: {
+              entity: { domain: "sensor", device_class: "temperature" },
+            },
           },
           { name: "external_name", selector: { text: {} } },
         ],

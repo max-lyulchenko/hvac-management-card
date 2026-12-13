@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   linePath,
   averageInSlots,
+  placeLabels,
   fitRange,
   valueExtent,
   mergePoints,
@@ -189,5 +190,20 @@ describe("fitRange", () => {
   it("has a default without points", () => {
     expect(fitRange([])).toEqual([0, 2]);
     expect(valueExtent([])).toBeUndefined();
+  });
+});
+
+describe("placeLabels", () => {
+  it("centres labels on their positions", () => {
+    expect(placeLabels([30, 70], 100, 12)).toEqual([24, 64]);
+  });
+  it("keeps them in the box", () => {
+    expect(placeLabels([0, 100], 100, 12)).toEqual([0, 88]);
+  });
+  it("pushes overlapping labels apart, in their order", () => {
+    expect(placeLabels([50, 52, 48], 100, 12)).toEqual([54, 66, 42]);
+  });
+  it("moves them up from the bottom when needed", () => {
+    expect(placeLabels([98, 99], 100, 12)).toEqual([76, 88]);
   });
 });

@@ -33,6 +33,7 @@ import {
   toPoints,
   valueAt,
   yRange,
+  placeLabels,
   fitRange,
   valueExtent,
 } from "../history";
@@ -48,6 +49,9 @@ import type { HvacManagementCardConfig } from "./types";
 import { DEFAULTS } from "./types";
 
 const HOUR = 3600000;
+
+// The height of a label of the graph, in px
+const LABEL_HEIGHT = 12;
 
 /** A message of history/stream. */
 interface HistoryMessage {
@@ -114,6 +118,13 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   private _resizeObserver?: ResizeObserver;
 
+  // The height of the graph, to keep its labels apart
+  @state() private _graphHeight = 0;
+
+  private _graphObserver?: ResizeObserver;
+
+  private _observedGraph?: Element;
+
   public setConfig(config: HvacManagementCardConfig): void {
     if (!config.entity || !config.entity.startsWith("climate.")) {
       throw new Error("Specify a climate entity");
@@ -156,6 +167,8 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     super.disconnectedCallback();
     clearInterval(this._clock);
     this._resizeObserver?.disconnect();
+    this._graphObserver?.disconnect();
+    this._observedGraph = undefined;
     this._unsubscribeHistory();
   }
 
@@ -179,6 +192,21 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     super.updated(changedProps);
     if (changedProps.has("_config") || changedProps.has("hass")) {
       this._subscribeHistory();
+    }
+    // Follow the height of the graph, which is drawn anew with the card
+    const graph = this.shadowRoot?.querySelector(".spark-area") ?? undefined;
+    if (graph !== this._observedGraph) {
+      this._graphObserver ??= new ResizeObserver(([entry]) => {
+        const height = Math.round(entry.contentRect.height);
+        if (height !== this._graphHeight) {
+          this._graphHeight = height;
+        }
+      });
+      this._graphObserver.disconnect();
+      if (graph) {
+        this._graphObserver.observe(graph);
+      }
+      this._observedGraph = graph;
     }
   }
 
@@ -453,14 +481,11 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     const start = end - this._hours() * HOUR;
     const series = this._graphSeries(start, unit);
     // With the target drawn, whole degrees around both lines; without it,
-    // the scale fits the temperature, and the labels give its max and min
+    // the scale fits the temperature
     const fitted = !(this._config!.graph_target ?? DEFAULTS.graph_target);
     const [low, high] = fitted
       ? fitRange(series[0].points)
       : yRange(series.map((line) => line.points));
-    const [labelLow, labelHigh] = fitted
-      ? (valueExtent(series[0].points) ?? [low, high])
-      : [low, high];
     // Smoothing only changes how the temperature is drawn; the tooltip keeps
     // the readings. The readings are averaged in slots of time, one per 6 px
     // of the card (light) or 16 px (strong), then drawn as a curve.
@@ -495,6 +520,9 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         : undefined;
     return html`<div
       class="spark-area"
+      @click=${() =>
+        // The details of the sensor drawn: the external one, else the climate
+        this._moreInfo(this._config!.external_entity || this._config!.entity)}
       @pointermove=${(ev: PointerEvent) => this._hover(ev, start, end)}
       @pointerleave=${() => {
         this._hoverTime = undefined;
@@ -518,10 +546,57 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
             : nothing
         }
       </svg>
-      <span class="spark-label high">${this._formatNumber(labelHigh)}°</span>
-      <span class="spark-label low">${this._formatNumber(labelLow)}°</span>
+      ${this._renderLabels(series, unit, low, high)}
       ${this._renderTooltip(series, unit, hoverX)}
     </div>`;
+  }
+
+  /**
+   * The labels of the graph, each at the height of its value: the max and
+   * the min of the temperature, and the target. Kept apart from each other.
+   */
+  private _renderLabels(
+    series: GraphSeries[],
+    unit: TemperatureUnit,
+    low: number,
+    high: number
+  ) {
+    const labels: { key: string; value: number; text: string }[] = [];
+    const extent = valueExtent(series[0].points);
+    if (extent) {
+      const [min, max] = extent;
+      const maxText = `${this._formatNumber(max)}°`;
+      const minText = `${this._formatNumber(min)}°`;
+      labels.push({ key: "high", value: max, text: maxText });
+      if (minText !== maxText) {
+        labels.push({ key: "low", value: min, text: minText });
+      }
+    }
+    const target = series.find((line) => line.key === "target")?.points;
+    if (target?.length) {
+      const value = target[target.length - 1].v;
+      labels.push({
+        key: "target",
+        value,
+        text: `${this._formatSeriesValue("target", value, unit)}°`,
+      });
+    }
+    // Before the graph is measured, a usual height
+    const height = this._graphHeight || 60;
+    // 2 px clear of the top and the bottom of the card
+    const tops = placeLabels(
+      labels.map((label) => ((high - label.value) / (high - low)) * height - 2),
+      height - 4,
+      LABEL_HEIGHT
+    );
+    return labels.map(
+      (label, i) =>
+        html`<span
+          class="spark-label ${label.key}"
+          style="top: ${tops[i] + 2}px"
+          >${label.text}</span
+        >`
+    );
   }
 
   // --- History --------------------------------------------------------------------
@@ -698,6 +773,9 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       box-sizing: border-box;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
+      /* One row, exactly as high as the card: the buttons and the graph
+         share it, and nothing runs under the bottom edge */
+      grid-template-rows: minmax(0, 1fr);
       overflow: hidden;
       padding: 0;
       --current-color: var(--blue-color, #2196f3);
@@ -823,6 +901,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       min-height: 32px;
       margin-top: 2px;
       touch-action: pan-y;
+      cursor: pointer;
     }
     /* The graph is short: the values open upwards, over the readings */
     .spark-area .tooltip {
@@ -837,14 +916,20 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       position: absolute;
       left: 4px;
       font-size: 10px;
+      line-height: 12px;
+      padding: 0 2px;
+      border-radius: 3px;
       color: var(--secondary-text-color);
+      /* Readable over the lines */
+      background: color-mix(
+        in srgb,
+        var(--card-background-color, white) 80%,
+        transparent
+      );
       pointer-events: none;
     }
-    .spark-label.high {
-      top: 0;
-    }
-    .spark-label.low {
-      bottom: 2px;
+    .spark-label.target {
+      color: var(--target-color);
     }
     /* The labels on the side away from the buttons */
     .side-left .spark-label {
@@ -879,6 +964,8 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     .side .corner,
     .side .corner-space {
       min-width: 0;
+      min-height: 0;
+      overflow: hidden;
     }
     .side-left .side .corner,
     .side-left .side .corner-space {

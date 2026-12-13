@@ -238,3 +238,35 @@ const monotoneCurve = (xy: readonly (readonly [number, number])[]): string => {
 };
 
 const round = (value: number) => Math.round(value * 100) / 100;
+
+/**
+ * The tops of labels `size` px high, each as near as possible to be centred
+ * on its wanted position `centers[i]` in a box `height` px high, without
+ * two overlapping (when they fit). In the order of `centers`.
+ */
+export const placeLabels = (
+  centers: readonly number[],
+  height: number,
+  size: number
+): number[] => {
+  const max = Math.max(0, height - size);
+  const order = centers
+    .map((center, index) => ({ index, top: center - size / 2 }))
+    .sort((a, b) => a.top - b.top);
+  // Downwards: each below the one before; then upwards: within the box
+  order.forEach((label, i) => {
+    label.top = Math.min(max, Math.max(0, label.top));
+    if (i > 0) {
+      label.top = Math.max(label.top, order[i - 1].top + size);
+    }
+  });
+  for (let i = order.length - 1; i >= 0; i--) {
+    const limit = i === order.length - 1 ? max : order[i + 1].top - size;
+    order[i].top = Math.max(0, Math.min(order[i].top, limit));
+  }
+  const tops: number[] = [];
+  for (const label of order) {
+    tops[label.index] = Math.round(label.top);
+  }
+  return tops;
+};

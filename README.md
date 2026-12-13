@@ -69,21 +69,22 @@ switch_name: Heat pump
 graph_hours: 24
 ```
 
-| Option             | Default     | Description                                                   |
-| ------------------ | ----------- | ------------------------------------------------------------- |
-| `entity`           | (required)  | A `climate` entity                                            |
-| `name`             | entity name | The title                                                     |
-| `mode`             | `standard`  | `standard`, or `narrow` (half a section wide)                 |
-| `buttons_side`     | `left`      | The side of the switch and the thermostat, `left` or `right`  |
-| `temperature_unit` | `auto`      | `auto` (as in Home Assistant), `celsius` or `fahrenheit`      |
-| `power_entity`     |             | A power sensor (W, kW or MW), shown in W                      |
-| `external_entity`  |             | Another sensor; converted to the unit above if a temperature  |
-| `external_name`    | entity name | The label of the external sensor                              |
-| `switch_entity`    |             | A `switch` or `input_boolean` that powers the HVAC on and off |
-| `switch_name`      | entity name | The label of the switch                                       |
-| `show_graph`       | `true`      | Show the temperature graph                                    |
-| `graph_hours`      | `24`        | Hours of history in the graph (1–168)                         |
-| `graph_target`     | `true`      | Draw the target temperature                                   |
+| Option             | Default     | Description                                                                                                 |
+| ------------------ | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `entity`           | (required)  | A `climate` entity                                                                                          |
+| `name`             | entity name | The title                                                                                                   |
+| `mode`             | `standard`  | `standard`, or `narrow` (half a section wide)                                                               |
+| `buttons_side`     | `left`      | The side of the switch and the thermostat, `left` or `right`                                                |
+| `temperature_unit` | `auto`      | `auto` (as in Home Assistant), `celsius` or `fahrenheit`                                                    |
+| `power_entity`     |             | A power sensor (W, kW or MW), shown in W                                                                    |
+| `external_entity`  |             | Another sensor; converted to the unit above if a temperature                                                |
+| `external_name`    | entity name | The label of the external sensor                                                                            |
+| `switch_entity`    |             | A `switch` or `input_boolean` that powers the HVAC on and off                                               |
+| `switch_name`      | entity name | The label of the switch                                                                                     |
+| `show_graph`       | `true`      | Show the temperature graph                                                                                  |
+| `graph_hours`      | `24`        | Hours of history in the graph (1–168)                                                                       |
+| `graph_target`     | `true`      | Draw the target temperature                                                                                 |
+| `graph_smoothing`  | `light`     | `off` (straight lines), `light` (a curve through the readings) or `strong` (a curve through their averages) |
 
 ## Development
 

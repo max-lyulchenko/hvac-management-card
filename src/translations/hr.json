@@ -41,6 +41,12 @@
               "show_graph": "Prikaži grafikon",
               "graph_hours": "Broj sati na grafikonu",
               "graph_target": "Prikaži ciljanu temperaturu",
+              "graph_smoothing": "Zaglađivanje grafikona",
+              "graph_smoothings": {
+                "off": "Isključeno",
+                "light": "Blago",
+                "strong": "Jako"
+              },
               "helpers": {
                 "mode": "Uska: zauzima pola širine odjeljka; nazivi očitanja se izostavljaju.",
                 "temperature_unit": "Temperature se pretvaraju u ovu jedinicu.",

@@ -41,6 +41,12 @@
               "show_graph": "Grafiek tonen",
               "graph_hours": "Uren in de grafiek",
               "graph_target": "Doeltemperatuur tonen",
+              "graph_smoothing": "Afvlakking van de grafiek",
+              "graph_smoothings": {
+                "off": "Uit",
+                "light": "Licht",
+                "strong": "Sterk"
+              },
               "helpers": {
                 "mode": "Smal: neemt de halve breedte van een sectie in; de namen van de meetwaarden vervallen.",
                 "temperature_unit": "Temperaturen worden naar deze eenheid omgerekend.",

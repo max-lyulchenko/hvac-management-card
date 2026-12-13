@@ -41,6 +41,12 @@
               "show_graph": "Afficher le graphique",
               "graph_hours": "Heures affichées",
               "graph_target": "Afficher la température cible",
+              "graph_smoothing": "Lissage du graphique",
+              "graph_smoothings": {
+                "off": "Désactivé",
+                "light": "Léger",
+                "strong": "Fort"
+              },
               "helpers": {
                 "mode": "Étroite : occupe la moitié de la largeur d'une section ; les noms des relevés sont omis.",
                 "temperature_unit": "Les températures sont converties dans cette unité.",

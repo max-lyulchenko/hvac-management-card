@@ -13,7 +13,12 @@ import {
   string,
 } from "superstruct";
 import type { HvacManagementCardConfig } from "../cards/types";
-import { BUTTONS_SIDES, CARD_MODES, DEFAULTS } from "../cards/types";
+import {
+  BUTTONS_SIDES,
+  CARD_MODES,
+  DEFAULTS,
+  GRAPH_SMOOTHING,
+} from "../cards/types";
 import type {
   HaFormSchema,
   HomeAssistant,
@@ -42,6 +47,7 @@ const cardConfigStruct = assign(
     show_graph: optional(boolean()),
     graph_hours: optional(number()),
     graph_target: optional(boolean()),
+    graph_smoothing: optional(enums([...GRAPH_SMOOTHING])),
   })
 );
 
@@ -145,6 +151,18 @@ const schema = memoizeOne(
             },
           },
           { name: "graph_target", selector: { boolean: {} } },
+          {
+            name: "graph_smoothing",
+            selector: {
+              select: {
+                mode: "dropdown",
+                options: GRAPH_SMOOTHING.map((value) => ({
+                  value,
+                  label: localize(`${KEY}.graph_smoothings.${value}`),
+                })),
+              },
+            },
+          },
         ],
       },
     ] as const satisfies (HaFormSchema & Record<string, unknown>)[]

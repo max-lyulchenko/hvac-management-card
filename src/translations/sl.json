@@ -41,6 +41,12 @@
               "show_graph": "Prikaži graf",
               "graph_hours": "Ure na grafu",
               "graph_target": "Prikaži ciljno temperaturo",
+              "graph_smoothing": "Glajenje grafa",
+              "graph_smoothings": {
+                "off": "Izklopljeno",
+                "light": "Rahlo",
+                "strong": "Močno"
+              },
               "helpers": {
                 "mode": "Ozka: zavzame pol širine razdelka; imena odčitkov so izpuščena.",
                 "temperature_unit": "Temperature se pretvorijo v to enoto.",

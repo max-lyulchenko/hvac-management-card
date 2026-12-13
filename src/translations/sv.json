@@ -41,6 +41,12 @@
               "show_graph": "Visa diagrammet",
               "graph_hours": "Timmar i diagrammet",
               "graph_target": "Visa måltemperaturen",
+              "graph_smoothing": "Utjämning av grafen",
+              "graph_smoothings": {
+                "off": "Av",
+                "light": "Lätt",
+                "strong": "Kraftig"
+              },
               "helpers": {
                 "mode": "Smal: tar halva bredden av en sektion; namnen på mätvärdena utelämnas.",
                 "temperature_unit": "Temperaturer räknas om till denna enhet.",

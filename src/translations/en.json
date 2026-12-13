@@ -41,6 +41,12 @@
               "show_graph": "Show the graph",
               "graph_hours": "Hours to show",
               "graph_target": "Draw the target temperature",
+              "graph_smoothing": "Graph smoothing",
+              "graph_smoothings": {
+                "off": "Off",
+                "light": "Light",
+                "strong": "Strong"
+              },
               "helpers": {
                 "mode": "Narrow: takes half the width of a section; the names of the readings are left out.",
                 "temperature_unit": "Temperatures are converted to this unit.",

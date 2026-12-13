@@ -41,6 +41,12 @@
               "show_graph": "Vis grafen",
               "graph_hours": "Timer i grafen",
               "graph_target": "Vis måltemperaturen",
+              "graph_smoothing": "Udjævning af grafen",
+              "graph_smoothings": {
+                "off": "Fra",
+                "light": "Let",
+                "strong": "Kraftig"
+              },
               "helpers": {
                 "mode": "Smal: fylder halvdelen af en sektions bredde; navnene på målingerne udelades.",
                 "temperature_unit": "Temperaturer omregnes til denne enhed.",

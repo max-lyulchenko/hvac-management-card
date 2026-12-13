@@ -41,6 +41,12 @@
               "show_graph": "Grafikon megjelenítése",
               "graph_hours": "Órák a grafikonon",
               "graph_target": "Célhőmérséklet megjelenítése",
+              "graph_smoothing": "A grafikon simítása",
+              "graph_smoothings": {
+                "off": "Ki",
+                "light": "Enyhe",
+                "strong": "Erős"
+              },
               "helpers": {
                 "mode": "Keskeny: a szakasz szélességének felét foglalja el; a mért értékek nevei elmaradnak.",
                 "temperature_unit": "A hőmérsékletek erre a mértékegységre lesznek átváltva.",

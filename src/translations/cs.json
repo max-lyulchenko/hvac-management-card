@@ -41,6 +41,12 @@
               "show_graph": "Zobrazit graf",
               "graph_hours": "Počet hodin v grafu",
               "graph_target": "Zobrazit cílovou teplotu",
+              "graph_smoothing": "Vyhlazení grafu",
+              "graph_smoothings": {
+                "off": "Vypnuto",
+                "light": "Mírné",
+                "strong": "Silné"
+              },
               "helpers": {
                 "mode": "Úzká: zabírá polovinu šířky sekce; názvy hodnot se nezobrazují.",
                 "temperature_unit": "Teploty se převádějí na tuto jednotku.",

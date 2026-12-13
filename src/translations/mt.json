@@ -41,6 +41,12 @@
               "show_graph": "Uri l-graff",
               "graph_hours": "Sigħat fil-graff",
               "graph_target": "Uri t-temperatura mmirata",
+              "graph_smoothing": "Twittija tal-graff",
+              "graph_smoothings": {
+                "off": "Mitfi",
+                "light": "Ħafifa",
+                "strong": "Qawwija"
+              },
               "helpers": {
                 "mode": "Dejqa: tieħu nofs il-wisa' ta' sezzjoni; l-ismijiet tal-qari jitħallew barra.",
                 "temperature_unit": "It-temperaturi jinqalbu għal din l-unità.",

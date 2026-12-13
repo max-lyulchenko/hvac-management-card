@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   linePath,
+  smoothPoints,
   mergePoints,
   pointsSince,
   toPoints,
@@ -109,5 +110,62 @@ describe("linePath", () => {
   });
   it("draws nothing without points", () => {
     expect(linePath([], 0, 100, 20, 22)).toBe("");
+  });
+});
+
+describe("linePath, smooth", () => {
+  const points = [
+    { t: 0, v: 20 },
+    { t: 25, v: 22 },
+    { t: 50, v: 21 },
+  ];
+  it("draws curves through the points", () => {
+    const path = linePath(points, 0, 100, 20, 22, false, true);
+    expect(path.startsWith("M0,100C")).toBe(true);
+    expect(path).toContain(",25,0C");
+    expect(path.endsWith(",50,50H100")).toBe(true);
+  });
+  it("never overshoots the points", () => {
+    const ys = linePath(points, 0, 100, 20, 22, false, true)
+      .split(/[MCH]/)
+      .flatMap((part) => part.split(",").filter((_, i) => i % 2 === 1))
+      .map(Number);
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(100);
+  });
+  it("keeps steps stepped", () => {
+    expect(linePath(points, 0, 100, 20, 22, true, true)).toBe(
+      "M0,100H25V0H50V50H100"
+    );
+  });
+  it("draws two points straight", () => {
+    expect(linePath(points.slice(0, 2), 0, 100, 20, 22, false, true)).toBe(
+      "M0,100L25,0H100"
+    );
+  });
+});
+
+describe("smoothPoints", () => {
+  it("averages the points within half a window on each side", () => {
+    const points = [
+      { t: 0, v: 20 },
+      { t: 10, v: 23 },
+      { t: 20, v: 20 },
+      { t: 30, v: 23 },
+    ];
+    expect(smoothPoints(points, 20)).toEqual([
+      { t: 0, v: 21.5 },
+      { t: 10, v: 21 },
+      { t: 20, v: 22 },
+      { t: 30, v: 21.5 },
+    ]);
+  });
+  it("leaves short series and no window alone", () => {
+    const points = [
+      { t: 0, v: 20 },
+      { t: 10, v: 23 },
+    ];
+    expect(smoothPoints(points, 20)).toEqual(points);
+    expect(smoothPoints([...points, { t: 20, v: 1 }], 0)).toHaveLength(3);
   });
 });

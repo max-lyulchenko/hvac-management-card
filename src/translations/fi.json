@@ -41,6 +41,12 @@
               "show_graph": "Näytä kaavio",
               "graph_hours": "Tunteja kaaviossa",
               "graph_target": "Näytä tavoitelämpötila",
+              "graph_smoothing": "Kaavion tasoitus",
+              "graph_smoothings": {
+                "off": "Pois",
+                "light": "Kevyt",
+                "strong": "Voimakas"
+              },
               "helpers": {
                 "mode": "Kapea: vie puolet osion leveydestä; lukemien nimet jätetään pois.",
                 "temperature_unit": "Lämpötilat muunnetaan tähän yksikköön.",

@@ -41,6 +41,12 @@
               "show_graph": "Afișează graficul",
               "graph_hours": "Ore în grafic",
               "graph_target": "Afișează temperatura țintă",
+              "graph_smoothing": "Netezirea graficului",
+              "graph_smoothings": {
+                "off": "Oprită",
+                "light": "Ușoară",
+                "strong": "Puternică"
+              },
               "helpers": {
                 "mode": "Îngustă: ocupă jumătate din lățimea unei secțiuni; numele citirilor sunt omise.",
                 "temperature_unit": "Temperaturile sunt convertite în această unitate.",

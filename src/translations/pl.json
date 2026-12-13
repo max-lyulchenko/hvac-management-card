@@ -41,6 +41,12 @@
               "show_graph": "Pokaż wykres",
               "graph_hours": "Godziny na wykresie",
               "graph_target": "Pokaż temperaturę docelową",
+              "graph_smoothing": "Wygładzanie wykresu",
+              "graph_smoothings": {
+                "off": "Wyłączone",
+                "light": "Lekkie",
+                "strong": "Silne"
+              },
               "helpers": {
                 "mode": "Wąska: zajmuje połowę szerokości sekcji; nazwy odczytów są pomijane.",
                 "temperature_unit": "Temperatury są przeliczane na tę jednostkę.",

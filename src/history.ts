@@ -101,9 +101,39 @@ export const yRange = (
 };
 
 /**
+ * The points averaged over `window` ms around each of them, to iron out the
+ * noise of a sensor. The first and the last points keep their times.
+ */
+export const smoothPoints = (
+  points: readonly Point[],
+  window: number
+): Point[] => {
+  if (window <= 0 || points.length < 3) {
+    return [...points];
+  }
+  const half = window / 2;
+  let from = 0;
+  let to = 0;
+  let sum = 0;
+  return points.map((point) => {
+    // The points within half a window on each side, as a sliding sum
+    while (to < points.length && points[to].t <= point.t + half) {
+      sum += points[to].v;
+      to++;
+    }
+    while (points[from].t < point.t - half) {
+      sum -= points[from].v;
+      from++;
+    }
+    return { t: point.t, v: sum / (to - from) };
+  });
+};
+
+/**
  * An SVG path of `points` in a 100 × 100 box, from `start` to `end` and from
  * `low` to `high`. The line goes on to `end` at its last value. A stepped
- * path holds each value until the next one, as a setpoint does.
+ * path holds each value until the next one, as a setpoint does; a smooth path
+ * is a curve through the points that never overshoots them (monotone cubic).
  */
 export const linePath = (
   points: readonly Point[],
@@ -111,7 +141,8 @@ export const linePath = (
   end: number,
   low: number,
   high: number,
-  stepped = false
+  stepped = false,
+  smooth = false
 ): string => {
   if (points.length === 0 || end <= start || high <= low) {
     return "";
@@ -119,13 +150,52 @@ export const linePath = (
   const x = (t: number) =>
     round(((Math.min(Math.max(t, start), end) - start) / (end - start)) * 100);
   const y = (v: number) => round(100 - ((v - low) / (high - low)) * 100);
-  let path = `M${x(points[0].t)},${y(points[0].v)}`;
-  for (const point of points.slice(1)) {
-    path += stepped
-      ? `H${x(point.t)}V${y(point.v)}`
-      : `L${x(point.t)},${y(point.v)}`;
+  const xy = points.map((point) => [x(point.t), y(point.v)] as const);
+  let path = `M${xy[0][0]},${xy[0][1]}`;
+  if (smooth && !stepped && xy.length > 2) {
+    path += monotoneCurve(xy);
+  } else {
+    for (const [px, py] of xy.slice(1)) {
+      path += stepped ? `H${px}V${py}` : `L${px},${py}`;
+    }
   }
   return `${path}H${x(end)}`;
+};
+
+/**
+ * The cubic segments of a monotone curve through `xy` (Fritsch–Butland):
+ * it stays between each pair of points, so it shows no peak that was not
+ * measured.
+ */
+const monotoneCurve = (xy: readonly (readonly [number, number])[]): string => {
+  const n = xy.length;
+  const h: number[] = [];
+  const d: number[] = [];
+  for (let i = 0; i < n - 1; i++) {
+    h.push(xy[i + 1][0] - xy[i][0]);
+    d.push(h[i] > 0 ? (xy[i + 1][1] - xy[i][1]) / h[i] : 0);
+  }
+  const m: number[] = [d[0]];
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0 || h[i - 1] <= 0 || h[i] <= 0) {
+      m.push(0);
+    } else {
+      const w1 = 2 * h[i] + h[i - 1];
+      const w2 = h[i] + 2 * h[i - 1];
+      m.push((w1 + w2) / (w1 / d[i - 1] + w2 / d[i]));
+    }
+  }
+  m.push(d[n - 2]);
+  let path = "";
+  for (let i = 0; i < n - 1; i++) {
+    const [x0, y0] = xy[i];
+    const [x1, y1] = xy[i + 1];
+    const third = h[i] / 3;
+    path += `C${round(x0 + third)},${round(y0 + m[i] * third)},${round(
+      x1 - third
+    )},${round(y1 - m[i + 1] * third)},${x1},${y1}`;
+  }
+  return path;
 };
 
 const round = (value: number) => Math.round(value * 100) / 100;

@@ -41,6 +41,12 @@
               "show_graph": "Taispeáin an graf",
               "graph_hours": "Uaireanta ar an ngraf",
               "graph_target": "Taispeáin an sprioctheocht",
+              "graph_smoothing": "Mínithe an ghraif",
+              "graph_smoothings": {
+                "off": "As",
+                "light": "Éadrom",
+                "strong": "Láidir"
+              },
               "helpers": {
                 "mode": "Caol: tógann sé leath de leithead an rannáin; fágtar ainmneacha na léamh ar lár.",
                 "temperature_unit": "Tiontaítear teochtaí go dtí an t-aonad seo.",

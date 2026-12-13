@@ -41,6 +41,12 @@
               "show_graph": "Verlauf anzeigen",
               "graph_hours": "Stunden im Verlauf",
               "graph_target": "Solltemperatur anzeigen",
+              "graph_smoothing": "Glättung des Graphen",
+              "graph_smoothings": {
+                "off": "Aus",
+                "light": "Leicht",
+                "strong": "Stark"
+              },
               "helpers": {
                 "mode": "Schmal: nimmt die halbe Breite eines Abschnitts ein; die Namen der Messwerte entfallen.",
                 "temperature_unit": "Temperaturen werden in diese Einheit umgerechnet.",

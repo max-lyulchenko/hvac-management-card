@@ -41,6 +41,12 @@
               "show_graph": "Rādīt grafiku",
               "graph_hours": "Stundas grafikā",
               "graph_target": "Rādīt mērķa temperatūru",
+              "graph_smoothing": "Grafika izlīdzināšana",
+              "graph_smoothings": {
+                "off": "Izslēgta",
+                "light": "Viegla",
+                "strong": "Spēcīga"
+              },
               "helpers": {
                 "mode": "Šaura: aizņem pusi sadaļas platuma; rādījumu nosaukumi netiek rādīti.",
                 "temperature_unit": "Temperatūras tiek pārvērstas šajā mērvienībā.",

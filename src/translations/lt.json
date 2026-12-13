@@ -41,6 +41,12 @@
               "show_graph": "Rodyti grafiką",
               "graph_hours": "Valandos grafike",
               "graph_target": "Rodyti tikslinę temperatūrą",
+              "graph_smoothing": "Grafiko glodinimas",
+              "graph_smoothings": {
+                "off": "Išjungta",
+                "light": "Lengvas",
+                "strong": "Stiprus"
+              },
               "helpers": {
                 "mode": "Siaura: užima pusę skilties pločio; rodmenų pavadinimai nerodomi.",
                 "temperature_unit": "Temperatūros konvertuojamos į šį vienetą.",

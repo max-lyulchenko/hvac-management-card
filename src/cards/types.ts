@@ -13,6 +13,18 @@ export type ButtonsSide = "left" | "right";
 
 export const BUTTONS_SIDES: readonly ButtonsSide[] = ["left", "right"];
 
+/**
+ * The temperature line: straight between the readings, a curve through them,
+ * or a curve through their averages.
+ */
+export type GraphSmoothing = "off" | "light" | "strong";
+
+export const GRAPH_SMOOTHING: readonly GraphSmoothing[] = [
+  "off",
+  "light",
+  "strong",
+];
+
 export interface HvacManagementCardConfig extends LovelaceCardConfig {
   /** The climate entity: current temperature, setpoint, more-info dialog */
   entity: string;
@@ -33,6 +45,8 @@ export interface HvacManagementCardConfig extends LovelaceCardConfig {
   graph_hours?: number;
   /** Also draw the setpoint of the climate entity */
   graph_target?: boolean;
+  /** How smooth the temperature line is drawn */
+  graph_smoothing?: GraphSmoothing;
 }
 
 /** The values of the options that are left out of a config. */
@@ -43,4 +57,5 @@ export const DEFAULTS = {
   show_graph: true,
   graph_hours: 24,
   graph_target: true,
+  graph_smoothing: "light",
 } as const satisfies Partial<HvacManagementCardConfig>;

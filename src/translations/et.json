@@ -41,6 +41,12 @@
               "show_graph": "Näita graafikut",
               "graph_hours": "Tunde graafikul",
               "graph_target": "Näita sihttemperatuuri",
+              "graph_smoothing": "Graafiku silumine",
+              "graph_smoothings": {
+                "off": "Väljas",
+                "light": "Kerge",
+                "strong": "Tugev"
+              },
               "helpers": {
                 "mode": "Kitsas: võtab poole jaotise laiusest; näitude nimesid ei kuvata.",
                 "temperature_unit": "Temperatuurid teisendatakse sellesse ühikusse.",

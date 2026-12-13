@@ -27,6 +27,7 @@ import {
 import type { CompressedState, Point } from "../history";
 import {
   linePath,
+  smoothPoints,
   mergePoints,
   pointsSince,
   toPoints,
@@ -437,8 +438,23 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     const start = end - this._hours() * HOUR;
     const series = this._graphSeries(start, unit);
     const [low, high] = yRange(series.map((line) => line.points));
+    // Smoothing only changes how the temperature is drawn; the tooltip keeps
+    // the readings. Strong averages them over 1/24 of the graph (1 h in 24 h).
+    const smoothing = this._config!.graph_smoothing ?? DEFAULTS.graph_smoothing;
+    const path = (line: GraphSeries) =>
+      linePath(
+        smoothing === "strong" && !line.stepped
+          ? smoothPoints(line.points, (end - start) / 24)
+          : line.points,
+        start,
+        end,
+        low,
+        high,
+        line.stepped,
+        smoothing !== "off"
+      );
     const current = series[0].points;
-    const currentPath = linePath(current, start, end, low, high);
+    const currentPath = path(series[0]);
     const x0 = current.length
       ? ((Math.max(current[0].t, start) - start) / (end - start)) * 100
       : 0;
@@ -463,14 +479,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
           .reverse()
           .map(
             (line) =>
-              svg`<path class="line ${line.key}" d=${linePath(
-                line.points,
-                start,
-                end,
-                low,
-                high,
-                line.stepped
-              )}></path>`
+              svg`<path class="line ${line.key}" d=${path(line)}></path>`
           )}
         ${
           hoverX !== undefined

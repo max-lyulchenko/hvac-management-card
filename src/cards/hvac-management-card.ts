@@ -33,6 +33,8 @@ import {
   toPoints,
   valueAt,
   yRange,
+  fitRange,
+  valueExtent,
 } from "../history";
 import { localizer } from "../localize";
 import type { TemperatureUnit } from "../temperature";
@@ -437,7 +439,15 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     const end = Math.max(this._now, Date.now() - 1000);
     const start = end - this._hours() * HOUR;
     const series = this._graphSeries(start, unit);
-    const [low, high] = yRange(series.map((line) => line.points));
+    // With the target drawn, whole degrees around both lines; without it,
+    // the scale fits the temperature, and the labels give its max and min
+    const fitted = !(this._config!.graph_target ?? DEFAULTS.graph_target);
+    const [low, high] = fitted
+      ? fitRange(series[0].points)
+      : yRange(series.map((line) => line.points));
+    const [labelLow, labelHigh] = fitted
+      ? (valueExtent(series[0].points) ?? [low, high])
+      : [low, high];
     // Smoothing only changes how the temperature is drawn; the tooltip keeps
     // the readings. Strong averages them over 1/24 of the graph (1 h in 24 h).
     const smoothing = this._config!.graph_smoothing ?? DEFAULTS.graph_smoothing;
@@ -487,8 +497,8 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
             : nothing
         }
       </svg>
-      <span class="spark-label high">${this._formatNumber(high)}°</span>
-      <span class="spark-label low">${this._formatNumber(low)}°</span>
+      <span class="spark-label high">${this._formatNumber(labelHigh)}°</span>
+      <span class="spark-label low">${this._formatNumber(labelLow)}°</span>
       ${this._renderTooltip(series, unit, hoverX)}
     </div>`;
   }
@@ -814,6 +824,11 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     }
     .spark-label.low {
       bottom: 2px;
+    }
+    /* The labels on the side away from the buttons */
+    .side-left .spark-label {
+      left: auto;
+      right: 4px;
     }
     /* Narrow mode: half the width; smaller corners, the names left out */
     .narrow .corner,

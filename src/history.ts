@@ -101,6 +101,39 @@ export const yRange = (
 };
 
 /**
+ * The lowest and highest values of `points`, or undefined without any.
+ */
+export const valueExtent = (
+  points: readonly Point[]
+): [number, number] | undefined =>
+  points.length === 0
+    ? undefined
+    : [
+        Math.min(...points.map((point) => point.v)),
+        Math.max(...points.map((point) => point.v)),
+      ];
+
+/**
+ * The range of the y axis fitted to `points`: their lowest and highest
+ * values, with a small margin so that the line is not cut off. At least half
+ * a degree high, around the middle.
+ */
+export const fitRange = (points: readonly Point[]): [number, number] => {
+  const extent = valueExtent(points);
+  if (!extent) {
+    return [0, 2];
+  }
+  let [low, high] = extent;
+  if (high - low < 0.5) {
+    const middle = (low + high) / 2;
+    low = middle - 0.25;
+    high = middle + 0.25;
+  }
+  const margin = (high - low) * 0.06;
+  return [low - margin, high + margin];
+};
+
+/**
  * The points averaged over `window` ms around each of them, to iron out the
  * noise of a sensor. The first and the last points keep their times.
  */

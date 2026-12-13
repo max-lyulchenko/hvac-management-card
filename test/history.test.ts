@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   linePath,
   smoothPoints,
+  fitRange,
+  valueExtent,
   mergePoints,
   pointsSince,
   toPoints,
@@ -167,5 +169,25 @@ describe("smoothPoints", () => {
     ];
     expect(smoothPoints(points, 20)).toEqual(points);
     expect(smoothPoints([...points, { t: 20, v: 1 }], 0)).toHaveLength(3);
+  });
+});
+
+describe("fitRange", () => {
+  it("fits the values with a small margin", () => {
+    const [low, high] = fitRange([
+      { t: 0, v: 21 },
+      { t: 1, v: 23 },
+    ]);
+    expect(low).toBeCloseTo(20.88);
+    expect(high).toBeCloseTo(23.12);
+  });
+  it("is at least half a degree high", () => {
+    const [low, high] = fitRange([{ t: 0, v: 21 }]);
+    expect(high - low).toBeGreaterThanOrEqual(0.5);
+    expect((low + high) / 2).toBeCloseTo(21);
+  });
+  it("has a default without points", () => {
+    expect(fitRange([])).toEqual([0, 2]);
+    expect(valueExtent([])).toBeUndefined();
   });
 });

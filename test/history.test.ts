@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   linePath,
-  smoothPoints,
+  averageInSlots,
   fitRange,
   valueExtent,
   mergePoints,
@@ -147,28 +147,28 @@ describe("linePath, smooth", () => {
   });
 });
 
-describe("smoothPoints", () => {
-  it("averages the points within half a window on each side", () => {
-    const points = [
-      { t: 0, v: 20 },
-      { t: 10, v: 23 },
-      { t: 20, v: 20 },
-      { t: 30, v: 23 },
-    ];
-    expect(smoothPoints(points, 20)).toEqual([
-      { t: 0, v: 21.5 },
+describe("averageInSlots", () => {
+  const points = [
+    { t: 0, v: 20 },
+    { t: 10, v: 22 },
+    { t: 20, v: 21 },
+    { t: 60, v: 23 },
+    { t: 70, v: 25 },
+  ];
+  it("averages the readings in each slot", () => {
+    expect(averageInSlots(points, 0, 100, 2)).toEqual([
       { t: 10, v: 21 },
-      { t: 20, v: 22 },
-      { t: 30, v: 21.5 },
+      { t: 65, v: 24 },
     ]);
   });
-  it("leaves short series and no window alone", () => {
-    const points = [
-      { t: 0, v: 20 },
-      { t: 10, v: 23 },
-    ];
-    expect(smoothPoints(points, 20)).toEqual(points);
-    expect(smoothPoints([...points, { t: 20, v: 1 }], 0)).toHaveLength(3);
+  it("skips slots without readings", () => {
+    expect(averageInSlots(points, 0, 100, 4)).toEqual([
+      { t: 10, v: 21 },
+      { t: 65, v: 24 },
+    ]);
+  });
+  it("leaves fewer points than slots alone", () => {
+    expect(averageInSlots(points, 0, 100, 10)).toEqual(points);
   });
 });
 

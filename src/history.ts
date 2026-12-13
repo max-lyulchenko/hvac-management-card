@@ -134,32 +134,38 @@ export const fitRange = (points: readonly Point[]): [number, number] => {
 };
 
 /**
- * The points averaged over `window` ms around each of them, to iron out the
- * noise of a sensor. The first and the last points keep their times.
+ * The points averaged in `count` equal slots of time from `start` to `end`:
+ * one point per slot with readings, at their mean time and value. So a
+ * sensor that reports often is drawn with as much detail as the graph is
+ * wide, not more. Fewer points than slots are left alone.
  */
-export const smoothPoints = (
+export const averageInSlots = (
   points: readonly Point[],
-  window: number
+  start: number,
+  end: number,
+  count: number
 ): Point[] => {
-  if (window <= 0 || points.length < 3) {
+  if (count < 1 || end <= start || points.length <= count) {
     return [...points];
   }
-  const half = window / 2;
-  let from = 0;
-  let to = 0;
-  let sum = 0;
-  return points.map((point) => {
-    // The points within half a window on each side, as a sliding sum
-    while (to < points.length && points[to].t <= point.t + half) {
-      sum += points[to].v;
-      to++;
+  const size = (end - start) / count;
+  const slots: { t: number; v: number; n: number }[] = [];
+  let last = -1;
+  for (const point of points) {
+    const slot = Math.min(
+      count - 1,
+      Math.max(0, Math.floor((point.t - start) / size))
+    );
+    if (slot !== last) {
+      slots.push({ t: 0, v: 0, n: 0 });
+      last = slot;
     }
-    while (points[from].t < point.t - half) {
-      sum -= points[from].v;
-      from++;
-    }
-    return { t: point.t, v: sum / (to - from) };
-  });
+    const current = slots[slots.length - 1];
+    current.t += point.t;
+    current.v += point.v;
+    current.n++;
+  }
+  return slots.map((slot) => ({ t: slot.t / slot.n, v: slot.v / slot.n }));
 };
 
 /**

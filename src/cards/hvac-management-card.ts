@@ -27,7 +27,7 @@ import {
 import type { CompressedState, Point } from "../history";
 import {
   linePath,
-  smoothPoints,
+  averageInSlots,
   mergePoints,
   pointsSince,
   toPoints,
@@ -109,6 +109,11 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
 
   private _clock?: number;
 
+  // The width of the card, for as many points in the graph as it can show
+  @state() private _width = 0;
+
+  private _resizeObserver?: ResizeObserver;
+
   public setConfig(config: HvacManagementCardConfig): void {
     if (!config.entity || !config.entity.startsWith("climate.")) {
       throw new Error("Specify a climate entity");
@@ -138,11 +143,19 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       this._now = Date.now();
     }, 60000);
     this._subscribeHistory();
+    this._resizeObserver = new ResizeObserver(([entry]) => {
+      const width = Math.round(entry.contentRect.width);
+      if (Math.abs(width - this._width) > 8) {
+        this._width = width;
+      }
+    });
+    this._resizeObserver.observe(this);
   }
 
   public disconnectedCallback(): void {
     super.disconnectedCallback();
     clearInterval(this._clock);
+    this._resizeObserver?.disconnect();
     this._unsubscribeHistory();
   }
 
@@ -449,12 +462,20 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       ? (valueExtent(series[0].points) ?? [low, high])
       : [low, high];
     // Smoothing only changes how the temperature is drawn; the tooltip keeps
-    // the readings. Strong averages them over 1/24 of the graph (1 h in 24 h).
+    // the readings. The readings are averaged in slots of time, one per 6 px
+    // of the card (light) or 16 px (strong), then drawn as a curve.
     const smoothing = this._config!.graph_smoothing ?? DEFAULTS.graph_smoothing;
+    const slots =
+      smoothing === "off"
+        ? 0
+        : Math.max(
+            12,
+            Math.round((this._width || 400) / (smoothing === "strong" ? 16 : 6))
+          );
     const path = (line: GraphSeries) =>
       linePath(
-        smoothing === "strong" && !line.stepped
-          ? smoothPoints(line.points, (end - start) / 24)
+        slots && !line.stepped
+          ? averageInSlots(line.points, start, end, slots)
           : line.points,
         start,
         end,

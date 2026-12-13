@@ -272,11 +272,20 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         v: convertTemperature(point.v, from, unit),
       }));
 
+    // The temperature: from the external temperature sensor when one is set,
+    // else from the climate entity
+    const external = config.external_entity;
     const series: GraphSeries[] = [
       {
         key: "current",
-        label: localize("ui.panel.lovelace.cards.hvac-management.current"),
-        points: toUnit(systemUnit)(this._history.current),
+        label: external
+          ? (config.external_name ??
+            this.hass!.states[external]?.attributes.friendly_name ??
+            external)
+          : localize("ui.panel.lovelace.cards.hvac-management.current"),
+        points: toUnit(external ? this._externalUnit() : systemUnit)(
+          this._history.current
+        ),
       },
     ];
     if (config.graph_target ?? DEFAULTS.graph_target) {
@@ -482,12 +491,25 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     return hours > 0 ? Math.min(hours, 168) : DEFAULTS.graph_hours;
   }
 
+  /** The unit of the external sensor: its own, else that of Home Assistant. */
+  private _externalUnit(): string {
+    const unit =
+      this.hass!.states[this._config!.external_entity!]?.attributes
+        .unit_of_measurement;
+    return isTemperatureUnit(unit)
+      ? (unit as string)
+      : this.hass!.config.unit_system.temperature;
+  }
+
   private _subscribeHistory(): void {
     if (!this.hass || !this._config || !this.isConnected) {
       return;
     }
     const config = this._config;
     const entityIds = [config.entity];
+    if (config.external_entity) {
+      entityIds.push(config.external_entity);
+    }
     const show = config.show_graph ?? DEFAULTS.show_graph;
     const hours = this._hours();
     const key = show ? `${entityIds.join(",")}|${hours}` : "";
@@ -547,8 +569,12 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         ? pointsSince(mergePoints(points, toPoints(rows, attribute)), since)
         : points;
     const climateRows = message.states[config.entity];
+    // The temperature: the state of the external sensor, else the current
+    // temperature of the climate entity
     this._history = {
-      current: add(this._history.current, climateRows, "current_temperature"),
+      current: config.external_entity
+        ? add(this._history.current, message.states[config.external_entity])
+        : add(this._history.current, climateRows, "current_temperature"),
       target: add(this._history.target, climateRows, "temperature"),
     };
     this._now = Date.now();

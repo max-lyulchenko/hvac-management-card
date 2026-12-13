@@ -1,27 +1,44 @@
 # HVAC Management Card
 
-An advanced HVAC management card for Home Assistant dashboards.
+A compact Home Assistant dashboard card that puts an HVAC (a heat pump, an
+air conditioner or any `climate` entity) on one small tile: its power switch,
+its thermostat, the room temperature, an outside or room sensor, the power it
+draws and a temperature graph.
 
-A compact card for an HVAC, two rows high:
+![The HVAC Management Card in Standard and Narrow mode](https://raw.githubusercontent.com/max-lyulchenko/hvac-management-card/main/docs/images/all.png)
 
-- on one side (`buttons_side`: `left`, the default, or `right`), two
-  buttons each half the height: above, a switch that powers the HVAC on and
-  off; below, the thermostat: the target temperature, which opens the usual
-  climate dialog;
-- beside them, the current temperature (in °C or °F), an external sensor,
-  the power the HVAC draws in W, and a graph of the current and target
-  temperature (hover it for the values).
+## Features
 
-Two modes, set with `mode` (**Mode** in the editor):
+- **Power switch**: a `switch` or `input_boolean` that powers the HVAC on and
+  off, coloured when on.
+- **Thermostat**: the target temperature; a click opens the usual climate
+  dialog of Home Assistant. The target can come from its own entity, like a
+  template sensor (see [below](#the-target-temperature-entity)).
+- **Current temperature** in °C or °F: the unit of Home Assistant, or one
+  set on the card.
+- **External sensor**: another reading, like a room thermometer.
+- **Power** the HVAC draws, in W.
+- **Temperature graph** of the current and target temperature over the last
+  hours (24 by default, up to a week). Hover it for the values at any time:
 
-- **Standard** (default): a whole section wide, as above.
-- **Narrow** (`narrow`): half a section wide; the names of the readings
-  are left out.
+  ![The graph with its tooltip](https://raw.githubusercontent.com/max-lyulchenko/hvac-management-card/main/docs/images/standard-hover.png)
 
-Everything can be set in the card editor. The card follows the language of Home
-Assistant: English, Ukrainian, Belarusian and the other official languages
-of the EU. In a sections view the card is 2 rows high; it can be resized
-up to 4 rows.
+- **Two buttons on one side**: the switch above the thermostat, each half the
+  height, on the left (default) or the right (`buttons_side`).
+- **Two modes**, set with `mode` (**Mode** in the editor):
+  - **Standard** (default): a whole section wide.
+
+    ![Standard mode](https://raw.githubusercontent.com/max-lyulchenko/hvac-management-card/main/docs/images/standard.png)
+
+  - **Narrow** (`narrow`): half a section wide; the names of the readings
+    are left out.
+
+    ![Narrow mode, buttons on the left and on the right](https://raw.githubusercontent.com/max-lyulchenko/hvac-management-card/main/docs/images/narrow.png)
+
+- **Everything set in the card editor**, no YAML needed.
+- **Sections view**: 2 rows high, resizable up to 4.
+- **Languages**: follows the language of Home Assistant: English, Ukrainian,
+  Belarusian and the other official languages of the EU.
 
 ## Install
 

@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Aktuální",
             "target": "Cílová",
-            "thermostat": "Termostat"
+            "thermostat": "Termostat",
+            "not_available": "N/A"
           }
         },
         "editor": {

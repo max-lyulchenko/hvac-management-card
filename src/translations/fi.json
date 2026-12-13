@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Nykyinen",
             "target": "Tavoite",
-            "thermostat": "Termostaatti"
+            "thermostat": "Termostaatti",
+            "not_available": "Ei saatavilla"
           }
         },
         "editor": {

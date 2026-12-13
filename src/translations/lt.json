@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Dabartinė",
             "target": "Tikslinė",
-            "thermostat": "Termostatas"
+            "thermostat": "Termostatas",
+            "not_available": "N/D"
           }
         },
         "editor": {

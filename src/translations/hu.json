@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Jelenlegi",
             "target": "Cél",
-            "thermostat": "Termosztát"
+            "thermostat": "Termosztát",
+            "not_available": "N/A"
           }
         },
         "editor": {

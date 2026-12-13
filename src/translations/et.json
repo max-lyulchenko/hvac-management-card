@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Praegune",
             "target": "Siht",
-            "thermostat": "Termostaat"
+            "thermostat": "Termostaat",
+            "not_available": "N/A"
           }
         },
         "editor": {

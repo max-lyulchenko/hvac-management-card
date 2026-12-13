@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Aktuell",
             "target": "Mål",
-            "thermostat": "Termostat"
+            "thermostat": "Termostat",
+            "not_available": "Ej tillg."
           }
         },
         "editor": {

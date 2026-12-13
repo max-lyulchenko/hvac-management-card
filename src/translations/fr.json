@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Actuelle",
             "target": "Cible",
-            "thermostat": "Thermostat"
+            "thermostat": "Thermostat",
+            "not_available": "N/D"
           }
         },
         "editor": {

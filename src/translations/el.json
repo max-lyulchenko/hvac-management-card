@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Τρέχουσα",
             "target": "Στόχος",
-            "thermostat": "Θερμοστάτης"
+            "thermostat": "Θερμοστάτης",
+            "not_available": "Μ/Δ"
           }
         },
         "editor": {

@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Huidig",
             "target": "Doel",
-            "thermostat": "Thermostaat"
+            "thermostat": "Thermostaat",
+            "not_available": "n.v.t."
           }
         },
         "editor": {

@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Reatha",
             "target": "Sprioc",
-            "thermostat": "Teirmeastat"
+            "thermostat": "Teirmeastat",
+            "not_available": "N/A"
           }
         },
         "editor": {

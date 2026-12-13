@@ -247,7 +247,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         ? `${format(attributes.target_temp_low)}–${format(
             attributes.target_temp_high
           )} ${unit}`
-        : this.hass!.formatEntityState(stateObj);
+        : this._stateText(stateObj);
   }
 
   /** The decimals of the target: from the step of the climate entity. */
@@ -364,7 +364,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
     >
       <ha-svg-icon .path=${mdiPower}></ha-svg-icon>
       <span class="corner-value"
-        >${stateObj ? this.hass!.formatEntityState(stateObj) : "—"}</span
+        >${stateObj ? this._stateText(stateObj) : this._notAvailable()}</span
       >
     </button>`;
   }
@@ -383,14 +383,14 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
       const label =
         config.external_name ?? stateObj?.attributes.friendly_name ?? entityId;
       const value = !stateObj
-        ? "—"
+        ? this._notAvailable()
         : isTemperatureUnit(sensorUnit)
           ? this._formatTemperature(
               Number(stateObj.state),
               sensorUnit as string,
               unit
             )
-          : this.hass!.formatEntityState(stateObj);
+          : this._stateText(stateObj);
       external = html`<button
         class="chip"
         .title=${label}
@@ -422,7 +422,7 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
         <span class="chip-value"
           >${
             isNaN(watts)
-              ? "—"
+              ? this._notAvailable()
               : `${new Intl.NumberFormat(this.hass!.language, {
                   maximumFractionDigits: 0,
                 }).format(watts)} W`
@@ -634,7 +634,21 @@ export class HvacManagementCard extends LitElement implements LovelaceCard {
   ): string {
     return typeof value === "number" && !isNaN(value)
       ? `${this._formatNumber(convertTemperature(value, from, to))} ${to}`
-      : "—";
+      : this._notAvailable();
+  }
+
+  /** N/A: shown for a reading that is unavailable, unknown or not a number. */
+  protected _notAvailable(): string {
+    return localizer(this.hass!)(
+      "ui.panel.lovelace.cards.hvac-management.not_available"
+    );
+  }
+
+  /** The state of an entity as Home Assistant shows it, or N/A. */
+  protected _stateText(stateObj: HassEntity): string {
+    return stateObj.state === UNAVAILABLE || stateObj.state === "unknown"
+      ? this._notAvailable()
+      : this.hass!.formatEntityState(stateObj);
   }
 
   private _formatTime(time: number): string {

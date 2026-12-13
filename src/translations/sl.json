@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Trenutna",
             "target": "Ciljna",
-            "thermostat": "Termostat"
+            "thermostat": "Termostat",
+            "not_available": "N/P"
           }
         },
         "editor": {

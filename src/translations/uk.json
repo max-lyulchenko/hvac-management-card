@@ -6,7 +6,8 @@
           "hvac-management": {
             "current": "Поточна",
             "target": "Цільова",
-            "thermostat": "Термостат"
+            "thermostat": "Термостат",
+            "not_available": "Н/Д"
           }
         },
         "editor": {
